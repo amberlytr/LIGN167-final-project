@@ -1,0 +1,6 @@
+# OWNER: 1 (Data)
+# TODO: one entry per language: code, name, family, subfamily/genus, script, Glottolog id.
+# Original RML-LAMA: en, fr, fi, hu, zh, ja, ko
+# Planned additions (research.md): de, es, hi, ru, et, ur
+# TODO: confirm each planned language exists in mLAMA before adding it.
+# TODO: decide how to label ja/ko (the paper calls them "Altaic"; Glottolog treats Japonic and Koreanic as separate families).
