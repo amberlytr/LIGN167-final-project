@@ -1,0 +1,8 @@
+# OWNER: 3 (Selection) -- values are decided by the whole group, in writing, before seeing results
+# TODO: MaTrice hyperparameters. Fix these BEFORE looking at phylogeny results.
+# Integrated gradients: M (steps), batch_size            -> Eq. 4
+# Uncertainty across queries: alpha1, alpha2            -> Eq. 8
+# Uncertainty across languages: beta1, beta2            -> Eq. 11
+# Dynamic threshold scaling factor: tau                 -> Eq. 12
+# TODO: family-level UaL weights (our extension)
+# TODO: random seeds

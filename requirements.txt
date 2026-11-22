@@ -1,0 +1,12 @@
+# OWNER: 2 (Attribution + compute)
+# Dependencies imported by third_party/amig.
+# TODO: pin exact versions once the pilot runs (AMIG predates current transformers releases).
+torch
+transformers
+einops
+numpy
+tqdm
+pandas
+matplotlib
+seaborn
+# TODO: add what our own code needs (e.g. scipy, scikit-learn, pyyaml, anthropic, lang2vec, dendropy/ete3).
