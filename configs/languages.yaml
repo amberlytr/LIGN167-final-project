@@ -1,6 +1,23 @@
 # OWNER: 1 (Data)
-# TODO: one entry per language: code, name, family, subfamily/genus, script, Glottolog id.
-# Original RML-LAMA: en, fr, fi, hu, zh, ja, ko
-# Planned additions (research.md): de, es, hi, ru, et, ur
-# TODO: confirm each planned language exists in mLAMA before adding it.
-# TODO: decide how to label ja/ko (the paper calls them "Altaic"; Glottolog treats Japonic and Koreanic as separate families).
+# One entry per language. `family` / `glottolog_family` follow Glottolog; `paper_family` is the
+# label Cao et al. 2024 use in Table I ("Altaic" for ja/ko). Glottolog treats Japonic and Koreanic
+# as separate families, so analyses should use `family`; Table I reproductions use `paper_family`.
+# `genus` is the WALS-style genus (informal, for within-family contrasts).
+# `script` drives the automatic script check in src/lakn/data/build_templates.py.
+# `len_unit` is how Table I "Avg.Len" is counted (words for space-delimited languages, characters
+# for zh/ja/ko; the paper does not say, but its numbers only make sense this way).
+
+stage1:
+  - {code: zh, name: Chinese,   glottolog: mand1415, family: Sino-Tibetan,  glottolog_family: sino1245, paper_family: Sino-Tibetan,  genus: Chinese,  script: Hans,           len_unit: char}
+  - {code: en, name: English,   glottolog: stan1293, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Germanic, script: Latn,           len_unit: word}
+  - {code: fr, name: French,    glottolog: stan1290, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Romance,  script: Latn,           len_unit: word}
+  - {code: fi, name: Finnish,   glottolog: finn1318, family: Uralic,        glottolog_family: ural1272, paper_family: Uralic,        genus: Finnic,   script: Latn,           len_unit: word}
+  - {code: hu, name: Hungarian, glottolog: hung1274, family: Uralic,        glottolog_family: ural1272, paper_family: Uralic,        genus: Ugric,    script: Latn,           len_unit: word}
+  - {code: ja, name: Japanese,  glottolog: nucl1643, family: Japonic,       glottolog_family: japo1237, paper_family: Altaic,        genus: Japanese, script: Jpan,           len_unit: char}
+  - {code: ko, name: Korean,    glottolog: kore1280, family: Koreanic,      glottolog_family: kore1284, paper_family: Altaic,        genus: Korean,   script: Kore,           len_unit: char}
+
+# Planned additions (research.md). All six exist in mLAMA 1.1 (checked 2026-11-22); see
+# data/README.md for how many stage-1 facts survive each. Not built until the stage-1 review is done.
+# TODO(stage 2): fill in and move to a `stage2:` list after the human review of data/review/stage1_sample.csv.
+#   de German (stan1295), es Spanish (stan1288), hi Hindi (hind1269), ru Russian (russ1263),
+#   et Estonian (esto1258), ur Urdu (urdu1245)
