@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Korean. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Korean sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P1303 (\"instrument\"): the musical instrument a musician plays.\n\nEnglish query template (from LAMA):\n[X] plays [Y] .\n\nThe same template in Korean (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]는 [Y]를 재생합니다.\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [Y] player [X] \n2. [X] plays the [Y] .\n3. [X] is a [Y] player.\n\nExample facts for this relation in Korean (for grounding only; never put these names into a template):\n- [X] = 레번 헬름 (Levon Helm), [Y] = 만돌린 (mandolin)\n- [X] = 에드바르 그리그 (Edvard Grieg), [Y] = 피아노 (piano)\n\nTask: for each numbered English rephrased template, write one Korean template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Korean needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Korean that a native speaker would use, in standard Korean orthography.\n- Use the intended sense of the relation (the musical instrument a musician plays), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJz4HwLQfa3CQsTf7YAL",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSowcKEAgUGAI4AUIIdGhpbmtpbmcSDCoyHQou19vS4OtdgxoMoD6n494bORvqa969IjCQ/pY7R7f/5ilYdpaScq4bqpuvcW5BUe6f4VAKQGr5c1WwqQOldbf3tLptAR/aNSoqwAbJbgmlrtB6s2EuDwvvMeIg4sRT3YA8f9xM5tGRAicPSmnTKSq7abphTEqY8mc7MpcF3peACz/geu9+ayKs4lm+WyO8Hpg3rKRGXJl2Ngaj9vcZ0drGxIQAET63QqJzKz0IFGRgy0peaB5gR2xoYqXh5bL4QLOBmDU3GAoERPiBJTVODeG6ohhuNm8kRWi6O/9ds0u2AIN4qDHFWUFwQiTmnWs6sjWcB2IEK/rn8gTq9VWBQW9Dv8IARf3Au4Soyggy7cPJujE/+F59RarUKRqB34o5GEWxOnShEc80on5ouC/16Nr+5dMc4WF2SJNf+P7UevYz32JOUaKmXD7KPfoPuKrIKRAa2dOT2YoFs2+kkcdm2T8o9rk43KzyzF/+Stn0OxPxOGZm1UvevvOG2mG2Y4ouwQcPe0FujOp3Zjk4rq8AsPCxmpUgKWNjjRoGZmzZVa0f5cLh/diTFtP+gAel9NUPbEDcOXxkE5d+dMUTww8exUi8IHsp7dyGZ8+ue2ALZvU8cqfbf6oL2pT+FkjlZIb8zTilqn5/X4veE7egTcOQAiXbb9x+3uPJhC0pL68cJPHl2HeB+UFTb5qT71Lf3yaJdP6x+8yeaybDQC7juHl2LBRxcrqslcACWJf/Y0JvzG8TV1Ash7/k9/QNogSL8FoGQ5lRdHuraPm42n9uoMXZoC7Rnh6iiMI9uJuLaDuTdLSfQWBI1uv48q2rPRmFD7lcMJz927ciALDgY8cWGC6zPtFF/s9yniLnMLdIU6UZ2l0BJS89kba1nsrSDUiBquWzpGNk+Scbj6Z7x8Qh7AgtFHRYD8WOz8QvKV1m+fMpFk/lNUCssS/eo8mUamnUxfHLCGiA0Dq4LxTLdeSAsPXYNQ3IyZ4iglGkB0EpqbtfldCiqLq/t5p8Lf+TSbikEzZPPvbty5Ga0kFSHGYtGDjQaatTnw1gjF2K4GJgXsALUctg5XWQnyMFsbpfOXYAgB55M98xvxAB6HnMSFvyV9gDlFTp1IB7SoEWM4wxQRtkmYeNwMgQLi9D4RhL4HXNUSyUTVd5RIwIwxHKLZ1P4OrR+36kAirV9ML88Qve+PGVKEFUBNQGItbpPSNIzsSuGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[Y] 연주자 [X]\"}, {\"id\": 2, \"template\": \"[X]는 [Y]를 연주한다.\"}, {\"id\": 3, \"template\": \"[X]는 [Y] 연주자이다.\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 702,
+   "output_tokens": 273,
+   "output_tokens_details": {
+    "thinking_tokens": 180
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:22:42"
+}

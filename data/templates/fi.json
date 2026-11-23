@@ -1,0 +1,241 @@
+{
+ "P136": [
+  {
+   "template": "[X] soittaa [Y] -musiikkia.",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] music ."
+  },
+  {
+   "template": "[X], joka soittaa [Y] -musiikkia",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y] music",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] edustaa [Y] -tyylilajia.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X], jonka musiikkityyli on [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] -muusikko [X].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians [X].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] -muusikot, kuten [X].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians such as [X].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P463": [
+  {
+   "template": "[X] on jäsenen [Y] jäsen.",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is a member of [Y] ."
+  },
+  {
+   "template": "[X] kuuluu järjestöön [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] belongs to the organization of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] on osa [Y]-järjestöä.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a part of the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] on [Y]:n jäsen.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] on sidoksissa [Y]-järjestöön.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P276": [
+  {
+   "template": "[X] sijaitsee kohdassa [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] on paikassa [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P413": [
+  {
+   "template": "[X] pelaa [Y] -asennossa.",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays in [Y] position ."
+  },
+  {
+   "template": "[X] pelaa pelipaikalla [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays in the position of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X], joka pelaa pelipaikalla [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays in [Y] position.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y]na pelaava [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as a [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] on pelipaikaltaan [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as an [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] pelaa [Y]na.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays as [Y]",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P1303": [
+  {
+   "template": "[X] pelaa [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] ."
+  },
+  {
+   "template": "[Y]-muusikko [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] player [X] ",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]:n soitin on [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays the [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] on muusikko, jonka instrumentti on [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a [Y] player.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P17": [
+  {
+   "template": "[X] sijaitsee kohdassa [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X], joka sijaitsee maassa [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], which is located in [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X], jonka sijaintimaa on [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], located in [Y].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P131": [
+  {
+   "template": "[X] sijaitsee kohdassa [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] on alueella [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] löytyy alueelta [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] can be found in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P127": [
+  {
+   "template": "[X] omistaa [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is owned by [Y] ."
+  },
+  {
+   "template": "[X]:n omistaja on [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] owner [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] omistaa [X]:n.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] owns [X] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y]:n omistama [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "The [Y]-owned [X]",
+   "qc_regeneration_rounds": 0
+  }
+ ]
+}

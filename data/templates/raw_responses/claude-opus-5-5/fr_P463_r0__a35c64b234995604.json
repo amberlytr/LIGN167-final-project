@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of French. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical French sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P463 (\"member of\"): an organization, club or alliance the subject belongs to.\n\nEnglish query template (from LAMA):\n[X] is a member of [Y] .\n\nThe same template in French (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] est membre de [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] belongs to the organization of [Y].\n2. [X] is a part of the [Y] organization.\n3. [X] is affiliated with [Y].\n4. [X] is affiliated with the [Y] organization.\n\nExample facts for this relation in French (for grounding only; never put these names into a template):\n- [X] = Adam Clayton (Adam Clayton), [Y] = U2 (U2)\n- [X] = Luxembourg (Luxembourg), [Y] = Organisation du traité de l'Atlantique Nord (NATO)\n\nTask: for each numbered English rephrased template, write one French template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If French needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical French that a native speaker would use, in standard French orthography.\n- Use the intended sense of the relation (an organization, club or alliance the subject belongs to), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJyrEGyhkhd76CJ3nzRy",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSrAgKEAgUGAI4AUIIdGhpbmtpbmcSDKJLbC9PlB66YPWTkhoMrbBhSUoBasrR9zuEIjC4HLAYFHcUmHoc3zSldbcAkcrTwSaI6kGt2j1XNRN0TAAhXekWNeoqOZkUhtzcuroqyQeelj1a8znF07w2x7i9O7KP0OfyVBTp9V8u3aMOqmmqxmTA89zlHdA8GTkP1jfSq0nLwN7wOJb9GBwCBwf1m3I+yrsFf+AbJGHSEmEU239qszaX9yX5EszT3y16+BXJCJCHYhZCQ4ZzkTcxaMIVeVQIhdBSc4n7V510DVErwcJ0+AOZ6H6CSgCfjnE0TzwjwBKlTbVry9iCQl7hjiiqUTIlZ2qr6MBU0I8j+m2KhOpVYi0K7+X2xfJLX827v/SDSfo9jcTE0jmSM0EDRHBKP9kMOff73rgo09BTsVQWwGq7jaCBhOe22ZRSMFBx4JcnC0PLPm+R5EmfEHsoWFDuRZtj57pnDqvEU/pAujM8sR/J+jtPrtiq41JBg/xBCu4pi4gNW6maXig5iGHT5af1cVsXIoyLrw9eX4Bk7bivpV337890OETKHgmUafYOn9l9N+tXRVyHFWCKnZR86jh03N0NQZVd4ZBIzAnZr0iE+PRCP56n8mty6Y2Ivk4uk/7Pqh4ol+4Re3mc/7EnHiiqM6YwC0LciWBRDfsdos9X5IxOpyAprhwuzC0wIECv/158cG0Dhn6/MwdfhMB/TBBkyw4mTV0Fo19m3/v1cB/RYky310y8Cxsk857NUgCY2C4dK4GHWkaOwYTChHX710CpA+4en1MIsd7EsIXiA+ZlVD8LXty5GLd2DHDPIt6nfCWO/x4/7D3I4AQc9mQsjg/9fP3pCZGh47tT2SGmB79z3vy6NvU5k7OkNt7VxHVOLh1mP5AvUx8uXofDhkM9VjZGBMnbPjvw1cloUKzmW7TFy950R1TgGd4puSMfm0u69X0LRoHbDkH29+CiqjKKrZKBsyz2eMgWr4UGyEUvc6A1ww6XWbHfcfEL8bg8EkwnhbqE77Wj/EgkIEPiFrVRkO3OsxF2PgFMV5Qd3Au18ynXyfuTNNjUrwv3m1njVVMJFyPDvKfv0sp3aCky1TLvR5ndp2SKNH0atI96seTnMFbxlNd0OfbHQluf5P+xLCWgZxHL/vkDD/u7Po/M7WwGaiA2jMK69uh2gBas0MR97h5FR9sYAAQVlKOyFI5PiUzxx6aTL7v3Ef3mQc0mBtWH5KZRlCX761ZHDn3hRwP/iYPfNbTKpg0lAoEEuW8TiTvHm0teUME7+cYUc8ZO7eBQK0rL+Q+yLqLfO4+HB5/OwtHNyVXa0wcD00qWXUnFSEemHjkfE38zG3zrgiW7k7iiXzRR/fRvFYUffm+7iwvz04rWfZnTGPGDMICfM/wlLoNmdKfEBs+6v0fJofEcFiYYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] appartient à l'organisation [Y].\"}, {\"id\": 2, \"template\": \"[X] fait partie de l'organisation [Y].\"}, {\"id\": 3, \"template\": \"[X] est affilié à [Y].\"}, {\"id\": 4, \"template\": \"[X] est affilié à l'organisation [Y].\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 725,
+   "output_tokens": 353,
+   "output_tokens_details": {
+    "thinking_tokens": 226
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:19:59"
+}

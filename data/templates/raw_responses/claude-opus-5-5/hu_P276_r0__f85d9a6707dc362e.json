@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hungarian. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hungarian sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P276 (\"location\"): the place where the subject (an event, object, institution) is located.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in Hungarian (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] az [Y] -ban található.\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] is in [Y] .\n\nExample facts for this relation in Hungarian (for grounding only; never put these names into a template):\n- [X] = Marengói csata (Battle of Marengo), [Y] = Genova (Genoa)\n- [X] = Galleria Vittorio Emanuele II (Galleria Vittorio Emanuele II), [Y] = Milánó (Milan)\n\nTask: for each numbered English rephrased template, write one Hungarian template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hungarian needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hungarian that a native speaker would use, in standard Hungarian orthography.\n- Use the intended sense of the relation (the place where the subject (an event, object, institution) is located), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJyxTjGphjBKAhLUDA7r",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQStwgKEAgUGAI4AUIIdGhpbmtpbmcSDGnJHNoRPZ5z+Yu9ZxoMCp21OhLSzxNCUP1VIjCxtR/OhqfF10ZzVNUw4HWmrAWcPUM86mmeRHtL50YGhVuFaoRttxQQqQv0QFI4Mb8q1AeFyJa6WbLiypUneAvBP2WzYXciX8vyTYSK1Qz5SVScrRWcWcVsbxStRCEwHIOkew49g1ubsCkoIrq0T3GW5YutQKWJCqqeIB5RO89kgekDOcyjjnPdCC3Lr6A7LfNlG/mOmRRHK6e928XA5cEKSNmOfyETiaj6t7Rc0dl6Lc+0W/98No1SivKIV4jDC237g+iPeknOKGOTdnA3UFFZ1e6jkoYp7CWrNAnReVD/uCivGYQ9WFHltz2JocmHJbWP3jGhfMjRQe1wLG0vCJOO1jvdXRXcK42sS69CcOWzvWDDqUrXb0ddTWEYtYkDreC+egfZJ1eiDhJhpbIgouJiF8TgVxLNJ8vLmYwFDpSeB3G61LKBHLHAlt9/Jnoe/N3sgHyUhxlzgv5t1hX+J2HwqrVA7yY4YVKNEW+2B5nO5kpTJHbfvoPq+oraQTvfiXhshhvD9geVWN268Pfk88a0rca5FhLxC0BeqSxcL+zqK4BHZnU4++ZIiadj5kKWJ+gAtADNSF1e0P78oXBcU1JmndyRDp9WE6yY4SZImIvpOIBnQMW6J30S4tpPIT+vB/s8VklmIc3zrqEH3O7RcF8Vi9+bJmV4BhGfi43f1cBxTKmacBTqiHoF+2EfgCcKwgASYN6qTLTMlc4/hPza6VCblMI5foKMZLHclrDPeZ6o18Z9qHI+xkW41caZKAjZ0BrNUoE0/S5CKNvhe+/N3ijh6XvToq5sCrFUBV2Ers7Y+Gd5f4v/AjwBT4WW5Q+ipqKpwdB0+Cku4ncS3H1MYluGNDhMVZF6R94z2KbElLdGkChV6O/sddy5+OZKIgPhSXD63ecxyXlqavN7uWwFwPyQRI++wf6gsH23rsppLMzIuWe5pNOCZsXrL7ZNdr1Oyg/QPP1U5iNbyIO6qH8QB5Zfo6ODNBLApXl+nR8nRVLVnFeNk/93UIaur2ruOYEPrmTUn1DpEo1A9TxbV2IBHFLwSEyyzHynQDbdbN36mhp+ax4otxBbTgV/4sNLFf1/8ZlPTGKU7eDzfRCTIOi9ARA9oVXxdrHWbAuA/Z8ul+QxDQxsyxYhIzv1OuIeCM+fHdCtQMaKDDVe0iKzzE7yWlhja2aYacZblMhl428Veu9+OfFffXu1FLDEwac3Tu09/1WXgrvHqD7vPHMi/4zJ36pSB2pFkiIZ36hxOsUCkLmakrmon1nz6NzWhtklEYe+3+IRtOZy7DauDZToBPDq6v7ENYa+vxgOQv96+04VHxx8sPV42LwFQY93n6k/V9SF/3HJVz44++GQSzq274YMpKcxZ3P0wRzjqRgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "```json\n{\"templates\": [{\"id\": 1, \"template\": \"[X] [Y] területén van.\"}]}\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 706,
+   "output_tokens": 263,
+   "output_tokens_details": {
+    "thinking_tokens": 225
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:21:23"
+}

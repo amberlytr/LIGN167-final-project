@@ -1,0 +1,216 @@
+{
+ "P136": [
+  {
+   "template": "[X] plays [Y] music .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] music ."
+  },
+  {
+   "template": "[X], who plays [Y] music",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X], who plays [Y] music"
+  },
+  {
+   "template": "[X] plays [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] plays [Y]."
+  },
+  {
+   "template": "[X], who plays [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X], who plays [Y]."
+  },
+  {
+   "template": "[Y] musicians [X].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[Y] musicians [X]."
+  },
+  {
+   "template": "[Y] musicians such as [X].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[Y] musicians such as [X]."
+  }
+ ],
+ "P463": [
+  {
+   "template": "[X] is a member of [Y] .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is a member of [Y] ."
+  },
+  {
+   "template": "[X] belongs to the organization of [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] belongs to the organization of [Y]."
+  },
+  {
+   "template": "[X] is a part of the [Y] organization.",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] is a part of the [Y] organization."
+  },
+  {
+   "template": "[X] is affiliated with [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] is affiliated with [Y]."
+  },
+  {
+   "template": "[X] is affiliated with the [Y] organization.",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] is affiliated with the [Y] organization."
+  }
+ ],
+ "P276": [
+  {
+   "template": "[X] is located in [Y] .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] is in [Y] .",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] is in [Y] ."
+  }
+ ],
+ "P413": [
+  {
+   "template": "[X] plays in [Y] position .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays in [Y] position ."
+  },
+  {
+   "template": "[X] plays in the position of [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] plays in the position of [Y]."
+  },
+  {
+   "template": "[X], who plays in [Y] position.",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X], who plays in [Y] position."
+  },
+  {
+   "template": "playing as a [Y], [X]",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "playing as a [Y], [X]"
+  },
+  {
+   "template": "playing as an [Y], [X]",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "playing as an [Y], [X]"
+  },
+  {
+   "template": "[X] plays as [Y]",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] plays as [Y]"
+  }
+ ],
+ "P1303": [
+  {
+   "template": "[X] plays [Y] .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] ."
+  },
+  {
+   "template": "[Y] player [X] ",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[Y] player [X] "
+  },
+  {
+   "template": "[X] plays the [Y] .",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] plays the [Y] ."
+  },
+  {
+   "template": "[X] is a [Y] player.",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] is a [Y] player."
+  }
+ ],
+ "P17": [
+  {
+   "template": "[X] is located in [Y] .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X], which is located in [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X], which is located in [Y]."
+  },
+  {
+   "template": "[X], located in [Y].",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X], located in [Y]."
+  }
+ ],
+ "P131": [
+  {
+   "template": "[X] is located in [Y] .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] is in [Y] .",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] is in [Y] ."
+  },
+  {
+   "template": "[X] can be found in [Y] .",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] can be found in [Y] ."
+  }
+ ],
+ "P127": [
+  {
+   "template": "[X] is owned by [Y] .",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is owned by [Y] ."
+  },
+  {
+   "template": "[X] owner [Y] .",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[X] owner [Y] ."
+  },
+  {
+   "template": "[Y] owns [X] .",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "[Y] owns [X] ."
+  },
+  {
+   "template": "The [Y]-owned [X]",
+   "source": "pararel",
+   "generated": false,
+   "en_source": "The [Y]-owned [X]"
+  }
+ ]
+}

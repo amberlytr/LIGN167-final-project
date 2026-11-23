@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of French. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical French sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P276 (\"location\"): the place where the subject (an event, object, institution) is located.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in French (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] se trouve dans [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] is in [Y] .\n\nExample facts for this relation in French (for grounding only; never put these names into a template):\n- [X] = bataille de Marengo (Battle of Marengo), [Y] = Gênes (Genoa)\n- [X] = Galeries Victor-Emmanuel II (Galleria Vittorio Emanuele II), [Y] = Milan (Milan)\n\nTask: for each numbered English rephrased template, write one French template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If French needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical French that a native speaker would use, in standard French orthography.\n- Use the intended sense of the relation (the place where the subject (an event, object, institution) is located), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJyrUCdurYn7hDnFcQcR",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS0wgKEAgUGAI4AUIIdGhpbmtpbmcSDOcp0HRQ6nFEB9f0xBoMuIPvAZVwu+AC/AI/IjBIDd80pn8aPGrr7+CjgZHPtmG8Bc3ERfve6dNJXHpfUGVQG7v0GqCa9kzfB1iTBYIq8AeJILxeeUXQLGK4rY1a+Zw/ltYWgHyFPBYEk+NOzKBg/6W3Rvk9H4jlJIUHHPGIZvKDnHA59Jfn7kvMdIIowphPy592FFTGZj3kWTn+0YQH5rN8/L6/hC43vywdQtau7GIN+RrsuoviJDRD8znrgMhmupmYg5fZvtHao9bkGqas7/5soUvvr1hjE8/2CKxeBc5fVw/elwtmNdiXaN8YY2aPHdcpk1Y+xkcJs7EWbskR8VNAK3i49tBYi5tR71TcSqIY3AQlFtkBIbbuhi1nD0nenoom4fgAJzzkgvGNBGq8NvtjZSMAky3qqPAbsZJAPx5Gfl9vQBChU29u2rdm8pGQuj79HTM0durDV7MloDX1BXVvKBJPFo6s2vWEe2h8D4PV3QqYV+mQ+yT1XJadVURgOAG74VaiKbom0FoN1SrK0ZmSJ6UOwYhSzjiXOgyPorSZE7/hTdUEJMh0OyVMRSbY8r7p4FOq/m+KutI6X1jfQ1mn2lnrXXQ9+fjR3anhHDe/SQeRlmCJbXWZWleYCN1AqzL1ctdvgUgeXDaeJs1EMemlJdrUrvXHGC8qfe29LNTKjxxxCv/OpTqG97M2phQtMcsNFP6GondkxnywfYGHxXNMMcjZ9nwohcPrG03r3PlfMvP3MLg3OFfFSbJkAZ1Q4SGPuZenNIXbVleuvdfaX5z8qX0pw3tRUzRi5iGMPiC9O5BIVlSiHDzWgWTMHyVqgk7syEZipQxNCCQt7U6LLKg5Tbzeq4hDei1sOBY7YT5NQ855JJNymHYMRhBSdSpOqwmnYkGD/ah1o+FEMQvdwpmBb3VIU/sSc5edOfxA62tyku9ytwqEq3X59yPJoPyYdGLOU3DZb0aGh8xxaMjAhYr92/btONnTfqR/FB7unLcje4sd/k747RPnqJqQD9KlL9lH0go8nx7S3B9A4oDFCxFWLW9bdJ+uIyurkLv1LyodMIzXDpRZ4bXjm7LJaviMkpRLgAOwSEsezh4IJcOyE3vw/MZO5g3fgvviHH5I8fZpalN2IF0jIdI74xebBJj6/BjKA7qji9xEynphdwH8utO3eu/6ls6W8L4vacHPLGoCD6WxmQLTjb5CuI1rgswigmdeuOy9or1vVJ9dnOmnJ5BgtU0QWyzZQXIxlV30Vqo3NWLAma4RRz098xlr0pGxESAsfdrDha8QIkcZFnMW5Gyv7nNsss/2PbZvaUVtLXNLhZDOY9EJ22iQUDqA5gSVj3AMlMcg0OrvuMfq741c+N9iqULFCwzjFZ+pdcU8UUqZ3RfSPU10FISFFuxjznziqHLqCkgfWjYoMetQkEGSxJWKX8LyWN3oIPELbqKFBgcYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] est à [Y].\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 676,
+   "output_tokens": 275,
+   "output_tokens_details": {
+    "thinking_tokens": 243
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:20:02"
+}

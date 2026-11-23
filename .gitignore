@@ -8,3 +8,4 @@ data/raw/*
 results/attributions/*
 !results/attributions/.gitkeep
 .env
+.vscode/
