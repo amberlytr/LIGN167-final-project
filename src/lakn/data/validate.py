@@ -39,7 +39,17 @@ def check(records_by_lang: dict[str, list[dict]]) -> list[str]:
         if s != base:
             problems.append(f"{l}: fact_id set differs from other languages ({len(s ^ base)} ids)")
     for l, recs in records_by_lang.items():
+        n_dup = len(recs) - len({r["fact_id"] for r in recs})
+        if n_dup:
+            problems.append(f"{l}: {n_dup} duplicate fact_ids")
+        srcs = [r.get("source") for r in recs]
+        if any(s not in ("mlama", "wikidata") for s in srcs):
+            problems.append(f"{l}: records with missing/unknown source")
+        if "wikidata" in srcs and "mlama" in srcs[srcs.index("wikidata"):]:
+            problems.append(f"{l}: mLAMA facts are not all listed before the Wikidata facts")
         for r in recs:
+            if r.get("source") == "wikidata" and not r["fact_id"].startswith(f"wd-{r['relation']}-Q"):
+                problems.append(f"{l} {r['fact_id']}: bad Wikidata fact_id")
             if not r["queries"]:
                 problems.append(f"{l} {r['fact_id']}: no queries")
             if len(set(r["queries"])) != len(r["queries"]):
@@ -72,12 +82,14 @@ def table1(records_by_lang: dict[str, list[dict]], lang_cfgs: list[dict]) -> lis
 def per_relation(records_by_lang: dict[str, list[dict]]) -> list[dict]:
     rows = []
     for l, recs in records_by_lang.items():
-        facts, queries = Counter(), Counter()
+        facts, queries, src = Counter(), Counter(), Counter()
         for r in recs:
             facts[r["relation"]] += 1
             queries[r["relation"]] += len(r["queries"])
+            src[(r["relation"], r.get("source", "mlama"))] += 1
         for rel in RELATIONS:
-            rows.append({"code": l, "relation": rel, "facts": facts[rel], "queries": queries[rel]})
+            rows.append({"code": l, "relation": rel, "facts": facts[rel], "queries": queries[rel],
+                         "facts_mlama": src[(rel, "mlama")], "facts_wikidata": src[(rel, "wikidata")]})
     return rows
 
 
@@ -151,3 +163,35 @@ def review_sample(records_by_lang: dict[str, list[dict]], lang_cfgs: list[dict],
 
 def load_all(langs: list[str], out_dir: Path = RMLLAMA_DIR) -> dict[str, list[dict]]:
     return {l: read_records(l, out_dir) for l in langs}
+
+
+def wikidata_review_sample(records_by_lang: dict[str, list[dict]], pool: list[dict], seed: int,
+                           per_relation: int = 5) -> list[dict]:
+    """Seeded sample of the Wikidata-added facts: `per_relation` facts per relation, the SAME facts
+    in every language (so reviewers can compare labels across languages), one random query each."""
+    rng = random.Random(seed)
+    by_rel = defaultdict(list)
+    for d in pool:
+        by_rel[d["relation"]].append(d)
+    picked = []
+    for rel in RELATIONS:
+        picked += rng.sample(by_rel[rel], min(per_relation, len(by_rel[rel])))
+    rows = []
+    for l, recs in records_by_lang.items():
+        idx = {r["fact_id"]: r for r in recs}
+        tmpls = load_templates(l)
+        for d in picked:
+            r = idx[d["fact_id"]]
+            i = rng.randrange(len(r["queries"]))
+            t = tmpls[r["relation"]][i]
+            rows.append({"kind": "wikidata_fact", "lang": l, "relation": r["relation"], "template_index": i,
+                         "source": t["source"], "en_source_template": t["en_source"],
+                         "mlama_template": tmpls[r["relation"]][0]["template"],
+                         "generated_template": t["template"],
+                         "filled_example": r["queries"][i].replace("[Y]", f"[{r['answer']}]"),
+                         "answer": r["answer"], "ok?": "", "notes": "", "reviewer": "",
+                         "fact_id": d["fact_id"], "subject_qid": d["sub_uri"], "object_qid": d["obj_uri"],
+                         "subject_url": f"https://www.wikidata.org/wiki/{d['sub_uri']}",
+                         "object_url": f"https://www.wikidata.org/wiki/{d['obj_uri']}",
+                         "subject_label_en": d["sub_labels"]["en"], "object_label_en": d["obj_labels"]["en"]})
+    return rows

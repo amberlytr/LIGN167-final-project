@@ -2,8 +2,9 @@
 """Fill templates with subject/object to form queries (RML-LAMA construction, step 3).
 
 Record format (one per fact per language), read by src/lakn/attribution.py:
-    {"fact_id", "relation", "lang", "subject", "answer", "queries": [...]}
-- fact_id is the mLAMA uuid, identical across languages.
+    {"fact_id", "relation", "lang", "subject", "answer", "queries": [...], "source"}
+- source is "mlama" (mLAMA 1.1 facts, listed first) or "wikidata" (added facts, see wikidata_facts.py).
+- fact_id is the mLAMA uuid, or "wd-{relation}-{subject QID}-{object QID}"; identical across languages.
 - [X] is replaced by the subject; [Y] is KEPT as the blank to predict (`answer` is the object).
   attribution.to_amig_prompt() turns "[Y]" into the model's mask format.
 - queries[i] comes from data/templates/{lang}.json[relation][i] (same order, all templates
@@ -36,26 +37,34 @@ def fill(template: str, subject: str) -> str:
     return template.replace("[X]", subject)
 
 
+def _record(fact_id: str, rel: str, lang: str, sub: str, obj: str, tmpls: list[str], source: str) -> dict:
+    if lang == "zh":
+        sub, obj = to_simplified(sub), to_simplified(obj)
+    queries, seen = [], set()
+    for t in tmpls:
+        q = fill(t, sub)
+        if q not in seen:
+            seen.add(q)
+            queries.append(q)
+    return {"fact_id": fact_id, "relation": rel, "lang": lang, "subject": sub, "answer": obj,
+            "queries": queries, "source": source}
+
+
 def build_records(lang: str, langs: list[str], relations: list[str] = RELATIONS,
-                  templates_dir: Path | None = None) -> list[dict]:
+                  templates_dir: Path | None = None, wikidata_facts: list[dict] | None = None) -> list[dict]:
+    """mLAMA facts first (unchanged order), then the Wikidata facts (src/lakn/data/wikidata_facts.py)."""
     templates = load_templates(lang, templates_dir) if templates_dir else load_templates(lang)
+    tmpls = {rel: [t["template"] for t in templates[rel]] for rel in relations}
     records = []
     for rel in relations:
         facts = load_mlama_facts(lang, rel)
-        tmpls = [t["template"] for t in templates[rel]]
         for uuid in shared_fact_ids(langs, rel):
             d = facts[uuid]
-            sub, obj = d["sub_label"], d["obj_label"]
-            if lang == "zh":
-                sub, obj = to_simplified(sub), to_simplified(obj)
-            queries, seen = [], set()
-            for t in tmpls:
-                q = fill(t, sub)
-                if q not in seen:
-                    seen.add(q)
-                    queries.append(q)
-            records.append({"fact_id": uuid, "relation": rel, "lang": lang,
-                            "subject": sub, "answer": obj, "queries": queries})
+            records.append(_record(uuid, rel, lang, d["sub_label"], d["obj_label"], tmpls[rel], "mlama"))
+    for d in wikidata_facts or []:
+        if d["relation"] in tmpls:
+            records.append(_record(d["fact_id"], d["relation"], lang, d["sub_labels"][lang],
+                                   d["obj_labels"][lang], tmpls[d["relation"]], "wikidata"))
     return records
 
 
