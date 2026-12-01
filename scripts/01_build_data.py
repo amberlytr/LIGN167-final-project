@@ -29,6 +29,7 @@ from dotenv import load_dotenv  # noqa: E402
 
 load_dotenv(REPO / ".env", override=False)
 
+from lakn.data import answers as ans        # noqa: E402
 from lakn.data import build_templates as bt  # noqa: E402
 from lakn.data import fill_queries as fq      # noqa: E402
 from lakn.data import stage2 as s2           # noqa: E402
@@ -88,9 +89,10 @@ def stage1(args):
     print(f"Wikidata facts: {len(pool)}")
 
     recs = {c["code"]: fq.build_records(c["code"], langs, wikidata_facts=pool) for c in cfgs}
+    recs = ans.attach_answers(recs, s2.fact_table(pool, langs), langs, wf.WikidataClient())
     for l, rs in recs.items():
         fq.write_records(l, rs)
-    report(recs, cfgs, fq.RMLLAMA_DIR, va.check(recs))
+    report(recs, cfgs, fq.RMLLAMA_DIR, va.check(recs) + va.check_answers(recs))
 
     s1 = va.REVIEW_DIR / "stage1_sample.csv"
     if not s1.exists():

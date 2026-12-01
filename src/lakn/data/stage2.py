@@ -5,23 +5,19 @@ and template files live in their own directories, and no stage-1 file is read fo
 
 - Facts: mLAMA facts whose (subject, object) URIs match in all 13 mLAMA files, and Wikidata pool facts
   with usable labels in all 13 languages (wikidata_facts.usable_in). Same facts in every language.
-- Answers: a fact's gold set is its own object, every other object the dataset holds for the same
-  (subject, relation), and, for Wikidata facts, all truthy values. `answers` lists their labels in the
-  record's language, `answer` first. An object without a usable label in a language is left out there.
+- Answers: see answers.py.
 - Templates: stage-1 languages reuse data/templates/{lang}.json; stage-2 languages use data/templates/stage2/.
 """
 from __future__ import annotations
 
-import re
-from collections import Counter, defaultdict
-from pathlib import Path
+from collections import Counter
 
 from . import wikidata_facts as wf
-from .build_templates import MLAMA_DIR, RELATIONS, language_codes, load_mlama_facts, load_templates, shared_fact_ids
-from .fill_queries import RMLLAMA_DIR, make_record, to_simplified
+from .answers import answers_for, gold_objects, label_index
+from .build_templates import RELATIONS, language_codes, load_mlama_facts, load_templates, shared_fact_ids
+from .fill_queries import RMLLAMA_DIR, make_record
 
 OUT_DIR = RMLLAMA_DIR / "stage2"
-QID = re.compile(r"Q\d+")
 
 
 def languages() -> list[str]:
@@ -52,50 +48,6 @@ def fact_table(pool: list[dict], langs: list[str]) -> list[dict]:
     return mlama + wikidata
 
 
-def gold_objects(facts: list[dict]) -> dict[str, list[str]]:
-    same = defaultdict(list)
-    for f in facts:
-        same[(f["sub_uri"], f["relation"])].append(f["obj_uri"])
-    gold = {}
-    for f in facts:
-        extra = same[(f["sub_uri"], f["relation"])] + [q for q in f["all_objects"] if QID.fullmatch(q)]
-        gold[f["fact_id"]] = list(dict.fromkeys([f["obj_uri"], *extra]))
-    return gold
-
-
-def label_index(facts: list[dict], gold: dict[str, list[str]], langs: list[str],
-                wd: wf.WikidataClient) -> dict[str, dict[str, str]]:
-    idx: dict[str, dict[str, str]] = defaultdict(dict)
-    for lang in langs:
-        for path in sorted((MLAMA_DIR / lang).glob("P*.jsonl")):
-            for d in load_mlama_facts(lang, path.stem).values():
-                idx[d["sub_uri"]].setdefault(lang, d["sub_label"])
-                idx[d["obj_uri"]].setdefault(lang, d["obj_label"])
-    for f in facts:
-        for uri, labels in ((f["sub_uri"], f["sub_labels"]), (f["obj_uri"], f["obj_labels"])):
-            for lang, v in labels.items():
-                if v:
-                    idx[uri].setdefault(lang, v)
-    missing = sorted({q for g in gold.values() for q in g
-                      if any(l not in idx.get(q, {}) for l in langs)})
-    for q, labels in wf.fetch_labels(wd, missing).items():
-        for lang, v in labels.items():
-            idx[q].setdefault(lang, v)
-    return idx
-
-
-def answers_for(fact: dict, lang: str, gold: dict[str, list[str]], idx: dict[str, dict[str, str]]) -> list[str]:
-    sub = fact["sub_labels"][lang]
-    labels = [fact["obj_labels"][lang]]
-    for q in gold[fact["fact_id"]][1:]:
-        lab = idx.get(q, {}).get(lang)
-        if lab and not wf.bad_label(lab) and not wf.object_inside_subject(sub, lab, lang):
-            labels.append(lab)
-    if lang == "zh":
-        labels = [to_simplified(x) for x in labels]
-    return list(dict.fromkeys(labels))
-
-
 def build(pool: list[dict], wd: wf.WikidataClient) -> tuple[dict[str, list[dict]], dict]:
     langs = languages()
     facts = fact_table(pool, langs)
@@ -104,12 +56,10 @@ def build(pool: list[dict], wd: wf.WikidataClient) -> tuple[dict[str, list[dict]
     records: dict[str, list[dict]] = {}
     for lang in langs:
         tmpls = {r: [t["template"] for t in load_templates(lang)[r]] for r in RELATIONS}
-        recs = []
-        for f in facts:
-            rec = make_record(f["fact_id"], f["relation"], lang, f["sub_labels"][lang], f["obj_labels"][lang],
-                              tmpls[f["relation"]], f["source"], answers=answers_for(f, lang, gold, idx))
-            recs.append(rec)
-        records[lang] = recs
+        records[lang] = [
+            make_record(f["fact_id"], f["relation"], lang, f["sub_labels"][lang], f["obj_labels"][lang],
+                        tmpls[f["relation"]], f["source"], answers=answers_for(f, lang, gold, idx))
+            for f in facts]
     summary = {
         "facts": len(facts),
         "facts_by_source": dict(Counter(f["source"] for f in facts)),
