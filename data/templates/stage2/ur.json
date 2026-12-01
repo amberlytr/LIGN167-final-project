@@ -1,0 +1,241 @@
+{
+ "P136": [
+  {
+   "template": "[X] [Y] موسیقی بجاتا ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] music ."
+  },
+  {
+   "template": "[X]، جو [Y] موسیقی پیش کرتا ہے",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y] music",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] [Y] کی صنف میں موسیقی بناتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]، جو [Y] پیش کرتا ہے",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] موسیقار [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians [X].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] کے موسیقار، جیسے [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians such as [X].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P463": [
+  {
+   "template": "[X] [Y] کا ممبر ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is a member of [Y] ."
+  },
+  {
+   "template": "[X] تنظیم [Y] سے تعلق رکھتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] belongs to the organization of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] [Y] نامی تنظیم کا حصہ ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a part of the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] کا الحاق [Y] سے ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] [Y] تنظیم سے وابستہ ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P276": [
+  {
+   "template": "[X] [Y] میں واقع ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] [Y] میں ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P413": [
+  {
+   "template": "[X] [Y] پوزیشن میں کھیلتا ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays in [Y] position ."
+  },
+  {
+   "template": "[X] [Y] کی پوزیشن پر کھیلتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays in the position of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]، جو [Y] کی پوزیشن پر کھیلتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays in [Y] position.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] کے طور پر کھیلتے ہوئے، [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as a [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] کی حیثیت سے کھیلنے والا [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as an [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] بطور [Y] کھیلتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays as [Y]",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P1303": [
+  {
+   "template": "[X] کھیلتا ہے [Y]۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] ."
+  },
+  {
+   "template": "[Y] بجانے والا [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] player [X] ",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] [Y] بجاتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays the [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] ایک [Y] نواز ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a [Y] player.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P17": [
+  {
+   "template": "[X] [Y] میں واقع ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X]، جو [Y] میں واقع ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], which is located in [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] میں واقع [X]۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], located in [Y].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P131": [
+  {
+   "template": "[X] [Y] میں واقع ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] [Y] میں ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] [Y] میں پایا جاتا ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] can be found in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P127": [
+  {
+   "template": "[X] [Y] کی ملکیت ہے۔",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is owned by [Y] ."
+  },
+  {
+   "template": "[X] کا مالک [Y] ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] owner [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] [X] کا مالک ہے۔",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] owns [X] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] کی زیرِ ملکیت [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "The [Y]-owned [X]",
+   "qc_regeneration_rounds": 0
+  }
+ ]
+}

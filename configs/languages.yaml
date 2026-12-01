@@ -16,8 +16,10 @@ stage1:
   - {code: ja, name: Japanese,  glottolog: nucl1643, family: Japonic,       glottolog_family: japo1237, paper_family: Altaic,        genus: Japanese, script: Jpan,           len_unit: char}
   - {code: ko, name: Korean,    glottolog: kore1280, family: Koreanic,      glottolog_family: kore1284, paper_family: Altaic,        genus: Korean,   script: Kore,           len_unit: char}
 
-# Planned additions (research.md). All six exist in mLAMA 1.1 (checked 2026-11-22); see
-# data/README.md for how many stage-1 facts survive each. Not built until the stage-1 review is done.
-# TODO(stage 2): fill in and move to a `stage2:` list after the human review of data/review/stage1_sample.csv.
-#   de German (stan1295), es Spanish (stan1288), hi Hindi (hind1269), ru Russian (russ1263),
-#   et Estonian (esto1258), ur Urdu (urdu1245)
+stage2:
+  - {code: de, name: German,     glottolog: stan1295, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Germanic, script: Latn, len_unit: word}
+  - {code: es, name: Spanish,    glottolog: stan1288, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Romance,  script: Latn, len_unit: word}
+  - {code: hi, name: Hindi,      glottolog: hind1269, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Indic,    script: Deva, len_unit: word}
+  - {code: ru, name: Russian,    glottolog: russ1263, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Slavic,   script: Cyrl, len_unit: word}
+  - {code: et, name: Estonian,   glottolog: esto1258, family: Uralic,        glottolog_family: ural1272, paper_family: Uralic,        genus: Finnic,   script: Latn, len_unit: word}
+  - {code: ur, name: Urdu,       glottolog: urdu1245, family: Indo-European, glottolog_family: indo1319, paper_family: Indo-European, genus: Indic,    script: Arab, len_unit: word}

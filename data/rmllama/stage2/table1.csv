@@ -1,0 +1,14 @@
+family,language,code,facts,queries,rel,avg_len,len_unit,queries_per_fact,paper_facts,paper_queries,paper_rel,paper_avg_len,paper_queries_per_fact
+Sino-Tibetan,Chinese,zh,1201,4175,8,15.3,char,3.48,7849,23553,8,11.2,3.0
+Indo-European,English,en,1201,4175,8,6.4,word,3.48,7849,31669,8,6.3,4.03
+Indo-European,French,fr,1201,4175,8,6.2,word,3.48,7849,26440,8,6.8,3.37
+Uralic,Finnish,fi,1201,4175,8,4.9,word,3.48,7849,22782,8,5.0,2.9
+Uralic,Hungarian,hu,1201,4175,8,5.4,word,3.48,7849,20432,8,4.5,2.6
+Altaic,Japanese,ja,1201,4175,8,21.6,char,3.48,7849,23129,8,19.4,2.95
+Altaic,Korean,ko,1201,4175,8,15.8,char,3.48,7849,23736,8,17.4,3.02
+Indo-European,German,de,1201,4175,8,5.4,word,3.48,,,,,
+Indo-European,Spanish,es,1201,4175,8,6.0,word,3.48,,,,,
+Indo-European,Hindi,hi,1201,4175,8,7.2,word,3.48,,,,,
+Indo-European,Russian,ru,1201,4175,8,5.2,word,3.48,,,,,
+Uralic,Estonian,et,1201,4175,8,4.8,word,3.48,,,,,
+Indo-European,Urdu,ur,1201,4175,8,6.2,word,3.48,,,,,

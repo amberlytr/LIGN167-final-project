@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Urdu. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Urdu sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P136 (\"genre\"): the genre of the subject; mostly musicians/bands and their musical genre, sometimes works such as novels or operas.\n\nEnglish query template (from LAMA):\n[X] plays [Y] music .\n\nThe same template in Urdu (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] [Y] موسیقی بجاتا ہے۔\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X], who plays [Y] music\n2. [X] plays [Y].\n3. [X], who plays [Y].\n4. [Y] musicians [X].\n5. [Y] musicians such as [X].\n\nExample facts for this relation in Urdu (for grounding only; never put these names into a template):\n- [X] = جوزیف ہائیڈن (Joseph Haydn), [Y] = اوپرا (opera)\n- [X] = ایگور سٹراونسکی (Igor Stravinsky), [Y] = اوپرا (opera)\n\nTask: for each numbered English rephrased template, write one Urdu template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Urdu needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Urdu that a native speaker would use, in standard Urdu orthography.\n- Use the intended sense of the relation (the genre of the subject; mostly musicians/bands and their musical genre, sometimes works such as novels or operas), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSygLHMoAvzPhWwZRv2",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]، جو [Y] موسیقی پیش کرتا ہے\"}, {\"id\": 2, \"template\": \"[X] [Y] کی صنف میں موسیقی بناتا ہے۔\"}, {\"id\": 3, \"template\": \"[X]، جو [Y] پیش کرتا ہے\"}, {\"id\": 4, \"template\": \"[Y] موسیقار [X]\"}, {\"id\": 5, \"template\": \"[Y] کے موسیقار، جیسے [X]\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 797,
+   "output_tokens": 678,
+   "output_tokens_details": {
+    "thinking_tokens": 495
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:24:42"
+}

@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hindi. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hindi sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P136 (\"genre\"): the genre of the subject; mostly musicians/bands and their musical genre, sometimes works such as novels or operas.\n\nEnglish query template (from LAMA):\n[X] plays [Y] music .\n\nThe same template in Hindi (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] संगीत [Y] बजाता है।\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X], who plays [Y] music\n2. [X] plays [Y].\n3. [X], who plays [Y].\n4. [Y] musicians [X].\n5. [Y] musicians such as [X].\n\nExample facts for this relation in Hindi (for grounding only; never put these names into a template):\n- [X] = क्रिस्टोफ़र पाओलिनी (Christopher Paolini), [Y] = स्वैरकल्पना (fantasy)\n- [X] = द बीटल्स (The Beatles), [Y] = ब्लूज़ (blues)\n\nTask: for each numbered English rephrased template, write one Hindi template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hindi needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hindi that a native speaker would use, in standard Hindi orthography.\n- Use the intended sense of the relation (the genre of the subject; mostly musicians/bands and their musical genre, sometimes works such as novels or operas), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSqqdejDf7MHhoPFpGs",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSxgoKEAgUGAI4AUIIdGhpbmtpbmcSDOqLu+/QEUYjhrv87hoMVNelss9ox8SDbpHiIjC6ZHBgK+7SaH3WxctN71nKtSFNJobF/vNdnzGXwnc94riZEVDwwy58fRcH9ge2shQq4wmYKbFp8BqQ/oqRyuYSycicUBGIMQV162HJGiSbg9wtESIaN0HMJ6PQ/wA/6P9cczXqZMiImkZ+IVcU0trSvngPVxrSbaxnM+Iviy2zIgwYbJQqSh9n7caAhgkqXVcf75sm4F+C/eyp/iaYv7g2N4CQGsdC1sJcdUaTcA/KZ5WXDgyTxrJwvh94u7WVgbuMLmqA63OUDF8aYTtpNpiaMpI+KEsJwE4fM/w1wmNIvLugpxovQQdQbz8ZCpuVaHeQl3WuvhnikDXh7qiyEDq9BUU+jY0h7RPEzaRWgiIjAi3yLgYUuFLR506EMhdRF3X6gptD7zBprfuxrPuk1oHbaHkOq6E4X7ZqfFfIgL8hN8UiQFAzQbaNNNHflxglXhvxV1+6OHNdv4U9rFZaSpBJuxDHrc4ZQQNQf0XWNHt5SQsjk8N+V8jUbamw78HQ2+lSx2PgF3QFhmG+AgkBISdkZSSwir0LTVHbt5GDogEwv27pVXfJNo61zxOcEM3CB+D+eIqrhW/tdUhttgxpU8Bow7pu3VH8VTAplFS8BOQ2CdEtecFBlNnKEsm3/ZrDxZXcuoZX7xGpnWy886lnHofTvjfaEDx9mGNuRAR0qHKcSH/F336GZ7hcPNPms/bIBDW8SgtqeGM1FxBzAiH3rP1ycFuNNKW0+HZG8eEIwm4ukOsoEDrme/3kKswBf83uVEqewzBUSvD7XERQbQc+AGtk2SlIb4urdVFsFXP3ex9dx7BRQDqorY7qHaF36x5qVXoYQ7l+gO6lV20GzVDKm5eq6Nq5YPRZhYx60NoE+oXX5B+i5BN+CL68cKbk82uaj25kYq9eLAA+QMgeWO7rQljakC6wR5AuSTnlhwPaszYPtkcNDuruDIf9PbHoj9cTi/LBao9sPRu+T/B/y+eltHafsTHwEcdwNznuEDXWoNa1R4BH4c7MXSwcX2z2R4qTl1giDxgiNk5GZNb9V+PFu9uQyvtnxirBrYXN8xAwKVCuF63G4cnBNjd6homTcqLu9TP8taBVfSL1kqTMOXEx1aVX7wv5skQ0cbvrD4Sps7lcUl7DWgVqmKhius08uUfJiqzq3L81W5eX8gc71j17menJP7k3Cr3IFjHtKZRfT0gJWDK2+DecOsB3aLnpOiQNibCnFbqfdBc52l6O/emvDxedHD9O7r1AI6+/xa+V1wvD8wM9kl/gOQa5N2tct9C5t7bv34YG9j7IQeAuSxerlrKuaW4YJz+yRY4GsT6sJ8LpuHLbmwmI4m5FpprBs7rOAW1GBsz0UKU3Qtax8vJV9GVSkxO1oRc2mP2zwpQ1oa0XFEYTcbD7cG8T5DsKWl/s5vkmxWKef+G/nK1DICpl/DRVw8FZ3+C97cYrHJXoV8RZwJ9pOVx2wzDmVJLdr97bxnQEvlg9JicGpnq3WMEvUxcPnVUmN6X+dWjwZIa99PeTbcNPD920hlZt7mjFFb8OnO1PAZB5fZ/iG83eORLV6zwQYnPaR9GY/Kf2fsmb1qUWhlezFxJAuZ8Gz+zpr9s87+8jdicJaybBA548vxdUxzI1Qa8nu6uWlivS/JeSCCQ0I5EkKWDy/Z5RuD4OJ8qKeWfUq8l2gyslqlYUslxtFNcEn+G+ieicdwAL3nfipKXg9cRnUQ6SvfpyCFUbeoXSSysaKtVsfxIYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X], जो [Y] संगीत बजाता है\"}, {\"id\": 2, \"template\": \"[X] [Y] बजाता है।\"}, {\"id\": 3, \"template\": \"[X], जो [Y] बजाता है।\"}, {\"id\": 4, \"template\": \"[Y] संगीतकार [X]।\"}, {\"id\": 5, \"template\": \"[X] जैसे [Y] संगीतकार\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 800,
+   "output_tokens": 473,
+   "output_tokens_details": {
+    "thinking_tokens": 317
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:22:54"
+}

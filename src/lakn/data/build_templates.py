@@ -17,8 +17,8 @@ What this module does
 - Every raw API response is cached under data/templates/raw_responses/ keyed by a hash of the
   exact request, so re-running never re-bills a call.
 
-Output: data/templates/{lang}.json  {relation: [ {template, source, generated, en_source, ...}, ...]}
-with the original mLAMA template always first.
+Output: data/templates/{lang}.json (stage 1) or data/templates/stage2/{lang}.json (stage 2),
+{relation: [ {template, source, generated, en_source, ...}, ...]} with the original mLAMA template always first.
 """
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ import random
 import re
 import time
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -36,6 +37,7 @@ RAW = REPO / "data" / "raw"
 MLAMA_DIR = RAW / "mlama" / "mlama1.1"
 PARAREL_DIR = RAW / "pararel" / "pararel-main" / "data" / "pattern_data" / "graphs_json"
 TEMPLATES_DIR = REPO / "data" / "templates"
+STAGE2_TEMPLATES_DIR = TEMPLATES_DIR / "stage2"
 CACHE_DIR = TEMPLATES_DIR / "raw_responses"
 
 # The 8 relations named in Cao et al. 2024 (x-axis of Fig. 6 and the per-relation figures).
@@ -51,17 +53,34 @@ RELATION_INFO = {
     "P127": ("owned by", "the owner of the subject (a company, person, government)"),
 }
 
-PREFERRED_MODEL = "claude-3-opus-20240229"   # what the paper used
-FALLBACK_MODEL = "claude-opus-5-5"           # used only if the preferred model is unavailable
+MODEL = "claude-opus-5-5"
 SEED = 167
 MAX_QC_ROUNDS = 2
 
 
-# ----------------------------------------------------------------------------- loading
 def load_languages(stage: str = "stage1") -> list[dict]:
     import yaml
     with open(REPO / "configs" / "languages.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)[stage]
+
+
+@lru_cache(maxsize=None)
+def language_codes(stage: str) -> tuple[str, ...]:
+    return tuple(c["code"] for c in load_languages(stage))
+
+
+def stage_of(lang: str) -> str:
+    return "stage2" if lang in language_codes("stage2") else "stage1"
+
+
+def templates_dir_for(lang: str) -> Path:
+    return STAGE2_TEMPLATES_DIR if stage_of(lang) == "stage2" else TEMPLATES_DIR
+
+
+def example_langs(lang: str) -> list[str]:
+    """Languages whose mLAMA facts ground the prompt. Stage 1 uses the stage-1 fact set; stage-2
+    languages use English + their own file, since they are not in the stage-1 fact set."""
+    return ["en", lang] if stage_of(lang) == "stage2" else list(language_codes("stage1"))
 
 
 def _read_jsonl(path: Path) -> list[dict]:
@@ -97,7 +116,6 @@ def shared_fact_ids(langs: list[str], relation: str) -> list[str]:
     return sorted(keep, key=lambda u: per_lang[0][u]["lineid"])
 
 
-# ----------------------------------------------------------------------------- normalization
 _PUNCT = re.compile(r"[\s.,;:!?。、，．！？「」\"'’`-]+")
 
 
@@ -107,30 +125,36 @@ def norm(t: str) -> str:
     return _PUNCT.sub(" ", t).strip()
 
 
-def dedup_keep_order(templates: list[str]) -> list[str]:
-    seen, out = set(), []
-    for t in templates:
-        k = norm(t)
-        if k not in seen:
-            seen.add(k)
-            out.append(t)
-    return out
-
-
-# ----------------------------------------------------------------------------- QC
 _ENGLISH_ONLY = {
     "the", "is", "was", "which", "who", "of", "by", "located", "plays", "playing", "owned",
     "owns", "owner", "member", "player", "music", "musicians", "position", "belongs",
     "affiliated", "organization", "found", "can", "be", "with", "an", "such", "as", "in",
 }
+_ENGLISH_WORDS_OK = {"hu": {"is", "be"}, "fr": {"an"}, "de": {"in", "an", "was"}}
+
+_SCRIPT_RANGES = {
+    "han": [(0x3400, 0x4DBF), (0x4E00, 0x9FFF)],
+    "kana": [(0x3040, 0x30FF)],
+    "hangul": [(0xAC00, 0xD7AF), (0x1100, 0x11FF)],
+    "cyrillic": [(0x0400, 0x04FF)],
+    "devanagari": [(0x0900, 0x097F)],
+    "arabic": [(0x0600, 0x06FF)],
+}
+_OWN_SCRIPT = {"Cyrl": ("cyrillic", "Cyrillic"), "Deva": ("devanagari", "Devanagari"), "Arab": ("arabic", "Arabic")}
 
 
-def _chars(text: str):
-    han = sum(1 for c in text if "一" <= c <= "鿿" or "㐀" <= c <= "䶿")
-    kana = sum(1 for c in text if "぀" <= c <= "ヿ")
-    hangul = sum(1 for c in text if "가" <= c <= "힯" or "ᄀ" <= c <= "ᇿ")
-    latin = sum(1 for c in text if c.isalpha() and unicodedata.name(c, "").startswith("LATIN"))
-    return han, kana, hangul, latin
+def _scripts(text: str) -> dict[str, int]:
+    counts = {k: 0 for k in _SCRIPT_RANGES} | {"latin": 0}
+    for c in text:
+        o = ord(c)
+        for k, ranges in _SCRIPT_RANGES.items():
+            if any(a <= o <= b for a, b in ranges):
+                counts[k] += 1
+                break
+        else:
+            if c.isalpha() and unicodedata.name(c, "").startswith("LATIN"):
+                counts["latin"] += 1
+    return counts
 
 
 def qc_template(t: str, lang: str, script: str, earlier: list[str], en_source: str | None,
@@ -152,7 +176,8 @@ def qc_template(t: str, lang: str, script: str, earlier: list[str], en_source: s
     if other:
         issues.append(f"unexpected bracketed placeholder(s) {other}; only [X] and [Y] are allowed")
     body = t.replace("[X]", " ").replace("[Y]", " ")
-    han, kana, hangul, latin = _chars(body)
+    sc = _scripts(body)
+    han, kana, hangul, latin = sc["han"], sc["kana"], sc["hangul"], sc["latin"]
     if script == "Hans":
         if han == 0:
             issues.append("no Chinese characters; the template must be written in Chinese")
@@ -173,13 +198,19 @@ def qc_template(t: str, lang: str, script: str, earlier: list[str], en_source: s
             issues.append("contains CJK/hangul characters; use the Latin script only")
         if lang != "en":
             words = re.findall(r"[^\W\d_]+", body.lower())
-            # Hungarian "is" (also) and "be" (preverb), French "an" (year) are real words there.
-            ok_here = {"hu": {"is", "be"}, "fr": {"an"}}.get(lang, set())
+            ok_here = _ENGLISH_WORDS_OK.get(lang, set())
             eng = [w for w in words if w in _ENGLISH_ONLY and w not in ok_here]
             if en_source is not None and norm(t) == norm(en_source):
                 issues.append("identical to the English template (not translated)")
             elif words and (len(eng) >= 2 or len(eng) / len(words) >= 0.5):
                 issues.append(f"looks like English, not the target language (English words: {eng})")
+    elif script in _OWN_SCRIPT:
+        key, name = _OWN_SCRIPT[script]
+        if sc[key] == 0:
+            issues.append(f"no {name} letters; the template must be written in {name}")
+        foreign = [k for k in sc if k != key and sc[k]]
+        if foreign:
+            issues.append(f"contains {', '.join(foreign)} characters; use {name} only")
     for s in banned_strings:
         if s and len(s) > 1 and s in body:
             issues.append(f"contains the example entity '{s}'; use only [X] and [Y] for entities")
@@ -193,7 +224,6 @@ def qc_template(t: str, lang: str, script: str, earlier: list[str], en_source: s
     return issues
 
 
-# ----------------------------------------------------------------------------- prompts
 SYSTEM_PROMPT = (
     "You are an expert linguist and a native-level writer of {name}. You help build a "
     "multilingual cloze-style benchmark for probing factual knowledge in language models. "
@@ -258,15 +288,13 @@ Reply with JSON only, containing only these ids:
 {{"templates": [{{"id": <id>, "template": "..."}}]}}"""
 
 
-# ----------------------------------------------------------------------------- API
 class Claude:
     """Thin cached wrapper. The key comes from ANTHROPIC_API_KEY only (never logged)."""
 
-    def __init__(self, model: str | None = None, cache_dir: Path = CACHE_DIR):
+    def __init__(self, cache_dir: Path = CACHE_DIR):
         self.cache_dir = cache_dir
-        self.model = model
-        self.n_calls = 0          # billed calls made in this process
-        self.n_cached = 0         # served from cache
+        self.n_calls = 0
+        self.n_cached = 0
         self.usage = {"input_tokens": 0, "output_tokens": 0}
         self._client = None
 
@@ -279,42 +307,15 @@ class Claude:
             self._client = anthropic.Anthropic()
         return self._client
 
-    def resolve_model(self) -> str:
-        """Try the paper's model with one tiny call; fall back if it is unavailable/retired."""
-        record = TEMPLATES_DIR / "model.json"
-        if record.exists():
-            self.model = json.loads(record.read_text())["model"]
-            return self.model
-        import anthropic
-        note = None
-        try:
-            self.client.messages.create(model=PREFERRED_MODEL, max_tokens=5,
-                                        messages=[{"role": "user", "content": "Say OK."}])
-            self.model = PREFERRED_MODEL
-            self.n_calls += 1
-        except (anthropic.NotFoundError, anthropic.BadRequestError, anthropic.PermissionDeniedError) as e:
-            self.model = FALLBACK_MODEL
-            note = f"{PREFERRED_MODEL} unavailable ({type(e).__name__}: {getattr(e, 'message', str(e))[:200]})"
-        TEMPLATES_DIR.mkdir(parents=True, exist_ok=True)
-        record.write_text(json.dumps({"model": self.model, "preferred": PREFERRED_MODEL,
-                                      "substitution_reason": note,
-                                      "checked_at": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=2))
-        return self.model
-
     def request_params(self, system: str, messages: list[dict]) -> dict:
-        params = {"model": self.model, "system": system, "messages": messages}
-        if self.model.startswith("claude-3"):
-            params["max_tokens"] = 4000
-        else:
-            # Opus 5.5: thinking is always on (adaptive); effort set explicitly.
-            params["max_tokens"] = 16000
-            params["output_config"] = {"effort": "medium"}
-        return params
+        # Opus 5.5: thinking is always on (adaptive); effort set explicitly.
+        return {"model": MODEL, "system": system, "messages": messages,
+                "max_tokens": 16000, "output_config": {"effort": "medium"}}
 
     def call(self, system: str, messages: list[dict], tag: str) -> dict:
         params = self.request_params(system, messages)
         key = hashlib.sha256(json.dumps(params, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-        path = self.cache_dir / self.model / f"{tag}__{key}.json"
+        path = self.cache_dir / MODEL / f"{tag}__{key}.json"
         if path.exists():
             self.n_cached += 1
             return json.loads(path.read_text(encoding="utf-8"))
@@ -353,7 +354,6 @@ def parse_templates(text: str) -> dict[int, str]:
     return out
 
 
-# ----------------------------------------------------------------------------- per relation
 def english_templates(relation: str) -> list[dict]:
     mlama = load_mlama_templates("en")[relation]
     out = [{"template": mlama, "source": "mlama", "generated": False, "en_source": mlama}]
@@ -369,12 +369,12 @@ def paraphrases_to_generate(relation: str) -> tuple[str, list[str]]:
     return en[0]["template"], [o["template"] for o in en[1:]]
 
 
-def generate_relation(relation: str, lang_cfg: dict, langs: list[str], llm: Claude,
+def generate_relation(relation: str, lang_cfg: dict, llm: Claude,
                       max_qc_rounds: int = MAX_QC_ROUNDS, qc_log: list | None = None) -> list[dict]:
     lang, script = lang_cfg["code"], lang_cfg["script"]
     en_template, paras = paraphrases_to_generate(relation)
     tgt_template = load_mlama_templates(lang)[relation]
-    examples = example_facts(relation, langs, lang)
+    examples = example_facts(relation, example_langs(lang), lang)
     banned = [e["sub"] for e in examples] + [e["obj"] for e in examples]
     system = SYSTEM_PROMPT.format(name=lang_cfg["name"])
     messages = [{"role": "user", "content": build_prompt(relation, lang_cfg, en_template,
@@ -434,32 +434,31 @@ def generate_relation(relation: str, lang_cfg: dict, langs: list[str], llm: Clau
     return out
 
 
-def build_language(lang_cfg: dict, langs: list[str], llm: Claude | None,
-                   relations: list[str] = RELATIONS, max_qc_rounds: int = MAX_QC_ROUNDS,
-                   qc_log: list | None = None) -> dict:
+def build_language(lang_cfg: dict, llm: Claude | None, relations: list[str] = RELATIONS,
+                   max_qc_rounds: int = MAX_QC_ROUNDS, qc_log: list | None = None) -> dict:
     lang = lang_cfg["code"]
     if lang == "en":
         return {r: english_templates(r) for r in relations}
-    return {r: generate_relation(r, lang_cfg, langs, llm, max_qc_rounds, qc_log) for r in relations}
+    return {r: generate_relation(r, lang_cfg, llm, max_qc_rounds, qc_log) for r in relations}
 
 
-def dry_run(relation: str, lang: str, stage: str = "stage1") -> str:
+def dry_run(relation: str, lang: str) -> str:
     """The exact system + user prompt that would be sent for one relation x language."""
-    cfgs = load_languages(stage)
-    langs = [c["code"] for c in cfgs]
-    cfg = next(c for c in cfgs if c["code"] == lang)
+    cfg = next(c for c in load_languages(stage_of(lang)) if c["code"] == lang)
     en_template, paras = paraphrases_to_generate(relation)
     prompt = build_prompt(relation, cfg, en_template, load_mlama_templates(lang)[relation],
-                          paras, example_facts(relation, langs, lang))
+                          paras, example_facts(relation, example_langs(lang), lang))
     return f"=== SYSTEM ===\n{SYSTEM_PROMPT.format(name=cfg['name'])}\n\n=== USER ===\n{prompt}\n"
 
 
-def write_templates(lang: str, templates: dict, out_dir: Path = TEMPLATES_DIR) -> Path:
+def write_templates(lang: str, templates: dict, out_dir: Path | None = None) -> Path:
+    out_dir = out_dir or templates_dir_for(lang)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{lang}.json"
     path.write_text(json.dumps(templates, ensure_ascii=False, indent=1), encoding="utf-8")
     return path
 
 
-def load_templates(lang: str, out_dir: Path = TEMPLATES_DIR) -> dict:
+def load_templates(lang: str, out_dir: Path | None = None) -> dict:
+    out_dir = out_dir or templates_dir_for(lang)
     return json.loads((out_dir / f"{lang}.json").read_text(encoding="utf-8"))

@@ -1,0 +1,48 @@
+{
+ "facts": 1201,
+ "facts_by_source": {
+  "mlama": 168,
+  "wikidata": 1033
+ },
+ "facts_by_relation": {
+  "P136": 64,
+  "P463": 217,
+  "P276": 137,
+  "P413": 5,
+  "P1303": 45,
+  "P17": 476,
+  "P131": 234,
+  "P127": 23
+ },
+ "facts_with_multiple_gold_objects": 268,
+ "facts_with_extra_answers_by_lang": {
+  "zh": 267,
+  "en": 267,
+  "fr": 267,
+  "fi": 264,
+  "hu": 263,
+  "ja": 267,
+  "ko": 265,
+  "de": 267,
+  "es": 267,
+  "hi": 258,
+  "ru": 267,
+  "et": 259,
+  "ur": 260
+ },
+ "mean_answers_per_fact_by_lang": {
+  "zh": 4.483,
+  "en": 4.598,
+  "fr": 4.498,
+  "fi": 3.704,
+  "hu": 4.307,
+  "ja": 4.502,
+  "ko": 4.231,
+  "de": 4.43,
+  "es": 4.539,
+  "hi": 3.638,
+  "ru": 4.333,
+  "et": 3.846,
+  "ur": 3.824
+ }
+}

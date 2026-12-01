@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hindi. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hindi sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P17 (\"country\"): the country the subject is located in.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in Hindi (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] [Y] में स्थित है।\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X], which is located in [Y].\n2. [X], located in [Y].\n\nExample facts for this relation in Hindi (for grounding only; never put these names into a template):\n- [X] = गगाउज़िया (Gagauzia), [Y] = मॉल्डोवा (Moldova)\n- [X] = सकरया प्रोविंस (Sakarya Province), [Y] = तुर्की (Turkey)\n\nTask: for each numbered English rephrased template, write one Hindi template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hindi needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hindi that a native speaker would use, in standard Hindi orthography.\n- Use the intended sense of the relation (the country the subject is located in), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSrqyX4ztkuTVr3QqCv",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS+AgKEAgUGAI4AUIIdGhpbmtpbmcSDEJ/2spFdHmjTXG6zhoMiWW9OchpyNPuG6wRIjAivmjMzQXp6P0XI7kuf/ucJVshKGY+1mkgNR0ZOsL/uLUYvq/SzwZwvD7wSmbA2PEqlQgQ+Ycqzre+3WaBiUWtltEei+iBhFG5SGuGxuoZZq5FTxxuMBP993ygdLbv4HT6Vm12yCnOtaaVaCVLI5PdZ/0biOS2tiabjNxTlcPHEnbB1xQ2be+XtJ25iux2qCgjWbi9wiBplyyrIe5eOBhthzr8VjJrKcgiGSde3JPVuYWBQaWmqfGIqipXyH1u6sjhq3b6MBaVtlBaWGIJqxwb9szOnLl+7PI01U7pBfMy0Rn2IuFgnnEBqelNrGNQTATbIJhTab+a7KqaZautV7pNX7kpVsEFm+YfziA7SPX6o6RMHkA+wwFmA2OiPWzoALWgW6ITNOWUtT4mxPvowSAJ9iH3U6Mm4zqPgPiWS7DIvKfcZatXYlC+v7wUC2KwoMevmrmKNd3nygN0Ou+NC4hbewkr9Q78Pi7OJOW0yYBL7o7d7FEpinFUF3HVaDj4m0KO/WJpbFznFFPhMJSeUCv39uYWvoLHgpxLBngfEexAOJ1AF1BA9udSpn3i6UkGCLdQyGSbiruSq3wjDCUjNi0sLSgsDx8dhcse43SY3PBjCp59NR62y0aNvF3DPbNHOIvbQm/R8lyOi4+hz21hHPjqNmvGFuquzaHrofW0mbXTNvJONTk8sJLI/NrMQ6mtBqUDLsnqYQKlBAK3k65CNT6lKz2h52C6B2z9ukSBckqFlPLGDNdMnSTzwqfwFGljOam2dnbyqjwAeY1SkoRm6fIXd4XV7GOC2SXT6rBjs4znFQzqlk07xR4r2phrHnOSRpXkvnb6sVJcGDeM/+HSSTftbCmFGsDLYpa2LN6I/UrMSGiHFFwaj2iYJj3gzsuzyOB3UkMlapstbqJX4fCEWt7alhtFFuap8vvbyzyolkz6eFiIb2Y57wBa7WmTChSpjoBpdalFyBdKphyY4Nx3LbtdJqKO7zrL2cX601PmJ1LJXZU3N1xhp3vAklp5C/SXoAn0UKDCvz5XiRkYHb4h+JGJYHM7HnDXCZPadqr09Q0maVE0F9W2DlmTBXq/XET3kCxE+fEnJcOlXOFB/68odo9ZAlYO3I073tCpUlBVfZZTvit4egds+IV0CqXMyfVnKso/vFR8maZxmKGyKn5C7jhLcbrbDIYnUNdhmbnXICs2JYpMZFit73wUYAZO/zS9gJsaVN6LXwTXdsxJr3/cfXkk5Kkel60P64jtsujeU1zvEHBqu+hRzFzwOciVbKGTvnrebp5K14/vORR/YLdeKEtOfHKdQVBVF6UTflNj1cYnROrlB1Xf/kftnVP9OU9FfKE/9tDEMjapSulw+U7wW4mHKsR5QU03aWKvXkwimCG1nq3W7qal4+LHhWWj08yKJMP4DiL2CERbSrfrd9ntpD3LAK+oVBYJt4z3puiuSutbA9mg6jAtrq7SGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X], जो [Y] में स्थित है।\"}, {\"id\": 2, \"template\": \"[Y] में स्थित [X]।\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 690,
+   "output_tokens": 275,
+   "output_tokens_details": {
+    "thinking_tokens": 209
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:23:06"
+}

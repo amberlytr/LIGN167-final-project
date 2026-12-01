@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Estonian. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Estonian sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P276 (\"location\"): the place where the subject (an event, object, institution) is located.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in Estonian (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] asub asukohas [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] is in [Y] .\n\nExample facts for this relation in Estonian (for grounding only; never put these names into a template):\n- [X] = Rwanda genotsiid (Rwandan genocide), [Y] = Rwanda (Rwanda)\n- [X] = Kihelkonnakirik (parish church), [Y] = kihelkond (parish)\n\nTask: for each numbered English rephrased template, write one Estonian template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Estonian needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Estonian that a native speaker would use, in standard Estonian orthography.\n- Use the intended sense of the relation (the place where the subject (an event, object, institution) is located), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSw35NYXJ2LxpWnSx4L",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSuwoKEAgUGAI4AUIIdGhpbmtpbmcSDPHDT/ikevVCZNc1IRoM7wpwwKyeQEbrZoYUIjAOzuXZuLWKdscpNad+4GUs14egwy/Tzj3hXKxohqDXmqzDcUChSJb9wKi56VFTPG4q2AklN3KWPlLWS2wkkmJ0a9wHAHUZUB/jY72F/fHYTBJCuabPHWtX/wpXOsp5yisIDEL6oD3Ni++F8fExcfjg9TWhadFFYIrDj2iqIjZftn/STnjPYISD+EP38XRCQy4fIXexTbcSZNNaJRUG2z1azCphnUxyy2Hh7LgqEDrrZiV4XeTacoqLVdJ+lt4Sx9YXYw7bIrEjKtk0zj/2pFqSOUD3S6q3F20kWa9W77TGT28I3J0HSqhJhttN+dLKBGekGpn59+geaU0sZZBIW0DpMgtMLvMXf4HbBQwrlqEecIetul1Gipv/OynxuvKjFihGEPwesea1VC2FAxBp/ba3DyTzvGWMiIeiqWoxWuUtwDu39eF4YYJos1gvIHXBdYPF1zgWPEGR0Bo60X6jUzA8r6Sk0Add/XvERa/XaztpiKZq6FJ6u0s01CO+39nD+XPTDMuAW4lTA7K6AIJ2EYYQ6wvHA5ICw+4T1J0UbLQuXGzKr89ta5J1/lDCkg+V1naeSMjbYbGjClA7IyoDhISNvPj9/uLviCG/O1BwBgdMbzPz/fsg1MrGpYdTHKDXUrl71tlbH+6PzqJQAHZgE1l7lEzCnovoSuq0a+yS+Ur9q1InHQBEA4RYjWLd5A6uVJs0cXE10T8rDG/7eZTR6rNs949Bf12uZJzvcFFXJT8OtAK69h+HcnUQdLh9EBIERzOu0pU5IWxht4vHaXj3OXNVmQp2bWA4ugELpzERNafsCd1SQAnQRAFFzPSCCFzyzGCKoADYiExxgJ7+KXqVikICDib1zHpLa5aKuXoq2Mq4+ePjXWj0GkzS8KENGkXNyKlfqGkjBrhLAIQ1FVk8u/0eowhN9sbfdP0SFkKokWRhh3A1HKkMLpSsKSNYGLMmrmPykioG7t5J0IlHazISbi8upuCvUvr85pMl6Q6GsE9aVwHnYnLCZd5yauq8mFPQA4jBt+r5M7A1vQoogEMQ8AC0yu3V9UNL9XfF6GCJoe7fl1UtR/xST7JaF3vOVZ0F97YQMH+MXXA1e47SYYeckQij6+cDIhAlqXoC4lXzJDu3W+dJhSvpSSkFO3vQlLNi8yJUedHD7p+B8rKQRwe3zAaMGDM9nLY9GGsx/k2ygooti8MhhdpwEP/L2CoH3WfpobhW3tOdN+tIpGTI848E3/4zpc7z8+iavPdgV9IrCboNnHGs3wSgqdnWfe9RpFPuSq3xGS1956CT7vWHJr5QAedJW4rsaTkH48LCyIfPQ4C2wqrtj1lcAtP/uBvcmle4SoxJTcCh782UL6WmJtZhH2Q0c4BFbgJCYm83BuM8GJfOjwlhDZ9vzWgICks4kzZ1njf7oaL7ggbjUapn3CW5dSEMUoWiVFJPdMQXnTVdCetqp8sxL3JqlXzf9dwTU67JJIWqJHGRpjAqQtLywn4Ys0DErVKDVhkaWdQw4NICIt84SVKO42Av7CW6ZW0kCTmVk/s13N9V3yiZj+AHwuS0VqxjhGjmF1WfXX/R410Eh3+p6Qw5uhx2V3fpc+GuuED5DwNJ0Aj6XPw93CMhSQMHA+CYJs4b8Y1pX8shSeA3QUil6zWQPF/klFhug03glQPowU4Ad6yd1QqwdkTS94dMaDSRCxs11Yvprw+/mMwJ3Boa8cHKBYxe8HfpdxdyGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] on [Y]s.\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 688,
+   "output_tokens": 384,
+   "output_tokens_details": {
+    "thinking_tokens": 352
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:24:05"
+}

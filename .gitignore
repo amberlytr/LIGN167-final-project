@@ -9,3 +9,4 @@ results/attributions/*
 !results/attributions/.gitkeep
 .env
 .vscode/
+CLAUDE.md

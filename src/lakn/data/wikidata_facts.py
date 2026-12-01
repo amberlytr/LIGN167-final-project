@@ -43,7 +43,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-from .build_templates import MLAMA_DIR, RAW, REPO, RELATIONS, SEED, load_mlama_facts, shared_fact_ids
+from .build_templates import MLAMA_DIR, RAW, REPO, RELATIONS, SEED, language_codes, load_mlama_facts, shared_fact_ids
 
 WD_RAW = RAW / "wikidata"
 FACTS_DIR = REPO / "data" / "facts"
@@ -53,15 +53,16 @@ USER_AGENT = "rmllama-fact-builder/0.1 (academic dataset construction; python-ur
 SEARCH_API = "https://www.wikidata.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
 
+# Order is part of the cached search queries (data/raw/wikidata/search); reordering re-fetches everything.
 STAGE1 = ["en", "zh", "fr", "fi", "hu", "ja", "ko"]
-STAGE2 = ["de", "es", "hi", "ru", "et", "ur"]
+STAGE2 = list(language_codes("stage2"))
 ALL_LANGS = STAGE1 + STAGE2
 TARGET_TOTAL = 7849           # paper, Table I
 POOL_CAP = 5000               # max candidate ids enumerated per (relation, object)
-BATCH = 150                   # ids per SPARQL details query
-REQUEST_DEADLINE = 120        # hard wall-clock limit per HTTP attempt, seconds
-MAX_PAUSE = 16.0              # ceiling for the adaptive pause between requests, seconds
-MIN_SPLIT = 10                # smallest SPARQL VALUES batch we split down to
+BATCH = 150
+REQUEST_DEADLINE = 120
+MAX_PAUSE = 16.0
+MIN_SPLIT = 10
 EXCLUDE_P31 = ["Q4167410", "Q13406463", "Q4167836"]  # disambiguation page, list, category
 
 SEARCH_TEMPLATE = ("haswbstatement:{rel}={obj} "
@@ -81,7 +82,6 @@ LABELS_TEMPLATE = """SELECT ?s ?k ?v WHERE {{
 }}"""
 
 
-# ----------------------------------------------------------------------------- HTTP + cache
 class WikidataClient:
     def __init__(self, raw_dir: Path = WD_RAW, offline: bool = False, pause: float = 1.0):
         self.raw_dir, self.offline = raw_dir, offline
@@ -222,7 +222,6 @@ def _langs_sparql(langs=ALL_LANGS) -> str:
     return ", ".join(f'"{l}"' for l in langs)
 
 
-# ----------------------------------------------------------------------------- pieces
 class Candidates:
     """Lazily paged candidate subjects for (relation, object). Each search page (500 hits, in
     CirrusSearch's default ranking) is shuffled with its own fixed seed, so the order is
@@ -301,7 +300,7 @@ def mlama_object_labels(rel: str) -> dict[str, dict[str, str]]:
     return out
 
 
-def _bad_label(s: str | None) -> bool:
+def bad_label(s: str | None) -> bool:
     return (not s or not s.strip() or any(c in s for c in "()（）\n")
             or (s.startswith("Q") and s[1:].isdigit()))
 
@@ -311,7 +310,7 @@ def _simpl(s: str) -> str:
     return to_simplified(s)
 
 
-def _substring(sub_label: str, obj_label: str, lang: str) -> bool:
+def object_inside_subject(sub_label: str, obj_label: str, lang: str) -> bool:
     a, b = (sub_label, obj_label) if lang != "zh" else (_simpl(sub_label), _simpl(obj_label))
     return b.lower() in a.lower()
 
@@ -329,9 +328,9 @@ def check_candidate(sid: str, obj: str, det: dict, obj_labels: dict[str, str]) -
         sl, ol = det["labels"].get(l), obj_labels.get(l)
         if not sl:
             return f"no {l} subject label"
-        if _bad_label(sl):
+        if bad_label(sl):
             return "bad subject label (parentheses/empty/id)"
-        if _substring(sl, ol, l):
+        if object_inside_subject(sl, ol, l):
             return "object label is a substring of the subject label"
     if det["values"] != {obj}:
         return "MULTI"
@@ -342,7 +341,7 @@ def usable_in(d: dict, lang: str) -> bool:
     """A pool fact can be used in `lang` if both labels exist there, are plain, and the object
     label isn't inside the subject label (the same checks the stage-1 languages had to pass)."""
     sl, ol = d["sub_labels"].get(lang), d["obj_labels"].get(lang)
-    return not _bad_label(sl) and not _bad_label(ol) and not _substring(sl, ol, lang)
+    return not bad_label(sl) and not bad_label(ol) and not object_inside_subject(sl, ol, lang)
 
 
 def allocate(total: int, weights: dict[str, float]) -> dict[str, int]:
@@ -358,8 +357,7 @@ def allocate(total: int, weights: dict[str, float]) -> dict[str, int]:
     return out
 
 
-# ----------------------------------------------------------------------------- per relation
-def relation_targets(langs: list[str]) -> dict[str, int]:
+def relation_targets() -> dict[str, int]:
     base, rem = divmod(TARGET_TOTAL, len(RELATIONS))
     return {r: base + (1 if i < rem else 0) for i, r in enumerate(RELATIONS)}
 
@@ -377,13 +375,12 @@ def build_relation(wd: WikidataClient, rel: str, target_new: int, log: dict) -> 
             existing_pairs.add((d["sub_uri"], d["obj_uri"]))
             existing_subs.add(d["sub_uri"])
 
-    # object labels: mLAMA first, then Wikidata
     mlab = mlama_object_labels(rel)
     wlab = fetch_labels(wd, sorted(weights))
     obj_labels, dropped_objs = {}, []
     for o in weights:
         lab = {l: mlab.get(o, {}).get(l) or wlab.get(o, {}).get(l) for l in ALL_LANGS}
-        if any(_bad_label(lab[l]) for l in STAGE1):
+        if any(bad_label(lab[l]) for l in STAGE1):
             dropped_objs.append(o)
             continue
         obj_labels[o] = lab
@@ -489,12 +486,12 @@ def build_relation(wd: WikidataClient, rel: str, target_new: int, log: dict) -> 
     return facts
 
 
-def build_pool(langs: list[str], offline: bool = False) -> tuple[list[dict], dict]:
+def build_pool(langs: list[str]) -> tuple[list[dict], dict]:
     """Target TARGET_TOTAL facts, split evenly over the relations (mLAMA facts count toward each
     relation's share). If Wikidata can't fill a relation, its shortfall is spread evenly over the
     relations that still have candidates, so the total stays close to the paper's 7,849."""
-    wd = WikidataClient(offline=offline)
-    targets = relation_targets(langs)
+    wd = WikidataClient()
+    targets = relation_targets()
     n_mlama = {r: len(shared_fact_ids(langs, r)) for r in RELATIONS}
     short: set[str] = set()
     results: dict[str, list[dict]] = {}

@@ -9,7 +9,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .build_templates import REPO, RELATIONS, load_templates
-from .fill_queries import RMLLAMA_DIR, read_records
 
 REVIEW_DIR = REPO / "data" / "review"
 
@@ -57,6 +56,18 @@ def check(records_by_lang: dict[str, list[dict]]) -> list[str]:
             for q in r["queries"]:
                 if "[X]" in q or q.count("[Y]") != 1:
                     problems.append(f"{l} {r['fact_id']}: placeholder problem in {q!r}")
+    return problems
+
+
+def check_answers(records_by_lang: dict[str, list[dict]]) -> list[str]:
+    problems = []
+    for l, recs in records_by_lang.items():
+        for r in recs:
+            ans = r.get("answers")
+            if not ans or ans[0] != r["answer"]:
+                problems.append(f"{l} {r['fact_id']}: answers must start with the answer")
+            if len(set(ans)) != len(ans):
+                problems.append(f"{l} {r['fact_id']}: duplicate answers")
     return problems
 
 
@@ -159,10 +170,6 @@ def review_sample(records_by_lang: dict[str, list[dict]], lang_cfgs: list[dict],
                          "filled_example": fact["queries"][i].replace("[Y]", f"[{fact['answer']}]"),
                          "answer": fact["answer"], "ok?": "", "notes": "", "reviewer": ""})
     return rows
-
-
-def load_all(langs: list[str], out_dir: Path = RMLLAMA_DIR) -> dict[str, list[dict]]:
-    return {l: read_records(l, out_dir) for l in langs}
 
 
 def wikidata_review_sample(records_by_lang: dict[str, list[dict]], pool: list[dict], seed: int,
