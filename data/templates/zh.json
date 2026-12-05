@@ -1,0 +1,241 @@
+{
+ "P136": [
+  {
+   "template": "[X]播放[Y]音乐。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] music ."
+  },
+  {
+   "template": "[X]，一位演奏[Y]音乐的音乐人",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y] music",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]演奏[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]，以演奏[Y]见长。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y]音乐人[X]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians [X].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y]音乐人，例如[X]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians such as [X].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P463": [
+  {
+   "template": "[X]是[Y]的成员。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is a member of [Y] ."
+  },
+  {
+   "template": "[X]属于[Y]这个组织。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] belongs to the organization of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]是[Y]组织的一部分。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a part of the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]隶属于[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]隶属于[Y]组织。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P276": [
+  {
+   "template": "[X]位于[Y]中。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X]在[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P413": [
+  {
+   "template": "[X]处于[Y]位置。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays in [Y] position ."
+  },
+  {
+   "template": "[X]在场上的位置是[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays in the position of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]，司职[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays in [Y] position.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "作为一名[Y]，[X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as a [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "以[Y]身份出战的[X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as an [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]担任[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays as [Y]",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P1303": [
+  {
+   "template": "[X]扮演[Y]。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] ."
+  },
+  {
+   "template": "[Y]演奏家[X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] player [X] ",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]演奏[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays the [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]是一位[Y]演奏者。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a [Y] player.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P17": [
+  {
+   "template": "[X]位于[Y]中。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X]，它位于[Y]境内。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], which is located in [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]，地处[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], located in [Y].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P131": [
+  {
+   "template": "[X]位于[Y]中。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X]在[Y]境内。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X]可以在[Y]找到。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] can be found in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P127": [
+  {
+   "template": "[X]由[Y]拥有。",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is owned by [Y] ."
+  },
+  {
+   "template": "[X]的所有者是[Y]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] owner [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y]拥有[X]。",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] owns [X] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y]旗下的[X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "The [Y]-owned [X]",
+   "qc_regeneration_rounds": 0
+  }
+ ]
+}

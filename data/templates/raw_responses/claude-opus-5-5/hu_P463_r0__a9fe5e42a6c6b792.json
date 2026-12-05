@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hungarian. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hungarian sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P463 (\"member of\"): an organization, club or alliance the subject belongs to.\n\nEnglish query template (from LAMA):\n[X] is a member of [Y] .\n\nThe same template in Hungarian (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] az [Y] tagja.\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] belongs to the organization of [Y].\n2. [X] is a part of the [Y] organization.\n3. [X] is affiliated with [Y].\n4. [X] is affiliated with the [Y] organization.\n\nExample facts for this relation in Hungarian (for grounding only; never put these names into a template):\n- [X] = Adam Clayton (Adam Clayton), [Y] = U2 (U2)\n- [X] = Luxemburg (Luxembourg), [Y] = Észak-atlanti Szerződés Szervezete (NATO)\n\nTask: for each numbered English rephrased template, write one Hungarian template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hungarian needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hungarian that a native speaker would use, in standard Hungarian orthography.\n- Use the intended sense of the relation (an organization, club or alliance the subject belongs to), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJywnaKdrayLvnEBWRXK",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] a [Y] nevű szervezethez tartozik.\"}, {\"id\": 2, \"template\": \"[X] része a [Y] elnevezésű szervezetnek.\"}, {\"id\": 3, \"template\": \"[X] a [Y] nevű tömörüléshez kötődik.\"}, {\"id\": 4, \"template\": \"[X] kapcsolatban áll a [Y] nevű szervezettel.\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 758,
+   "output_tokens": 824,
+   "output_tokens_details": {
+    "thinking_tokens": 671
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:21:20"
+}

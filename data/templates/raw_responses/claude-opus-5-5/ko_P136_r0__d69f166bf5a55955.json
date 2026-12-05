@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Korean. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Korean sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P136 (\"genre\"): the genre of the subject; mostly musicians/bands and their musical genre, sometimes works such as novels or operas.\n\nEnglish query template (from LAMA):\n[X] plays [Y] music .\n\nThe same template in Korean (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]는 [Y] 음악을 재생합니다.\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X], who plays [Y] music\n2. [X] plays [Y].\n3. [X], who plays [Y].\n4. [Y] musicians [X].\n5. [Y] musicians such as [X].\n\nExample facts for this relation in Korean (for grounding only; never put these names into a template):\n- [X] = 어린 왕자 (The Little Prince), [Y] = 중편 소설 (novella)\n- [X] = 쥘 마스네 (Jules Massenet), [Y] = 오페라 (opera)\n\nTask: for each numbered English rephrased template, write one Korean template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Korean needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Korean that a native speaker would use, in standard Korean orthography.\n- Use the intended sense of the relation (the genre of the subject; mostly musicians/bands and their musical genre, sometimes works such as novels or operas), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJz2pu7WqfXn4cG16GWZ",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSmAsKEAgUGAI4AUIIdGhpbmtpbmcSDER8PzvkmnBao1lvmRoMxELsKDKQS30fyif0IjAREJfUEclRvyC56Y8IYbtmvL9KlG8dA9l4gZODPZX/4jdFTsudHm9crflpTsQYDYQqtQp4i7xImZI7l2qCaIP2o7kBO6G2LjRPF/XupFqUz2SXCfBIL0Iu8egO2qaP7SOeEO0ICAVxj1BYpvTGetvDHQj8LmQad7nigRDOlAg5b+1RY5kYcTf2V9BHl+6n2ogv22pLn7/iz+fTuNbTXe9D/uttVXdKTmQIUaC8gSzJ1LFXJbHM2rm1F1xFODA2QSCjbvv3EzJJ0puBPn8YfIpjeir3y/Rgk1FDWYipvFoLJs8b6IbxB9/Moe8rQyxBYBYDsOEJv5ZqSp1YBOlN3F5ezMiaKBapDwbrVgN3zwGXEqMzCAwf3qjWO+syIT6cvTEjYj+7iq9Jga+ZX0p0n0ghoN0vw1BFqqWBQrv70l1j54hSJZfohZyetpbO+a3Tb+1gL5U8IxedLTgmx+0HPrp3UYnKOymDrlIlbhdJkPkS9Ex8JdEFax3H3onDkrEDZhDVI9a0tCynEPyWOucC6/ugXTm03QqQrwQgV88rt+VDDEckPbHy/TwN2l0a8XNAPo9cSrNtILkdFkveJi59c3BnVdmbXkZc+Lc/RUyz0vXWiljRnOl2EsnH307u7gIl/SPo6/kOgzG9WMZbNt+dc7gxEVyEtTgEuEaV5ht7ULEPT5C7+F5ZvJRdUAIYn+y8lY5nDz9Si8ySWduVGHybKcIeJAy/3AbIlUq8dMikeIlgL+sd5q7l9AJmOOwkN1pMXMsVZI944nIySE6rxVIUmUjRkCkk3KGkOYdKeDGpjqeHq1Htn8kxTUD6yfM/JuJED3KTRQ1GUwcHN6ajhWqRhDWEkQG17HDG7UnHHqAs2w035DLTyqal3K9WQXr9EQGx+0Eij2xxXM7BHPOaWqXhg2n2kgxmK8ypnhf9/Z6m3vpRPnP90o0xJ4QIX/LXoGbNvqHck7aHKzU0JIaWGpph/alg+mRjiyYmSeD/Bqkihc+CxeYxCEjoDabzBy5gVcSjyvw3lP2Qh3SWgCBklr9vNBBOqlR4QA6Tru0J2RAGLXsOTNf5j5A9ckTqoDrfNLcw7v/Fu8926hfnDh0sP/PQdWSiWhupDsLH3fwO6Xv2ZseXuc6TPU390KmgO/yJM5S7RrkA6iBYcBbIdJx/TX9BK7fpfouIh5w42BiZ3i5upECoIGivQgIgvTY6NFdnXUl29RtR1X2a8cxbe52fRfyYWhNTVBG84am0LhvZYxDfUcJu9un09WVu2eypavcD2kFiDbHmzn4Qt1ijBH4ZUbuvgvXgl4rmN4VqjqueeOmWBRLqBdaX6/Ppt0NWqaRoHcQmyUaHkXUskkgHzDSV0CmJrraLw9lALXalTvvz8Az1JtNVLy2Oq6j96EinS6OAXQzJEG89dZay5dBBtqxFFVnFp9WXnauh6OtbpM1kDkBbKL19ZWn1vJ+YfKD4PhvdRZlXfVQaaEN1660BIFsw/a54///aS5s+zA2Nxwd63biheC7MzyPaJLKYmtnTfhiNPZ0DIPpBKMFk7wUiZGvLF3HnWp+jJjG8/sjhZVr9y9CygRtjhYkX8jqtbcOxT2wbWUuaw/1z3tcpUL6TFYnLZUERi61IPqRM42o/z9e7vToxFyiHGcdC7jtY1qyrN1+krj3ySf/cEewz1DsXHNwfpDF1vcr5Fwt3tDXeS3mggPmP4dXmCwAFUI0PeswVc77k6LRlIoGhZ6OUw4KnrIb2ravg6q2mgAQSCxpixyyw6tTuLd/R3YkK4XMd8jeMcVyjVRtjQHyB239Hdl0m2zu5/R8FhBKdIUSn+hcDyu61+4zYIKnbL31OScz++QyzGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[Y] 음악을 연주하는 [X]\"}, {\"id\": 2, \"template\": \"[X]는 [Y] 장르의 음악을 한다.\"}, {\"id\": 3, \"template\": \"[Y] 장르를 연주하는 [X]\"}, {\"id\": 4, \"template\": \"[Y] 음악가 [X]\"}, {\"id\": 5, \"template\": \"[X] 등의 [Y] 음악가들\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 778,
+   "output_tokens": 581,
+   "output_tokens_details": {
+    "thinking_tokens": 420
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:22:25"
+}

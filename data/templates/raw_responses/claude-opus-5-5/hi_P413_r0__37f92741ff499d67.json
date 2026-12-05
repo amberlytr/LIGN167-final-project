@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hindi. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hindi sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P413 (\"position played on team\"): the position a sports player plays (e.g. goalkeeper, midfielder).\n\nEnglish query template (from LAMA):\n[X] plays in [Y] position .\n\nThe same template in Hindi (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] [Y] स्थिति में खेलता है।\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] plays in the position of [Y].\n2. [X], who plays in [Y] position.\n3. playing as a [Y], [X]\n4. playing as an [Y], [X]\n5. [X] plays as [Y]\n\nExample facts for this relation in Hindi (for grounding only; never put these names into a template):\n- [X] = डिएगो माराडोना (Diego Maradona), [Y] = मिडफील्डर (फुटबॉल) (midfielder)\n- [X] = रियान गिग्स (Ryan Giggs), [Y] = मिडफील्डर (फुटबॉल) (midfielder)\n\nTask: for each numbered English rephrased template, write one Hindi template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hindi needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hindi that a native speaker would use, in standard Hindi orthography.\n- Use the intended sense of the relation (the position a sports player plays (e.g. goalkeeper, midfielder)), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSrMaid95cqKBoaMQXF",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSywkKEAgUGAI4AUIIdGhpbmtpbmcSDAmq0lQgDc5zOLWiDhoMMdkj0rXoiTro6UipIjCUBBncDUrMQfxJZ2EhFAI4dTmSnHHdg+f6BVdMc+h1X0hvti19SJhE9HV9TnFnNkwq6Aj1OVhCw3JzdgyPpsPwwCBGr7+BsDRy4rv+uMmBUdXdqPLJICq+SbVjuzbadioMM6mLnId+pDXJPs17oRmVwlX8mENTzL36tSO/Mzn0QEetETMTxSMZDXqpYDvQrajiSHbG53ozz7u1rUyj4XYxTvfWE1WSvngSkGBQ7kXYV720YDqmmgHZMtryK6AXNh6CLR0rrO7Kt5Qo8DwJW7A/maFreAHmPvaF1SDr3oud8vcLldkL+FOYRQznCPg6MGlNwNF3CAIIfFCwQGTGv/2Kv4UjUYd1AMSBHCp4Y9MaNLiVkcV5GPRx6SMzzVxzRg1iZvn27PKu8Fri9FR8qrcc6+9ogtN81iMLWLZSZqLA3RUAsr5PKB8b+OlKfcNKYEDXmBJ8FnSU+Eb2gcKZUyNIjGPTva6Ah1ZaPQrYz1hrjjoYx2dX/doZAYA9PhiEdwzImmILpVg+r2nGZjGOvLNUopZXVgVRod4F70ON7F23H7s3cBoQMXGCH8aDNrmkamEa76D2LIN4wALucoYBwfCjlCciSlA9N/aYVeS3JOmd8CPN5HinPby8/Sb8r57EbCOjnwqJTte7u+0uXpfh4S+OcK3+KBvrvpeIgPzXg6GPd2mv1qivUvYvoiWLYnfnTjAiH2NzFObl6jVLMf11Q3E+GTgUTz25w3MVcnRbv6JB40O3coCk2yUqTbG6J8HGG/ot0ID036yhaj7gXmtootVG/G8DScN7GpocEyi1cAb0KjUGqAY5jQT09faLszTbN1indqPuvS5RKUk1A2KibYP5Ic70lICrSezS7x9B25N0dBopVAw6fg7fbLDprZm76ZN+uqupV7kLzxgpH+LbW4fm9mSWaYKzS2nfXHGQufJ98vSv5wzztS0MPou2QGHTxD3DMEqDed0jag+64fm30DE1sUyDbdKIPsPBQ2A1QG+vaGJt/E5+WEsyQOB4W8oT8f1xfOffCj26QYpsKBGiDINZyNWnoBpaqLDDssP7voHzk+dE74IlOoiyD0P59FZIF1C/g9p3xR+K53lRulKABV9JhW07ggB4gk5vfUJ7rSk5B94CrRAnVmIL5Bqt6PdgrAS9c0MD+UgVOBt3jWxchagIxtV5rnchOCUpZpoRidv8vGcXk3iS5HIWHVu7c9EbRhhPrd9LNA/wseas0ZLsNuvi8aBFRq7WdD0JpcSLaRcgYr3g44CRXZu8/36zMm52ZHDxQ5uZsYwvAURWhqYI3+FobXbNGIQ20dqXKRpbpshr/Rj2iGJaECt7vMoMiXua5mbkYLuzvTQbpbv8psc61C2jDCUx3hGc1hiSwfsYVsxk2z5VpKLdxf8tBiAaS1XJBvxOccE0NQzOdhlkiVrK3jJgxg2txNF/xOkzrCWWGhGktNNgcNHXztSuln40jZTAni9W9Ccnk8O0uQi/MjxJzGlLsI0VsTai/icZ/Sd8rfS9ChKXGIxUfAQB4YKZDyA7T4O3heHssSJekL1JTGWmAAWOUjLWneQgRJooej4YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] [Y] की पोज़ीशन पर खेलता है।\"}, {\"id\": 2, \"template\": \"[X], जो [Y] के स्थान पर खेलता है।\"}, {\"id\": 3, \"template\": \"[Y] के रूप में खेलते हुए, [X]\"}, {\"id\": 4, \"template\": \"[Y] के तौर पर खेलते हुए, [X]\"}, {\"id\": 5, \"template\": \"[X] [Y] के रूप में खेलता है।\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 800,
+   "output_tokens": 408,
+   "output_tokens_details": {
+    "thinking_tokens": 224
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:23:00"
+}

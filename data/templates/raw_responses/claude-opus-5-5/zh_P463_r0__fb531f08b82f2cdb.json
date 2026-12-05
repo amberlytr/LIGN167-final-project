@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Chinese. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Chinese sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P463 (\"member of\"): an organization, club or alliance the subject belongs to.\n\nEnglish query template (from LAMA):\n[X] is a member of [Y] .\n\nThe same template in Chinese (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]是[Y]的成员。\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] belongs to the organization of [Y].\n2. [X] is a part of the [Y] organization.\n3. [X] is affiliated with [Y].\n4. [X] is affiliated with the [Y] organization.\n\nExample facts for this relation in Chinese (for grounding only; never put these names into a template):\n- [X] = 亞當·克雷頓 (Adam Clayton), [Y] = U2樂團 (U2)\n- [X] = 卢森堡 (Luxembourg), [Y] = 北大西洋公约组织 (NATO)\n\nTask: for each numbered English rephrased template, write one Chinese template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Chinese needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Chinese that a native speaker would use, in standard Chinese orthography.\n- Use the intended sense of the relation (an organization, club or alliance the subject belongs to), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJypGiX4RPKk2sg5ef3H",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS5AgKEAgUGAI4AUIIdGhpbmtpbmcSDNxQN1m3TBr1GQ9AvBoMH95+SbMdvwZyuBaeIjAqKBkGciOtoQLDJUESTght8WgS+sweit4zSktc4Z278HBML77Zf3R7r9gC2o98j8AqgQhGdTJtdfIJS3JvnxQyd4zeHRuUlJocQI3AvteoAIImqM89h4evwB3Q4TtcOBrg9xL4jPVU0aPPW4ZhGq1LqsOR0yB8e5QxwhdC+O54yZuo1yrdGlUy+ZkYQgoLYff+oWexxnQo7U4erksFVi00O1ERslPSEht7eLMOGkxwVAUOSVf/n2TFVaqmAvqusR1Exnh04sTwlFA5rpo5JXLqyHvqLkqZz5rs8hbl1uHwsLzkkbltCDh/4opN8AbyOnTLRMXC3C/6s7J5z5TXLU72bSSHlQb/rHYS8jEPER2mpeRN8Bt3rUJ56ouIDIHVGe4tROzfm9YQEzZuvIhmTMFV/1A+tIpL5akNkOadAzMwykSFpvgUKvXopxmrjRzTg0BV6vOVlP1ddE3s3IVO0GUkU5JfBC1ukoGQFzYaJLAmkA0QkCQXaO12jV6X+MLg9Pm3iacX1tohaBJOcLfyVK9afkqxmMulKKCKIG84c7AJsuJDUkTG/aEX8j99nw/2EBHKjueGUGIQ7VaAEei+YooGh2WUnJlh4HEZHcAoW/e8/NTWjeYVrnK18wCfMDBfFMV10jXvqfGUpnCn95rvtku/zq9yKlJjJO6J1G49lhvi/ezqQtMH9fJrgRHZHpVFGhFKEseMCy4Lsl7lVAlxdkRXwQgs3GMHcmMROIVqu6nCsAzY2+Pk1hfUdqO0wEqjqFVehwZP2IxJ6iBVM7AZ8LGyr2M3HWeibuNPDrCT1dnDo5R8ov/ShCR6JPMBT2ZVoOTYcGm9uAwXk45R/BYn2TE++BuQXMvGIZLa+LMM4tm5DSQeG998sLpRNSL4GmtTpxByAo0/cE8dd4vrGvUczm/9wqSh+qcFkTuVFmtUismEe/7Lw2WDa06dhAEPrmMQWcSsCSqQ12usBPlVzkjEq8r9aTu4RuYtCKfBN69GVXCg2vDudPDTBoe5aIVCCCeKiH/7JoX0MFSTkfDk1g5J//UVhYxIwX0QRPmdkaOsomR3Fot89hZwiHQ+aDD4E/U+Zgyuwi5lJhUFOWJIs/42oY5OEfr+nePWv28Ba0rHgePnoCOemaso5kFBRNf/d2MbnFQDywyppSCX45s/Jm9l1ovqqPvBFaJ3fHo/P8WEgpsbldBW9K0p/YQN/oU9y9qg9cq4+oIUPQSQk6jGHSRkqercsc/7uQeYVfAJhlEh4+xF8IOFvGSCaRj4DyRccGEIQFlttAeLlbsYQsOA8+9fxHlfz2oAJSCmVxxR2lCmS9hH4aevE0E3w2XFTMI6HSbIKT7eD4uFOiI75zTYMFMDXa/ZHeJJnClMvbetpK5eGVv6a9nWa9XW2tGaJHjhTGFj9mf3HDklY2ftt7w6OgJBnV7co6NqyxgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]属于[Y]这个组织。\"}, {\"id\": 2, \"template\": \"[X]是[Y]组织的一部分。\"}, {\"id\": 3, \"template\": \"[X]隶属于[Y]。\"}, {\"id\": 4, \"template\": \"[X]隶属于[Y]组织。\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 751,
+   "output_tokens": 387,
+   "output_tokens_details": {
+    "thinking_tokens": 267
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:19:34"
+}

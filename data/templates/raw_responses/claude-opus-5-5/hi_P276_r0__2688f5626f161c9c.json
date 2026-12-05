@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hindi. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hindi sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P276 (\"location\"): the place where the subject (an event, object, institution) is located.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in Hindi (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] [Y] में स्थित है।\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] is in [Y] .\n\nExample facts for this relation in Hindi (for grounding only; never put these names into a template):\n- [X] = प्रथम विश्वयुद्ध (World War I), [Y] = अफ़्रीका (Africa)\n- [X] = लाइपत्सिग का युद्ध (Battle of Leipzig), [Y] = लिपजिग (Leipzig)\n\nTask: for each numbered English rephrased template, write one Hindi template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hindi needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hindi that a native speaker would use, in standard Hindi orthography.\n- Use the intended sense of the relation (the place where the subject (an event, object, institution) is located), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSrFAkPXZoCVKhUgSxj",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS1QYKEAgUGAI4AUIIdGhpbmtpbmcSDAGZlOJ8VmSt2LO26hoMD2Y1uD6LLCeWpWAcIjDAFxwfsdo5hFff/qJbPk8zQPcZlYssNJkwIvfVxfRXaGi9/eigjGfuHf2saFjzl1Uq8gV/+9vRoT/pawsRjAVVaFZA2qTQjQ7kifteeR/XnKkTjJT/nP7bJ/T9KGOoTd6E7FIR6Ux7Xu4boYIwG4/x+T3SgK6RvTntKt2fwaWH1vu+GZ5CjB9JaS7EmTBQIdHdGPz26toNmZpp802uDV1aYDyqd0QySNk96CJ3ExK5dqXeaigqa351ftwp3heYx2VOmQ+IzCvHp0PxoM38tfzwrfUVlu7tbQt8psvGi9UIjJqIBLcmT7NFHpgpLZl+ALRK1Cws/4yElDOhruMVv8ETatniYJ6xHGxv2UmP0phNW+dXvBUaonlapCx0SvspAf9UNY8ADz3eUjqX1NfJx3vJaEt3GQQcg4Q9XF8z+PiObEWnB+1k9DTuUpqEV1ImtuqH+YVyymMcMTrRyzOQNtoRkTlyR/8/yX6I3tnZGHY8rS8b7IWfccYwG6run+JIKoA9iyYXWLUItqdddSJlf3/wzvbkxAntxlsn96/IUHhOJ39OYphM/1JMGad8RtywkJ2cTifV+jBHnK+PlabhXR0h+NwzIV7ZgHUQrIRfL3ug/JQtObbnnYZRB0HWBPFyCSnQ/MBVa0O10MB+h2dBGHZd9kvqJSQTTeLFhPCUfCF5LcRfC7m52ha4EGGZnMmTUS8KZ+qcW3tpCQM9ZoyqsTgrW47VI+IrVdQm1YFepCg+RnkLpIVS9KPs5BRGWk1WPdvcInpbwfCRLFqENMgFQmd6xl3NZLbZ8GbE3rnb4urBLl2zrfpyVIseNdz6tTRbcf0ftUaVoeXAKF5zAnhdQwxHYXDHWZnBFL54V3EYE4Av8yATKUI3WIS4dH0nCVpYTlNRWK5WrNiVvdD/UvG/m+a/AKdOsf0bq0M7CdcvpSXS2oY/wd3+nRFCH8nTxMgJ8+nUd24G9XGc+QTzjiZaqsjh1+gor2MWgRMlYE8ka46HezcTc1a6msnOZ0ySMwDC5WfIJ/KIQjMBnfg3YBEns6T7kPfdxGujSaS71+b/wh5+ahI4rXzjGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] [Y] में है।\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 705,
+   "output_tokens": 136,
+   "output_tokens_details": {
+    "thinking_tokens": 103
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:22:57"
+}

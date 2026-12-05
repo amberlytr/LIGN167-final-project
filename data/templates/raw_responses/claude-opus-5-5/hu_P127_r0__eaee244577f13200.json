@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hungarian. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hungarian sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P127 (\"owned by\"): the owner of the subject (a company, person, government).\n\nEnglish query template (from LAMA):\n[X] is owned by [Y] .\n\nThe same template in Hungarian (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\nA [X] tulajdonosa az [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] owner [Y] .\n2. [Y] owns [X] .\n3. The [Y]-owned [X]\n\nExample facts for this relation in Hungarian (for grounding only; never put these names into a template):\n- [X] = BBC Radio 1 (BBC Radio 1), [Y] = BBC (British Broadcasting Corporation)\n- [X] = Karaiszkákisz Stadion (Karaiskakis Stadium), [Y] = Görögország (Greece)\n\nTask: for each numbered English rephrased template, write one Hungarian template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hungarian needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hungarian that a native speaker would use, in standard Hungarian orthography.\n- Use the intended sense of the relation (the owner of the subject (a company, person, government)), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJyzZKvpvPDyHJtmG7nC",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] tulajdonosa: [Y].\"}, {\"id\": 2, \"template\": \"[X] [Y] tulajdonában van.\"}, {\"id\": 3, \"template\": \"[Y] által birtokolt [X]\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 738,
+   "output_tokens": 605,
+   "output_tokens_details": {
+    "thinking_tokens": 512
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:21:55"
+}

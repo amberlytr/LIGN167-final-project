@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of German. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical German sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P463 (\"member of\"): an organization, club or alliance the subject belongs to.\n\nEnglish query template (from LAMA):\n[X] is a member of [Y] .\n\nThe same template in German (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] ist Mitglied von [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] belongs to the organization of [Y].\n2. [X] is a part of the [Y] organization.\n3. [X] is affiliated with [Y].\n4. [X] is affiliated with the [Y] organization.\n\nExample facts for this relation in German (for grounding only; never put these names into a template):\n- [X] = Football Association of Singapore (Football Association of Singapore), [Y] = FIFA (FIFA)\n- [X] = Spanien (Spain), [Y] = NATO (NATO)\n\nTask: for each numbered English rephrased template, write one German template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If German needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical German that a native speaker would use, in standard German orthography.\n- Use the intended sense of the relation (an organization, club or alliance the subject belongs to), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSno3nnEsSTpWo7pyJ8",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS5gcKEAgUGAI4AUIIdGhpbmtpbmcSDAT9Hd+a8WcBlw5lMhoMfIrT5KEJzE4lpjKxIjDFtGkxms6k2YD7NdFbnW47+FjVuGoWQFV+LCS10LD/YKoUtAAarGOlNSlMTGDHcEUqgwdcJ3Nic6ynrpZhFy8WTmgizPqEi8Vqs2b8rDwYrHWLTsodsOicRuSGjKICUc9SI65EUKXkoiKelkh5a5aJuExGqm9E6x9ZG4Co1ma6gyjP2Uf5/3MqyEZSmgnFx+EGIwAdugZTheVZ8WTaTlZK3MR66mbGgy181JrEP7CVL7p7ulxDRpVz3hbAxB2mz6sMWPsd2zcfXWiEFQT2u/Hl/9ZSaRtmCYWin4ht0aiXtnybSGl0Mkf2CJLncPABhmnLztjusfpzqNfIuSYc8PasuVznlAQoOMz0SWjImAj/jUjF7rHNwcipEgRWz0EatIhYavmEgURWHBc3wjNkB44gVXr5MqLCKzmYgl3DRBwE4NbhjZPIFuizEpU42OenmwCoGJmaOytY9xlf5e4cJWciJ1h2EH4imhHw5dn2QLQlXr3tSPW0W0if0iS1g6Maf7r92uVXafVCqBrkHIUPQJBv/8IXmm1P2aUkMR4y806q7mAUC/XcYRISbdueUxQxCnqXAut9z2YIWK2QKUTDckjWSSHrW+SzL+qd34XwfmtS1gXt+ldyIHfC924t9quDFcph4cCBWJfhie/2wXjC5Rgqf4FLgtqFQ0Fku7YRfL+CHNhiIPwNXVPdaOm2O9xnQmHwiWR8G6gOv8VTMmu9HvlkuB2QfpNipqRO2L3IDw4ajM3Lkshc+9EBWlsB/2swU+VqQGdKxog98gVz/r/FTHnYfEF5clrni8JV8YoLslNZWi7HxnnSFPnYT0Jgt1UIrdUQugLBIbKnzoVBLCQupjF2D73NdnPqSuViZGIXNNc0aKP4/WITIC+Gn8l8zXQKxCI4tfrGLqPlqNp14nq/I7GTZiqdxlmmWShc3RVrJY9sh0b5HuJf6ccQMibTGhoBzd5QWXFa8keyTrj71t1cIG1dqn+q5QiIezB6P9qMM4NZlfk6z+IuLF6PqyuS4NlAi1qHlkdZ+n+f5fJULXrOUX3JAC6r8vN10h1B3MRTFAeS3xPJGLWXmFpL6mdxYpGVEhigDw7ay7h/LoaXskhgxhFBtK1xsoq4S/6PjC6NUiFR8p55UzVj9VF1idGv1VAF6+7bz7nXL4b5QIdtwdLl+BNPDotA2WbKkmxHDu5Z+Glb5dCuMQ7/XzDzIla10u0LZREH2Iwkzk5vxZVPdv4CK1098/fhlxV++Iq4wWTx4tLH5m67EMhkRhgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] gehört der Organisation [Y] an.\"}, {\"id\": 2, \"template\": \"[X] ist Teil der Organisation [Y].\"}, {\"id\": 3, \"template\": \"[X] ist [Y] angeschlossen.\"}, {\"id\": 4, \"template\": \"[X] ist mit der Organisation [Y] verbunden.\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 716,
+   "output_tokens": 344,
+   "output_tokens_details": {
+    "thinking_tokens": 211
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:22:11"
+}

@@ -3,10 +3,16 @@
 # TODO: pin exact versions once the pilot runs (AMIG predates current transformers releases).
 torch
 transformers
+tokenizers
 einops
 numpy
 tqdm
 pandas
 matplotlib
 seaborn
-# TODO: add what our own code needs (e.g. scipy, scikit-learn, pyyaml, anthropic, lang2vec, dendropy/ete3).
+# Data generation (src/lakn/data, scripts/01_build_data.py).
+anthropic
+pyyaml
+opencc-python-reimplemented
+python-dotenv
+# TODO: add what the analysis code needs (e.g. scipy, scikit-learn, lang2vec, dendropy/ete3).

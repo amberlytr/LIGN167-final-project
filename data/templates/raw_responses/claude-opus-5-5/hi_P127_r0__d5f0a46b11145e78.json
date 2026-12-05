@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Hindi. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Hindi sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P127 (\"owned by\"): the owner of the subject (a company, person, government).\n\nEnglish query template (from LAMA):\n[X] is owned by [Y] .\n\nThe same template in Hindi (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] [Y] के स्वामित्व में है।\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] owner [Y] .\n2. [Y] owns [X] .\n3. The [Y]-owned [X]\n\nExample facts for this relation in Hindi (for grounding only; never put these names into a template):\n- [X] = बीबीसी फ़ोर (BBC Four), [Y] = बीबीसी (British Broadcasting Corporation)\n- [X] = फ़ॉन्टाइनेब्लू का महल (Palace of Fontainebleau), [Y] = फ़्रान्स (France)\n\nTask: for each numbered English rephrased template, write one Hindi template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Hindi needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Hindi that a native speaker would use, in standard Hindi orthography.\n- Use the intended sense of the relation (the owner of the subject (a company, person, government)), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSs76MRB6UJ97wcGtKj",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSxwkKEAgUGAI4AUIIdGhpbmtpbmcSDMe9OeTOHGH2i80qwhoMp9KooHYL4WGQBa7xIjDN/M6OXZtGH+dHpqneSCjTEY8Vm8Jf05f3GKUVjfV1BeosuQEY7EScqA0cR3EmI8oq5AiurrQuDncEJCXvLHjRqs3/NS4CfkVzp99jDzMLb6W+AIGm8fZm9TczRu4SUCY7pa5EvqUbgE8U8cVWEccQjbhNJ4rRcWQtR68UKvln35GCse67Kw+tkNOvQ79yZffZLI7K80D0QLE7r7qhz6NG+/vjqLE5acWx7l5+hdWFkz4eiY4Q/t6P3YXQbA6UDSY+UvPwErOm6lOEPqy5NNbJfutC1Jqs3mzJn3tI3rfiWmWfWuwnFCQEa7EEl2HntabTzxnwvS8nqxNntkmA9kXA9yxtlSlNGG32tOrD65rsN9ldG59DOr4x8fDV1Oq/JeA9lelcPBm9sRi7ALDNdAGw2uiW7cw/z/s7NpN6ZPkIsqd4tlCNOaPTXx16SgXtzhlOUz+MhVajcJZM8XOz5IoT07szftPYhztr2uy+UsjZ1gODlhD548z3izzt5b42Ujac+9dI0KruxvefTavw76YbzdDSBLqeOaI4qHtQYUVeXTlY8K3/I6h3PdBd9G7H1J3FnMNzAUHY7FyiTmE1hpJvDFXxyggh4Nd2+4fyL4ZfD+DJtlXnvMtktdDLVMODPv47iQirKm/tVc9S4hBR/jGz0vYgG/dRapf37O85kPms3+gl6GcKcPOTMqDVS68c3TMvw3Ma98V58J1rF1FsaGBeRH/az4hxhBmgER600vk4nVlHWrthUp6M9AiWhORqkdNh3UqZ7OSAHZYYYGp96hHpZ+33apEfve0Tib5AHCzmboqv4VyZg/buYLgFauZ2Tk4e3CHF2XFLYC8/ZvBvV+N50YNItvZtdGDYPlclWmGhxM0tfhXtVwQNWj8RedwypxBWcT5CzG6rYvCTgIG4GZ7mocdKRzjgYvkauCfGGWebXhTPifhz581yGg3Q52c0qKNk5JVsZOBnhS0wQ/el6KsnFe3z+eGVFSXlQrj052osWtD05f3K8q4aLUaPxfcPanLsMHIMEsA3OLsQDoBdhQoTlp67pTtoPlW0Top/f21tPX7CJt9An2RmXh/E0PrvU5NFXtF0llHfo2RlKbMvZoxOFPEacdosf7QB0qojt/sLKzoAG7WcFzMJVqPUuHNdFtHHL3TOEyNkYthNdCs/fwyKheTDjcSqdr/dEShk92s7KsJDFM64aWqon7lIRAZbimfzbWhL65JKlBA5BsGX6kGzzYUtsWr6KouwnzdQOjfyIx9bjLYmghpWeCXSidZWTZzs+8xgwJMAQZPd45XeSENdbAcGMUr9mu9kcnImcR8s8FB80Y+0x46A9CiBVCR7M0p0eeoIT+BC4qWb7Frl5JjQzD3KtHRPYHDfkrl/lDIRMB8X1DKWPJlrWUfvpOp7Jm4nhJEJ+qmWpLHve/xfp9OezgOBODfEA7kMSb256wYX6G6bZJk9iJ+UdrD46THjtGDC8RXv7JikqmgRuNGY/AVDftwIWTvDgxoiXE0uZe6yRMdwmK5C7CRQ/uikaExtmhNDZdi6bi7Y0+sKugKfUACQhvZSDhtQihgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] का स्वामी [Y] है।\"}, {\"id\": 2, \"template\": \"[Y] [X] का मालिक है।\"}, {\"id\": 3, \"template\": \"[Y] के स्वामित्व वाला [X]\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 744,
+   "output_tokens": 359,
+   "output_tokens_details": {
+    "thinking_tokens": 261
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:23:10"
+}

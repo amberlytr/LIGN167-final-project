@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Korean. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Korean sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P413 (\"position played on team\"): the position a sports player plays (e.g. goalkeeper, midfielder).\n\nEnglish query template (from LAMA):\n[X] plays in [Y] position .\n\nThe same template in Korean (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]는 [Y] 위치에서 재생됩니다.\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] plays in the position of [Y].\n2. [X], who plays in [Y] position.\n3. playing as a [Y], [X]\n4. playing as an [Y], [X]\n5. [X] plays as [Y]\n\nExample facts for this relation in Korean (for grounding only; never put these names into a template):\n- [X] = 크리스토프 크라머 (Christoph Kramer), [Y] = 미드필더 (midfielder)\n- [X] = 펠릭스 마가트 (Felix Magath), [Y] = 미드필더 (midfielder)\n\nTask: for each numbered English rephrased template, write one Korean template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Korean needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Korean that a native speaker would use, in standard Korean orthography.\n- Use the intended sense of the relation (the position a sports player plays (e.g. goalkeeper, midfielder)), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJz3jbeJ85DPFoCMLv2F",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]는 [Y] 포지션에서 뛴다.\"}, {\"id\": 2, \"template\": \"[Y] 포지션을 맡고 있는 [X]\"}, {\"id\": 3, \"template\": \"[Y] 포지션으로 활약하는 [X]\"}, {\"id\": 4, \"template\": \"[Y] 선수로 뛰고 있는 [X]\"}, {\"id\": 5, \"template\": \"[X]의 포지션은 [Y]이다.\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 776,
+   "output_tokens": 711,
+   "output_tokens_details": {
+    "thinking_tokens": 537
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:22:40"
+}

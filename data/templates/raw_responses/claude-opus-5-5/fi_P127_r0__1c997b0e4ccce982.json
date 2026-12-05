@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Finnish. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Finnish sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P127 (\"owned by\"): the owner of the subject (a company, person, government).\n\nEnglish query template (from LAMA):\n[X] is owned by [Y] .\n\nThe same template in Finnish (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] omistaa [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] owner [Y] .\n2. [Y] owns [X] .\n3. The [Y]-owned [X]\n\nExample facts for this relation in Finnish (for grounding only; never put these names into a template):\n- [X] = BBC Radio 1 (BBC Radio 1), [Y] = BBC (British Broadcasting Corporation)\n- [X] = Karaiskakis Stadion (Karaiskakis Stadium), [Y] = Kreikka (Greece)\n\nTask: for each numbered English rephrased template, write one Finnish template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Finnish needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Finnish that a native speaker would use, in standard Finnish orthography.\n- Use the intended sense of the relation (the owner of the subject (a company, person, government)), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJyw4Ma9cHStbvrW5chi",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS7AcKEAgUGAI4AUIIdGhpbmtpbmcSDO9apkLZwASn6xPYPRoM3X4Ee1JAUJT3ZgcFIjBSL/i+RUYuAN5n8eb3wPcB69lRz2qGmyglCTpqqqpvKB0WXA/1lLaSKGt3W+F3YJoqiQfK0zZ01pb/X8lXzpPBdBcSMrsqD85LXqs5/4SWiFeJexOYnGFQMrPsPEHVVBdQWxNgNXdChILyxdaM3ednpF9LtbJR8ba37lbiWPoa2Lcfc5cj3HhaEbe/ASZ011gQqsZxzxZJkYAaOBS/pfJYOGPkz3Zl2BzKhozxQ4LotTpSFCMAVKHzvwV7LCjllxSAhgO+quKZEUMBpJuoDp27q40GtPnutsB9n4/3g2KhepLsdJfknBIK1t7f0gDuYV+7UhUTsvQQeYiKBVLSMB7zzsQlPditH1GZIPbpB+MKjAj+NLAbUCMhAJ/KqWXkP9Pp8WzzmbsZXcqfhpYRt0UVP71R4p60ACKBGYPwBftX1dVanyK7lq5EvS1mnBUwODmtEwjLrPKTnePR0eQ+GXrzEjwgGfQLSHOnEKJwW4Lsnv7NlBfXNn46qe4lhTmbZp2we281aaq5ES8NPQEvRPTbdYoUVoXapPCQz09/FbIpFwwS2/GNMLUrhyVj0PsJHYzOEA8FwnnywECiVdWylgHjqjyTWpb7PB8MabDwyNrDvO0fTPj76BX8anVbTaEHLKPyMk/LvuLDC96Tr8xKkyqSkDgWnW6pUw0Dcuxiel/3/twYdoB5SUKipjnjgmRiUcCuvuIO2nEpHYsBxCKWYMCazR3FPWz3EX7n3QaX2ohdCj8QcCSDtm1KEORovAmL9VMLXpc9eSfghlL7fOCOd7uMUcI/2wX8FqUdqoEyDe8xRWbXESjJB3zepSO+myYpt8/CrrU4ck61W/6UkHcOBd2dtNwfRPWWos+fRqPfzPZuFO3F7TR0xUpWx2PS9fB5wilHDbcTbkqkFCSDvZCSjzniLSAHbUtY5QzVHxRr90P36hCRiZ1+yepE3HOVu7iDl4LS+jlKUZ6VR8Kudpq1bxrOG6KBkVLgP8p1tTqIV3qSGSN53s6RF/UjNBytyzpuKJjhEH3gBgr+7Wp2aN5Cqkf4y06vdYWL4MlJ6piwCd8EBmqASyCToyic1x4iUhjNs7z4EQ/HnLl81Es16dv/ymli5r0jYn1LuJQfci/loM+11LrI+0ORSzjFsE4bYCmmcxpMQ6zDgHkC2kNHuvle2qId6PoPGgb4Fwn3qlyUhqKqOcI739iojyPt+zqgPvrg4nlduxvHZiQy+rtttjfVl6LYF8tjxyyBngfDb4oqwi0txwFaSUwpk1QuQAP/4xgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]:n omistaja on [Y].\"}, {\"id\": 2, \"template\": \"[Y] omistaa [X]:n.\"}, {\"id\": 3, \"template\": \"[Y]:n omistama [X]\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 724,
+   "output_tokens": 316,
+   "output_tokens_details": {
+    "thinking_tokens": 226
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:21:05"
+}

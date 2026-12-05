@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Urdu. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Urdu sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P1303 (\"instrument\"): the musical instrument a musician plays.\n\nEnglish query template (from LAMA):\n[X] plays [Y] .\n\nThe same template in Urdu (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] کھیلتا ہے [Y]۔\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [Y] player [X] \n2. [X] plays the [Y] .\n3. [X] is a [Y] player.\n\nExample facts for this relation in Urdu (for grounding only; never put these names into a template):\n- [X] = لیڈی گاگا (Lady Gaga), [Y] = پیانو (piano)\n- [X] = وولف گینگ موزارٹ (Wolfgang Amadeus Mozart), [Y] = وایولا (viola)\n\nTask: for each numbered English rephrased template, write one Urdu template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Urdu needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Urdu that a native speaker would use, in standard Urdu orthography.\n- Use the intended sense of the relation (the musical instrument a musician plays), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSziAw2CCmEFEU9hsJt",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS5ggKEAgUGAI4AUIIdGhpbmtpbmcSDIx5KKXDh7z3UYBFsxoMuZibvkxES1WOw+guIjCzjycaX7L275hfUv0R5gNa45xxM1MBJlAlt5Q4IEir4YEFu6Cf5SgaBSoj/9/iECcqgwhUso8ujbnQId9O0ccvcUgfbvaH2Qsb7WzCF5v1cG4lb2y/t/6oNa87bUk5rVIyK0sB/kriuWyctTyRTkAuatiYNvlq1X4aA8o5VVCdnBFt8xHm1mdjAcdxetaPAFsKfDKO3va7zUOhmlvzZXlWrpfsnqhLDuACmxe3ppvqFm5b4u0n/q7hpRxK5w4otFh4bvUHaExqXLoMMWHY/bSSpZLOzwSMlkyrhPlnF0gybUvj9RuDb9QdivmrqtG1KKQyrgoFPz5Y01PeakhOhT6f27yAi3peEOiESaWNwqu/67QrrD3GbstJtQfBcU48ptfnStvkwQuGm/peAGVsXjiEWWndz2CwvQxQhgC/gbXSpRd3OPPhimODwXX4S0EDz4XA6isuXTew0Oh/yhCQ6lCxZaz/V6h/zQxq10M9g0xylb1zOM2H7q9mO3uB+r13w8L3wLK4m2+s60d3BQk/aMrfNWJTRvlX9kguCSNvINFR0QoiIwXeZeBttuGC/cZLFHZpfhVrEyfsbd8KZXrG/LKfZEnd5ussao4RhbE3BaRrUQlT4GVxnte+OqNwoO+4KG8TmXxCFBe9m49GD1BP72kbtMGCa4TW1nktB6nD++YQDWMO4/QDB6DBtFoG8u5r6/67RJoSy8THCfZK2T0IGFFAGWgzRWJ4en7ghHm64hzptNJKs0TVmeKdI0qU3xQoyAjAlX7sEOnX/kMCzKsEorWnvdGzh3/9MQjhCAhsFxxqsb3RDkq9U3GFm3Ve00szYHL004YpyTR3gKedGeVfo3xZdcwB++QG6+YiqjErldEufGrJDDJ0QBEFtu9/ik4Rv+0hMUS9JbcipbmjGOxcGjhkSu4rjNaMF7rukMwwmRIbegUC8bFBVUCMHH8L41w7v8Zxsb6/6OXVfx5HkZLdGBe/mMkoiWKiEVY3sXyp2NI3crAinbN6k6xF2zJbzsRnyUesT625psaOFRa11nAHQRM8an1jWUZ2iTuJqphjSNQE+/FRjWws3YGQp5YLeL+9sov7t6e9IwldT/V4yX2TkIa03LA9BVoKLkySl+tUch69V9Dk/CC+ptXhuNmlbTYo5sSnkIS+dl9HRHBd/hW2DOevP2zUJuvDYiG65Pl65fjPY99yxgSl6YLeJfqDDTPMJHtzXnsha8E+zn1KfCmA9UORBKlPpIzNv0Lc0ArAw5t8YZ4ZWydMM0vpEbw95O0bmMQ7s5kfv1xsteFTyeH3YoGv/X9m9xQ1YXyTIMZJ36xjHBUZ2h1+uFidpk/0OZcUV9O43gWFq733xmIL4bp9KRg/wPHJcS4zATJzh1DE/dfs3YcUdlK6IdLl7K9oIDFOOphP6Kmr/Fj8yHMY0uAIyMcwwK2Kw/ejGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[Y] بجانے والا [X]\"}, {\"id\": 2, \"template\": \"[X] [Y] بجاتا ہے۔\"}, {\"id\": 3, \"template\": \"[X] ایک [Y] نواز ہے۔\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 718,
+   "output_tokens": 380,
+   "output_tokens_details": {
+    "thinking_tokens": 281
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:24:53"
+}

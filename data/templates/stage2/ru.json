@@ -1,0 +1,241 @@
+{
+ "P136": [
+  {
+   "template": "[X] воспроизводит [Y] музыку.",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] music ."
+  },
+  {
+   "template": "[X], который играет музыку в жанре [Y]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y] music",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] играет [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X], исполняющий [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "Музыканты жанра [Y] — [X].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians [X].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "Исполнители в жанре [Y], такие как [X].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] musicians such as [X].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P463": [
+  {
+   "template": "[X] является членом [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is a member of [Y] ."
+  },
+  {
+   "template": "[X] принадлежит к организации [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] belongs to the organization of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] входит в состав организации [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a part of the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] аффилирован с [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] связан с организацией [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is affiliated with the [Y] organization.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P276": [
+  {
+   "template": "[X] находится в [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] располагается в [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P413": [
+  {
+   "template": "[X] играет в позиции [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays in [Y] position ."
+  },
+  {
+   "template": "[X] выступает на позиции [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays in the position of [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X], чья игровая позиция — [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], who plays in [Y] position.",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "Выступая как [Y], [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as a [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "Выходя на поле как [Y], [X]",
+   "source": "claude",
+   "generated": true,
+   "en_source": "playing as an [Y], [X]",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] — [Y] по амплуа.",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays as [Y]",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P1303": [
+  {
+   "template": "[X] играет [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] plays [Y] ."
+  },
+  {
+   "template": "Инструмент, на котором играет [X], — [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] player [X] ",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] играет на таком инструменте, как [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] plays the [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] — музыкант, чей инструмент — [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is a [Y] player.",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P17": [
+  {
+   "template": "[X] находится в [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X], который находится в стране [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], which is located in [Y].",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X], расположенный в [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X], located in [Y].",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P131": [
+  {
+   "template": "[X] находится в [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is located in [Y] ."
+  },
+  {
+   "template": "[X] располагается в [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] is in [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] можно найти в [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] can be found in [Y] .",
+   "qc_regeneration_rounds": 0
+  }
+ ],
+ "P127": [
+  {
+   "template": "[X] принадлежит [Y].",
+   "source": "mlama",
+   "generated": false,
+   "en_source": "[X] is owned by [Y] ."
+  },
+  {
+   "template": "Владельцем [X] является [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[X] owner [Y] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[Y] владеет [X].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "[Y] owns [X] .",
+   "qc_regeneration_rounds": 0
+  },
+  {
+   "template": "[X] находится в собственности [Y].",
+   "source": "claude",
+   "generated": true,
+   "en_source": "The [Y]-owned [X]",
+   "qc_regeneration_rounds": 0
+  }
+ ]
+}

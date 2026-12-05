@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Korean. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Korean sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P463 (\"member of\"): an organization, club or alliance the subject belongs to.\n\nEnglish query template (from LAMA):\n[X] is a member of [Y] .\n\nThe same template in Korean (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]는 [Y]의 멤버입니다.\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] belongs to the organization of [Y].\n2. [X] is a part of the [Y] organization.\n3. [X] is affiliated with [Y].\n4. [X] is affiliated with the [Y] organization.\n\nExample facts for this relation in Korean (for grounding only; never put these names into a template):\n- [X] = 애덤 클레이턴 (Adam Clayton), [Y] = U2 (U2)\n- [X] = 룩셈부르크 (Luxembourg), [Y] = 북대서양 조약 기구 (NATO)\n\nTask: for each numbered English rephrased template, write one Korean template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Korean needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Korean that a native speaker would use, in standard Korean orthography.\n- Use the intended sense of the relation (an organization, club or alliance the subject belongs to), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJz3DhZ4ih1n3p7ECVgo",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSoAoKEAgUGAI4AUIIdGhpbmtpbmcSDM2OEBEn4SGFhd0tVhoMfnfbgWQlZfAVQGAxIjBU029ESD9vc9u8wlbzy15Tzk/dmeKLe/I2XWn/0DoLOZvTe4A2DlE42o5sw3xok4IqvQk0IlnsMc1HLUdNlylNeurj3fTqyESCnP6nPfDH0KVDMHCEQHkllplM5zkKeQrQO/O1T8mschVbPgtfMQL1BVrgMZgIYzP845byTqgAvyEupFuRt1QXxYc95pRdeXFLA+VGdS5qkrfhiu0kCqteHfTSARHY1iC4DIOyUNrzCNZ2eyds1Lj3WsRsuewI6O4r/FZSfHTf+FGSf5uxydrgx0kIJfKLeIs2gDMZQGwU3Imnw6vZVZAOjonlLnrgrF5Ag80MpxJpdUFqMKUmUN9FFUliIl3pWayylz+1Ruih0Jcjg3inBg8N22pjSHI544eNmjF18BuWPblrm4BYDIyCvsZ3NCCS+qraP/bPcObVHJKQa75vsJAcqmV2W7G6WHED+GYW4dttlAWcTQoAOPYQBhBbb8ZlJGaYU75M3fAuEdJVXB7jvkbbWhI4dfJ83aD8Br7eXg/m3fjNKE7MWGtWJuCZoRrHVWl2i56FHJTa6cBqgGSZhdlPXwn2DpthIC/xVC8S+R2gJ6OnWVzIuPZN4BNPuLFwIuuKx7fzVOqsaaKulqGKUpw8ubTaiJWPdM28mDS4mTIRrEP0UWq0j9K/Hu+dEA4QmR7xXRD0gBpd2J4Upl0BoGdqmwBXAJyAriB5EoKHPo6duAzg6b8I/vWHEL2uP8BSYraBjyDNasnv418qjoFIdDn2ytD4RxTEZzodTIaeplf6u4lgqgN4JHGSY02QFe2njA9xFwLk1KMR2BFMua5/AdUz/Lv5UiRbC7IPK6n//h5h3d+B0nYP9GJYEyopfGOJekiQklSaim5FDSgec9cPye8BR5B/LPCdqfOKxYhtvuIw1EQFLb92K/heTrneVbjpZMWVr85rznpZq5P0W8DVkdQwSLBhn+pjzhbhLB6xoRNdOISMQb3fGA+pDs50Fc4X6bD9KIjfhGoFOT0DrSJ8B7L5zSyWtPvZuq0TGONMhalPhjFoxsBCGBQjSDOFIk478PbiQZQ31Sz2bh8/nljGQZPjxurmH5TNmjOk0ToOYkr++051/YRURvkyqKKKYLE9wEVCP8Ggc/4SirvLLN6/n9TOSJd1oTf3OIODiDUYpoQDceC38phalrBFXI3sgL2+mB17XGMXHLJ+0Kg70Q+c7Ub6DseqUQVnIulhXinYSflm+AnUHbjrxk7OQ3FOY6e7qJB37/9jn6X15cnRV2SRuoqJSWEmZ2OSPLx5xK2kZ8hx4FkwFM+v4nskp5scc5tZjNt6FNcNQPw7PJKYNsl1Ci0vS9dtAB9MCUc2DjzUNcrHRQz4qw5Wybn/oL6Rs88UseUXuZkZesbkdaOwNTE5ds9mde9ZgMPMVtfNAS5Zd1ywNLtZjaS/ATvY2JzIJAQuEZjJ7hrx7o2qV8TvYyseeO/6mfkMjaJ8n01ev1QpbYGoXPzNJHrFRFFGPB3aeg4xEU66pUSMpYD8im/T33LFjdpyj5PflnFC+0K/8pCsiSOKA/zSTzUsXvdX91S9BDQJGb0WXeOQG2P2akTLJj2MineeE+62rOiBedIgeWRKhC5mClxwlJ0KHQLFAPzIXXY7d2ZAUKiIzx2WlWaqbIq19NsSgrpkIt//keDrQMIw42MOAmhmshAVm/MHGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]는 [Y] 조직에 속해 있다.\"}, {\"id\": 2, \"template\": \"[X]는 [Y] 조직의 일원이다.\"}, {\"id\": 3, \"template\": \"[X]는 [Y]에 소속되어 있다.\"}, {\"id\": 4, \"template\": \"[X]는 [Y] 단체 소속이다.\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 749,
+   "output_tokens": 502,
+   "output_tokens_details": {
+    "thinking_tokens": 365
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:22:29"
+}

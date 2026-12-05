@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Japanese. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Japanese sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P276 (\"location\"): the place where the subject (an event, object, institution) is located.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in Japanese (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]は[Y]にあります。\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] is in [Y] .\n\nExample facts for this relation in Japanese (for grounding only; never put these names into a template):\n- [X] = マレンゴの戦い (Battle of Marengo), [Y] = ジェノヴァ (Genoa)\n- [X] = ヴィットーリオ・エマヌエーレ2世のガッレリア (Galleria Vittorio Emanuele II), [Y] = ミラノ (Milan)\n\nTask: for each numbered English rephrased template, write one Japanese template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Japanese needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Japanese that a native speaker would use, in standard Japanese orthography.\n- Use the intended sense of the relation (the place where the subject (an event, object, institution) is located), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJz1VMapQbkApV9ovHFR",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS0AcKEAgUGAI4AUIIdGhpbmtpbmcSDOu4GgSwYVb7Cb34cxoMshkwl1BVwOK7jforIjABuqgdWm7pyvEOeH2T9qKNZxNXbDxmuiZPI/5G2gcbq1vIxakOZ5CdNvkeVgtZImQq7QZCEQusIg0ZlZiPAapO5NtqUWZI4BYF9mhIQF9fRb8Rz8ZbUvlWPj2U/XNQo5l8KwvcHHJize1C5wDb3XYxxxG4/X3G6O23QNRIK6dP9eV4Cl6INL8aDEjNnfKQXV6P98cVteUrOnx0UI9U1no3ISfpePCXrU8VhC16P4AWpET21vWUOhDReNbI4vwfaJ9bz4iUuTYw2sZzv+K1iQ5MvDd/LqP+eBnYIU6COtV4dAT2Z5D0+p755YYjIOZoeJsJOl19GF1QQC7pUED3Bj4KZBQiLY5ReqZVSAKW1jTLovApfWjN8k4DXSvXHFO+i50Q3FWtLh/8GkhwWpeYUApoBORs3JfLyfmk8I7rxpvJ8NNt2IBGGUmJ/BuJVPxyWGfgZd4GcuSFFzKzf+0si316gQWV3IoavDaPAE8Q1Wf6E69QiE/Aj2eD6PCXHMr1J3S22r/GRDiWDKJtcBCM49wn/C9aNbez02JmxUNyCiFKBeyFI71C/ZeNX4QXO0chAosCr0JS7w/EEQO3e/ZGCEOBOnw8vDQll9C2fjcRgnDTfK/s6Rt7NH6YVvoEIQ6g4VvhErVQFc9J2aH8c3CkuUnXj9XzaaquJc4uWS8z5FSSUnkcSHg5Jutao+z5EH/uEVtlly87QvhlKIJgMpVCKsZqjros1D4scIu6vFKIQOEH5yiVWmIM8SLwhD/+D6ZXGEifqxdZANYyztVVG9qBAt3LywFPa3EOVCxrJ33WaIedNemDMm8ps7Bqu+T0fb0SPqS7LtYG/J9lTFoUhJ3v5JvvZbk/fqBnvwKpZh5f+EtV3cNZgx49Siq9GgR04+cy47GNP+Xar5ussDj+8cVrCGNLEnDku29UflojZSeGqwld9iFGVV2Y4MvxYW8C51Kk0jTJaTL2uu5vOet7shAZtgFm/7cfpQd+pfr99PJEpGFKRCmMhxK7KfdHmHFf24jcPX7hW8QCw+KRySmnK67V+X7xuhgUtCxvMriNHs4FEgm4p89ssSQXkqAXA411nZLhqafKx1bQ0lR+ji90iD2I+tM+7vnx8VZhfytDmCarn458yJgSducgME3n4Bfohq0UWtOyaH625RolSLQw8wi8MJ3jHaXV7XbnJjxwlInOiwD9YtZnlra1lpjevaGXDQ3SCWwb9k1duJNQw4WzyoG3X0TrGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]は[Y]にある。\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 717,
+   "output_tokens": 196,
+   "output_tokens_details": {
+    "thinking_tokens": 162
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:22:04"
+}

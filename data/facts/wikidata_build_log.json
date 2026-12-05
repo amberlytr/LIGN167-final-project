@@ -1,0 +1,6398 @@
+{
+ "P136": {
+  "target_new": 1184,
+  "added": 1184,
+  "added_single_answer": 863,
+  "added_multi_answer": 321,
+  "objects_mlama": 29,
+  "objects_dropped_bad_labels": [
+   "Q390001"
+  ],
+  "candidates_loaded": 3085,
+  "candidates_checked": 3085,
+  "rejections": {
+   "subject already in mLAMA for this relation": 162,
+   "object is not a truthy (best-rank) value": 15,
+   "bad subject label (parentheses/empty/id)": 52,
+   "no enwiki article": 9,
+   "object label is a substring of the subject label": 27,
+   "no zh subject label": 3,
+   "no fr subject label": 1,
+   "no en subject label": 4,
+   "no hu subject label": 3,
+   "no fi subject label": 1,
+   "duplicate subject": 10,
+   "multi-valued subject not needed": 1540
+  },
+  "per_object": {
+   "Q1344": {
+    "mlama": 144,
+    "added": 229,
+    "search_hits": 538,
+    "exhausted": true
+   },
+   "Q8341": {
+    "mlama": 516,
+    "added": 404,
+    "search_hits": 603,
+    "exhausted": true
+   },
+   "Q9794": {
+    "mlama": 47,
+    "added": 37,
+    "search_hits": 63,
+    "exhausted": true
+   },
+   "Q132311": {
+    "mlama": 40,
+    "added": 45,
+    "search_hits": 206,
+    "exhausted": true
+   },
+   "Q128758": {
+    "mlama": 6,
+    "added": 9,
+    "search_hits": 63,
+    "exhausted": true
+   },
+   "Q170539": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q170238": {
+    "mlama": 57,
+    "added": 45,
+    "search_hits": 89,
+    "exhausted": true
+   },
+   "Q182015": {
+    "mlama": 24,
+    "added": 19,
+    "search_hits": 85,
+    "exhausted": true
+   },
+   "Q58339": {
+    "mlama": 9,
+    "added": 12,
+    "search_hits": 113,
+    "exhausted": true
+   },
+   "Q134307": {
+    "mlama": 3,
+    "added": 138,
+    "search_hits": 344,
+    "exhausted": true
+   },
+   "Q9759": {
+    "mlama": 8,
+    "added": 33,
+    "search_hits": 242,
+    "exhausted": true
+   },
+   "Q164444": {
+    "mlama": 13,
+    "added": 10,
+    "search_hits": 119,
+    "exhausted": true
+   },
+   "Q718": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q482": {
+    "mlama": 3,
+    "added": 38,
+    "search_hits": 100,
+    "exhausted": true
+   },
+   "Q2743": {
+    "mlama": 4,
+    "added": 27,
+    "search_hits": 61,
+    "exhausted": true
+   },
+   "Q80131": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q42998": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q9531": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q149537": {
+    "mlama": 9,
+    "added": 7,
+    "search_hits": 21,
+    "exhausted": true
+   },
+   "Q170435": {
+    "mlama": 17,
+    "added": 13,
+    "search_hits": 16,
+    "exhausted": true
+   },
+   "Q9734": {
+    "mlama": 15,
+    "added": 28,
+    "search_hits": 163,
+    "exhausted": true
+   },
+   "Q182659": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 23,
+    "exhausted": true
+   },
+   "Q388906": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q80930": {
+    "mlama": 2,
+    "added": 9,
+    "search_hits": 33,
+    "exhausted": true
+   },
+   "Q336181": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q105420": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q35760": {
+    "mlama": 2,
+    "added": 65,
+    "search_hits": 150,
+    "exhausted": true
+   },
+   "Q217597": {
+    "mlama": 1,
+    "added": 6,
+    "search_hits": 28,
+    "exhausted": true
+   }
+  }
+ },
+ "P463": {
+  "target_new": 903,
+  "added": 259,
+  "added_single_answer": 21,
+  "added_multi_answer": 238,
+  "objects_mlama": 29,
+  "objects_dropped_bad_labels": [
+   "Q1433169",
+   "Q3227819",
+   "Q136046",
+   "Q1107761",
+   "Q2301037",
+   "Q425772",
+   "Q192843"
+  ],
+  "candidates_loaded": 411,
+  "candidates_checked": 411,
+  "rejections": {
+   "subject already in mLAMA for this relation": 132,
+   "object is not a truthy (best-rank) value": 9,
+   "bad subject label (parentheses/empty/id)": 5,
+   "duplicate subject": 6,
+   "multi-valued subject not needed": 0
+  },
+  "per_object": {
+   "Q7184": {
+    "mlama": 28,
+    "added": 5,
+    "search_hits": 32,
+    "exhausted": true
+   },
+   "Q322646": {
+    "mlama": 8,
+    "added": 29,
+    "search_hits": 37,
+    "exhausted": true
+   },
+   "Q253414": {
+    "mlama": 127,
+    "added": 26,
+    "search_hits": 83,
+    "exhausted": true
+   },
+   "Q38799": {
+    "mlama": 7,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q396": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q215616": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q156872": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q131231": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q160549": {
+    "mlama": 13,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q544024": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q251657": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q622988": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q7809": {
+    "mlama": 5,
+    "added": 169,
+    "search_hits": 209,
+    "exhausted": true
+   },
+   "Q170173": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1136388": {
+    "mlama": 2,
+    "added": 4,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q1344131": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q189635": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q838984": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q35339": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q282531": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q184386": {
+    "mlama": 2,
+    "added": 10,
+    "search_hits": 12,
+    "exhausted": true
+   },
+   "Q247949": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   }
+  }
+ },
+ "P276": {
+  "target_new": 816,
+  "added": 607,
+  "added_single_answer": 392,
+  "added_multi_answer": 215,
+  "objects_mlama": 372,
+  "objects_dropped_bad_labels": [
+   "Q23360",
+   "Q6586",
+   "Q383689",
+   "Q831256",
+   "Q668140",
+   "Q974350",
+   "Q1087121",
+   "Q649838",
+   "Q14767",
+   "Q22905",
+   "Q2304594",
+   "Q2151232",
+   "Q989949",
+   "Q576152",
+   "Q64131",
+   "Q48335",
+   "Q2460124",
+   "Q1998349",
+   "Q864024",
+   "Q23051",
+   "Q7498666",
+   "Q450100",
+   "Q3241389",
+   "Q990940"
+  ],
+  "candidates_loaded": 1521,
+  "candidates_checked": 1521,
+  "rejections": {
+   "object label is a substring of the subject label": 605,
+   "subject already in mLAMA for this relation": 88,
+   "bad subject label (parentheses/empty/id)": 34,
+   "no enwiki article": 22,
+   "object is not a truthy (best-rank) value": 24,
+   "no hu subject label": 2,
+   "no en subject label": 1,
+   "no ja subject label": 1,
+   "duplicate subject": 137,
+   "multi-valued subject not needed": 0
+  },
+  "per_object": {
+   "Q90": {
+    "mlama": 7,
+    "added": 26,
+    "search_hits": 71,
+    "exhausted": true
+   },
+   "Q736742": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16557": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q790": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34370": {
+    "mlama": 13,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q84": {
+    "mlama": 45,
+    "added": 28,
+    "search_hits": 59,
+    "exhausted": true
+   },
+   "Q3640": {
+    "mlama": 7,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q46": {
+    "mlama": 5,
+    "added": 25,
+    "search_hits": 68,
+    "exhausted": true
+   },
+   "Q668": {
+    "mlama": 5,
+    "added": 4,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q3141": {
+    "mlama": 16,
+    "added": 14,
+    "search_hits": 18,
+    "exhausted": true
+   },
+   "Q1757": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q79931": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q365": {
+    "mlama": 9,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q183": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q6343": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q5705": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q29": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 16,
+    "exhausted": true
+   },
+   "Q1715": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q17252": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q170462": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1461": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q15": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 17,
+    "exhausted": true
+   },
+   "Q3711": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q22": {
+    "mlama": 6,
+    "added": 4,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q36117": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q406": {
+    "mlama": 19,
+    "added": 7,
+    "search_hits": 16,
+    "exhausted": true
+   },
+   "Q664609": {
+    "mlama": 1,
+    "added": 6,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q1794": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q191": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q131491": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q23482": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q100": {
+    "mlama": 7,
+    "added": 1,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q3130": {
+    "mlama": 7,
+    "added": 1,
+    "search_hits": 16,
+    "exhausted": true
+   },
+   "Q160642": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q817": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1061": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1741": {
+    "mlama": 8,
+    "added": 7,
+    "search_hits": 19,
+    "exhausted": true
+   },
+   "Q12892": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q408": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1297": {
+    "mlama": 6,
+    "added": 5,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q1524": {
+    "mlama": 8,
+    "added": 5,
+    "search_hits": 20,
+    "exhausted": true
+   },
+   "Q1164": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q807": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q641": {
+    "mlama": 6,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q14773": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q187796": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q41262": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q649": {
+    "mlama": 14,
+    "added": 20,
+    "search_hits": 39,
+    "exhausted": true
+   },
+   "Q23436": {
+    "mlama": 6,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q49219": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q495": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q11739": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q727": {
+    "mlama": 9,
+    "added": 1,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q229": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q774": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q27": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q889": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q2079": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q241": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q220": {
+    "mlama": 8,
+    "added": 5,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q16869": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q1663": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q64": {
+    "mlama": 16,
+    "added": 10,
+    "search_hits": 25,
+    "exhausted": true
+   },
+   "Q224": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q2044": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q585": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q1345": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q334": {
+    "mlama": 8,
+    "added": 3,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q25": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q2966": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q159": {
+    "mlama": 3,
+    "added": 6,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q80517": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1930": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q55": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q1492": {
+    "mlama": 7,
+    "added": 2,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q232": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1166": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q1460": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q23556": {
+    "mlama": 8,
+    "added": 1,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q142": {
+    "mlama": 7,
+    "added": 14,
+    "search_hits": 31,
+    "exhausted": true
+   },
+   "Q1953": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q48": {
+    "mlama": 4,
+    "added": 4,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q28": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q99": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q193452": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q77": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1016": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q87": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q83065": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q170377": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q597": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1435": {
+    "mlama": 10,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q350": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q15878": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q37320": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q102496": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q8652": {
+    "mlama": 1,
+    "added": 6,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q797": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q586": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q17151": {
+    "mlama": 11,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q796": {
+    "mlama": 7,
+    "added": 0,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q10686": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q490": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q16559": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q9248": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q21": {
+    "mlama": 2,
+    "added": 6,
+    "search_hits": 39,
+    "exhausted": true
+   },
+   "Q1055": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q1355": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q70": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2256": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q184": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q2807": {
+    "mlama": 6,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1588": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q5083": {
+    "mlama": 7,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q743535": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1748": {
+    "mlama": 9,
+    "added": 0,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q794": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q40898": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q956": {
+    "mlama": 2,
+    "added": 12,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q234": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q3630": {
+    "mlama": 6,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q2280": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q216": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q948": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q34374": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1754": {
+    "mlama": 5,
+    "added": 10,
+    "search_hits": 16,
+    "exhausted": true
+   },
+   "Q18125": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q16666": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q189074": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q2141": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q2167": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1761": {
+    "mlama": 5,
+    "added": 4,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q8686": {
+    "mlama": 5,
+    "added": 9,
+    "search_hits": 12,
+    "exhausted": true
+   },
+   "Q23154": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1899": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q1861": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1533": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q11568": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23661": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q8684": {
+    "mlama": 3,
+    "added": 9,
+    "search_hits": 12,
+    "exhausted": true
+   },
+   "Q472": {
+    "mlama": 6,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q72259": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q18094": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q131694": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q833": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q327": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q5092": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q805": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q10690": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q192240": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q38": {
+    "mlama": 1,
+    "added": 8,
+    "search_hits": 24,
+    "exhausted": true
+   },
+   "Q189863": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34932": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q71": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q1342": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1085": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q23635": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1462": {
+    "mlama": 8,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1537": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q212": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 12,
+    "exhausted": true
+   },
+   "Q858": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q3870": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q5806": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q24861": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1000": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q172": {
+    "mlama": 9,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q11299": {
+    "mlama": 4,
+    "added": 7,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q16572": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34217": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q270": {
+    "mlama": 5,
+    "added": 3,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q21195": {
+    "mlama": 2,
+    "added": 4,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q215": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q42448": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q34": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1773": {
+    "mlama": 4,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q37": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q23157": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1218": {
+    "mlama": 9,
+    "added": 3,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q1191": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q4648": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1348": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1156": {
+    "mlama": 7,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q464955": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q115": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q184090": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1646181": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q189": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q34006": {
+    "mlama": 5,
+    "added": 5,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q49111": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q2090": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q24639": {
+    "mlama": 6,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q179034": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q816": {
+    "mlama": 9,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1770": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1490": {
+    "mlama": 4,
+    "added": 13,
+    "search_hits": 18,
+    "exhausted": true
+   },
+   "Q7903": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q4093": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q33959": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q58900": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2887": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q96": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q750": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q31": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q36": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q1296": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q397905": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q130191": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q485176": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q81483": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q803": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q140147": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q399": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q912": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q8818": {
+    "mlama": 1,
+    "added": 5,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1353": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q5838": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q8660": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1530": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q79": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q3519": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q23522": {
+    "mlama": 1,
+    "added": 7,
+    "search_hits": 17,
+    "exhausted": true
+   },
+   "Q1891": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q25287": {
+    "mlama": 4,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q18869": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q8717": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q37100": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q340": {
+    "mlama": 7,
+    "added": 6,
+    "search_hits": 15,
+    "exhausted": true
+   },
+   "Q1538": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q179876": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1780": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1439": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q23106": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1449": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q117": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q163": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1037": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q22890": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q203380": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16635": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1867": {
+    "mlama": 1,
+    "added": 4,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q43196": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q51614": {
+    "mlama": 2,
+    "added": 6,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q33": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q41621": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q40": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q3766": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q405": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q101254": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q846": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1904": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q865": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q18424": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34600": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q962": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q265": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q51": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q36704": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q801": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1361": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1726": {
+    "mlama": 6,
+    "added": 4,
+    "search_hits": 16,
+    "exhausted": true
+   },
+   "Q538": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q43": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q34647": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q6346": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q9022": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34664": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q16": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q39984": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q36312": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q205842": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1951": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q85": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q16555": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q493840": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q437": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q38888": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q36405": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q78": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1354": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q19660": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q41": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q36433": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q200942": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q93195": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q398": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q227": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q1527": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q75": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1204": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2132": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q39": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q732548": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q783": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q28271": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q29364": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q32": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q2096": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q180846": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q36091": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1731": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q222": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q39121": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23240": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q218": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q862645": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2683": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1720": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2871": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q3616": {
+    "mlama": 1,
+    "added": 4,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q3114": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q3757": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q711": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q16563": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q928": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q11194": {
+    "mlama": 4,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q12439": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q36687": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q179385": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q881": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q170263": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q980": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q5112": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1563": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2634": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q111": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q23220": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q18419": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q694550": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q23079": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1171": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23159": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q6602": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q155": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q23197": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q38283": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q16556": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q17": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q1781": {
+    "mlama": 1,
+    "added": 20,
+    "search_hits": 25,
+    "exhausted": true
+   },
+   "Q214": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q7362": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q211": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q24826": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q217": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1033": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q36036": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1032": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q2028": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q900": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   }
+  }
+ },
+ "P413": {
+  "target_new": 1160,
+  "added": 1160,
+  "added_single_answer": 1160,
+  "added_multi_answer": 0,
+  "objects_mlama": 14,
+  "objects_dropped_bad_labels": [
+   "Q336286",
+   "Q528145",
+   "Q1142885",
+   "Q1050571",
+   "Q24976",
+   "Q25113",
+   "Q2583758",
+   "Q997419"
+  ],
+  "candidates_loaded": 2144,
+  "candidates_checked": 1494,
+  "rejections": {
+   "subject already in mLAMA for this relation": 123,
+   "bad subject label (parentheses/empty/id)": 13,
+   "no zh subject label": 1,
+   "object is not a truthy (best-rank) value": 3,
+   "no enwiki article": 1,
+   "multi-valued subject not needed": 193
+  },
+  "per_object": {
+   "Q193592": {
+    "mlama": 397,
+    "added": 1032,
+    "search_hits": 2364,
+    "exhausted": false
+   },
+   "Q1048902": {
+    "mlama": 69,
+    "added": 72,
+    "search_hits": 87,
+    "exhausted": true
+   },
+   "Q622747": {
+    "mlama": 188,
+    "added": 30,
+    "search_hits": 42,
+    "exhausted": true
+   },
+   "Q1317534": {
+    "mlama": 109,
+    "added": 4,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q172964": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q280658": {
+    "mlama": 7,
+    "added": 18,
+    "search_hits": 1913,
+    "exhausted": false
+   }
+  }
+ },
+ "P1303": {
+  "target_new": 1156,
+  "added": 1156,
+  "added_single_answer": 1008,
+  "added_multi_answer": 148,
+  "objects_mlama": 19,
+  "objects_dropped_bad_labels": [
+   "Q510487",
+   "Q428152"
+  ],
+  "candidates_loaded": 4075,
+  "candidates_checked": 4075,
+  "rejections": {
+   "subject already in mLAMA for this relation": 310,
+   "object is not a truthy (best-rank) value": 80,
+   "bad subject label (parentheses/empty/id)": 50,
+   "no fr subject label": 5,
+   "no en subject label": 4,
+   "no hu subject label": 5,
+   "no fi subject label": 2,
+   "object label is a substring of the subject label": 2,
+   "no enwiki article": 21,
+   "no zh subject label": 1,
+   "duplicate subject": 20,
+   "multi-valued subject not needed": 2236
+  },
+  "per_object": {
+   "Q9798": {
+    "mlama": 144,
+    "added": 89,
+    "search_hits": 144,
+    "exhausted": true
+   },
+   "Q8338": {
+    "mlama": 51,
+    "added": 32,
+    "search_hits": 94,
+    "exhausted": true
+   },
+   "Q8355": {
+    "mlama": 91,
+    "added": 130,
+    "search_hits": 286,
+    "exhausted": true
+   },
+   "Q6607": {
+    "mlama": 152,
+    "added": 212,
+    "search_hits": 1466,
+    "exhausted": true
+   },
+   "Q80284": {
+    "mlama": 23,
+    "added": 14,
+    "search_hits": 40,
+    "exhausted": true
+   },
+   "Q27939": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q5994": {
+    "mlama": 216,
+    "added": 502,
+    "search_hits": 1433,
+    "exhausted": true
+   },
+   "Q8350": {
+    "mlama": 41,
+    "added": 25,
+    "search_hits": 35,
+    "exhausted": true
+   },
+   "Q8343": {
+    "mlama": 42,
+    "added": 26,
+    "search_hits": 49,
+    "exhausted": true
+   },
+   "Q47369": {
+    "mlama": 6,
+    "added": 4,
+    "search_hits": 20,
+    "exhausted": true
+   },
+   "Q11405": {
+    "mlama": 33,
+    "added": 20,
+    "search_hits": 57,
+    "exhausted": true
+   },
+   "Q51290": {
+    "mlama": 27,
+    "added": 17,
+    "search_hits": 123,
+    "exhausted": true
+   },
+   "Q8371": {
+    "mlama": 42,
+    "added": 33,
+    "search_hits": 65,
+    "exhausted": true
+   },
+   "Q258896": {
+    "mlama": 23,
+    "added": 14,
+    "search_hits": 56,
+    "exhausted": true
+   },
+   "Q163829": {
+    "mlama": 3,
+    "added": 18,
+    "search_hits": 101,
+    "exhausted": true
+   },
+   "Q302497": {
+    "mlama": 15,
+    "added": 9,
+    "search_hits": 50,
+    "exhausted": true
+   },
+   "Q79838": {
+    "mlama": 18,
+    "added": 11,
+    "search_hits": 56,
+    "exhausted": true
+   }
+  }
+ },
+ "P17": {
+  "target_new": 1199,
+  "added": 1199,
+  "added_single_answer": 1199,
+  "added_multi_answer": 0,
+  "objects_mlama": 109,
+  "objects_dropped_bad_labels": [],
+  "candidates_loaded": 19587,
+  "candidates_checked": 2152,
+  "rejections": {
+   "object label is a substring of the subject label": 358,
+   "bad subject label (parentheses/empty/id)": 43,
+   "object is not a truthy (best-rank) value": 37,
+   "no enwiki article": 31,
+   "subject already in mLAMA for this relation": 12,
+   "no zh subject label": 4,
+   "no hu subject label": 1,
+   "no en subject label": 3,
+   "subject == object": 14,
+   "multi-valued subject not needed": 450
+  },
+  "per_object": {
+   "Q183": {
+    "mlama": 64,
+    "added": 83,
+    "search_hits": 1781,
+    "exhausted": false
+   },
+   "Q16": {
+    "mlama": 68,
+    "added": 88,
+    "search_hits": 497,
+    "exhausted": false
+   },
+   "Q55": {
+    "mlama": 28,
+    "added": 36,
+    "search_hits": 441,
+    "exhausted": false
+   },
+   "Q27": {
+    "mlama": 27,
+    "added": 35,
+    "search_hits": 162,
+    "exhausted": false
+   },
+   "Q29": {
+    "mlama": 19,
+    "added": 25,
+    "search_hits": 843,
+    "exhausted": false
+   },
+   "Q17": {
+    "mlama": 38,
+    "added": 49,
+    "search_hits": 1808,
+    "exhausted": false
+   },
+   "Q31": {
+    "mlama": 18,
+    "added": 23,
+    "search_hits": 348,
+    "exhausted": false
+   },
+   "Q33": {
+    "mlama": 14,
+    "added": 18,
+    "search_hits": 328,
+    "exhausted": false
+   },
+   "Q159": {
+    "mlama": 32,
+    "added": 41,
+    "search_hits": 1711,
+    "exhausted": false
+   },
+   "Q38": {
+    "mlama": 42,
+    "added": 54,
+    "search_hits": 2150,
+    "exhausted": false
+   },
+   "Q668": {
+    "mlama": 80,
+    "added": 103,
+    "search_hits": 461,
+    "exhausted": false
+   },
+   "Q928": {
+    "mlama": 12,
+    "added": 16,
+    "search_hits": 193,
+    "exhausted": false
+   },
+   "Q41": {
+    "mlama": 12,
+    "added": 16,
+    "search_hits": 486,
+    "exhausted": false
+   },
+   "Q252": {
+    "mlama": 8,
+    "added": 10,
+    "search_hits": 212,
+    "exhausted": false
+   },
+   "Q408": {
+    "mlama": 42,
+    "added": 54,
+    "search_hits": 319,
+    "exhausted": false
+   },
+   "Q801": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 213,
+    "exhausted": false
+   },
+   "Q96": {
+    "mlama": 5,
+    "added": 6,
+    "search_hits": 287,
+    "exhausted": false
+   },
+   "Q822": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 72,
+    "exhausted": false
+   },
+   "Q212": {
+    "mlama": 11,
+    "added": 14,
+    "search_hits": 576,
+    "exhausted": false
+   },
+   "Q842": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 43,
+    "exhausted": false
+   },
+   "Q43": {
+    "mlama": 11,
+    "added": 14,
+    "search_hits": 596,
+    "exhausted": false
+   },
+   "Q1036": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 47,
+    "exhausted": false
+   },
+   "Q233": {
+    "mlama": 5,
+    "added": 7,
+    "search_hits": 122,
+    "exhausted": false
+   },
+   "Q39": {
+    "mlama": 18,
+    "added": 23,
+    "search_hits": 626,
+    "exhausted": false
+   },
+   "Q191": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 190,
+    "exhausted": false
+   },
+   "Q794": {
+    "mlama": 26,
+    "added": 34,
+    "search_hits": 224,
+    "exhausted": false
+   },
+   "Q778": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 19,
+    "exhausted": false
+   },
+   "Q811": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3669,
+    "exhausted": false
+   },
+   "Q217": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 102,
+    "exhausted": false
+   },
+   "Q833": {
+    "mlama": 9,
+    "added": 12,
+    "search_hits": 119,
+    "exhausted": false
+   },
+   "Q1049": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 63,
+    "exhausted": false
+   },
+   "Q142": {
+    "mlama": 40,
+    "added": 52,
+    "search_hits": 2660,
+    "exhausted": false
+   },
+   "Q858": {
+    "mlama": 8,
+    "added": 10,
+    "search_hits": 127,
+    "exhausted": false
+   },
+   "Q36": {
+    "mlama": 28,
+    "added": 36,
+    "search_hits": 493,
+    "exhausted": false
+   },
+   "Q155": {
+    "mlama": 9,
+    "added": 12,
+    "search_hits": 594,
+    "exhausted": false
+   },
+   "Q35": {
+    "mlama": 5,
+    "added": 7,
+    "search_hits": 354,
+    "exhausted": false
+   },
+   "Q869": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 127,
+    "exhausted": false
+   },
+   "Q34": {
+    "mlama": 19,
+    "added": 25,
+    "search_hits": 1024,
+    "exhausted": false
+   },
+   "Q20": {
+    "mlama": 18,
+    "added": 23,
+    "search_hits": 342,
+    "exhausted": false
+   },
+   "Q45": {
+    "mlama": 7,
+    "added": 9,
+    "search_hits": 241,
+    "exhausted": false
+   },
+   "Q32": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 88,
+    "exhausted": false
+   },
+   "Q298": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 139,
+    "exhausted": false
+   },
+   "Q219": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 202,
+    "exhausted": false
+   },
+   "Q28": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 340,
+    "exhausted": false
+   },
+   "Q813": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 74,
+    "exhausted": false
+   },
+   "Q218": {
+    "mlama": 7,
+    "added": 9,
+    "search_hits": 288,
+    "exhausted": false
+   },
+   "Q115": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 95,
+    "exhausted": false
+   },
+   "Q224": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 215,
+    "exhausted": false
+   },
+   "Q398": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 40,
+    "exhausted": false
+   },
+   "Q805": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 67,
+    "exhausted": false
+   },
+   "Q846": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 65,
+    "exhausted": false
+   },
+   "Q40": {
+    "mlama": 6,
+    "added": 8,
+    "search_hits": 365,
+    "exhausted": false
+   },
+   "Q184": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 153,
+    "exhausted": false
+   },
+   "Q211": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 155,
+    "exhausted": false
+   },
+   "Q917": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 47,
+    "exhausted": false
+   },
+   "Q424": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 64,
+    "exhausted": false
+   },
+   "Q712": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 22,
+    "exhausted": false
+   },
+   "Q796": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 155,
+    "exhausted": false
+   },
+   "Q79": {
+    "mlama": 5,
+    "added": 6,
+    "search_hits": 208,
+    "exhausted": false
+   },
+   "Q1016": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 84,
+    "exhausted": false
+   },
+   "Q37": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 153,
+    "exhausted": false
+   },
+   "Q227": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 159,
+    "exhausted": false
+   },
+   "Q739": {
+    "mlama": 5,
+    "added": 7,
+    "search_hits": 125,
+    "exhausted": false
+   },
+   "Q783": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 116,
+    "exhausted": false
+   },
+   "Q222": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 201,
+    "exhausted": false
+   },
+   "Q334": {
+    "mlama": 9,
+    "added": 12,
+    "search_hits": 80,
+    "exhausted": false
+   },
+   "Q912": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 54,
+    "exhausted": false
+   },
+   "Q419": {
+    "mlama": 8,
+    "added": 10,
+    "search_hits": 99,
+    "exhausted": false
+   },
+   "Q114": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 58,
+    "exhausted": false
+   },
+   "Q215": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 318,
+    "exhausted": false
+   },
+   "Q837": {
+    "mlama": 5,
+    "added": 6,
+    "search_hits": 60,
+    "exhausted": false
+   },
+   "Q1033": {
+    "mlama": 6,
+    "added": 8,
+    "search_hits": 86,
+    "exhausted": false
+   },
+   "Q790": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 25,
+    "exhausted": false
+   },
+   "Q1037": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 32,
+    "exhausted": false
+   },
+   "Q229": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 79,
+    "exhausted": false
+   },
+   "Q1020": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 20,
+    "exhausted": false
+   },
+   "Q1045": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 54,
+    "exhausted": false
+   },
+   "Q881": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 98,
+    "exhausted": false
+   },
+   "Q948": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 81,
+    "exhausted": false
+   },
+   "Q750": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 59,
+    "exhausted": false
+   },
+   "Q414": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 220,
+    "exhausted": false
+   },
+   "Q117": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 41,
+    "exhausted": false
+   },
+   "Q717": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 70,
+    "exhausted": false
+   },
+   "Q962": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 47,
+    "exhausted": false
+   },
+   "Q843": {
+    "mlama": 8,
+    "added": 10,
+    "search_hits": 111,
+    "exhausted": false
+   },
+   "Q889": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 95,
+    "exhausted": false
+   },
+   "Q1246": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 57,
+    "exhausted": false
+   },
+   "Q403": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 182,
+    "exhausted": false
+   },
+   "Q265": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 98,
+    "exhausted": false
+   },
+   "Q863": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 63,
+    "exhausted": false
+   },
+   "Q1027": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 23,
+    "exhausted": false
+   },
+   "Q33946": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 58,
+    "exhausted": false
+   },
+   "Q774": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 64,
+    "exhausted": false
+   },
+   "Q1019": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 29,
+    "exhausted": false
+   },
+   "Q963": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 31,
+    "exhausted": false
+   },
+   "Q1030": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 39,
+    "exhausted": false
+   },
+   "Q399": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 102,
+    "exhausted": false
+   },
+   "Q733": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 56,
+    "exhausted": false
+   },
+   "Q865": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 100,
+    "exhausted": false
+   },
+   "Q924": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 58,
+    "exhausted": false
+   },
+   "Q817": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 33,
+    "exhausted": false
+   },
+   "Q241": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 68,
+    "exhausted": false
+   },
+   "Q23635": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 11,
+    "exhausted": false
+   },
+   "Q262": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 75,
+    "exhausted": false
+   },
+   "Q1014": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 17,
+    "exhausted": false
+   },
+   "Q902": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 47,
+    "exhausted": false
+   },
+   "Q232": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 161,
+    "exhausted": false
+   },
+   "Q236": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 83,
+    "exhausted": false
+   },
+   "Q1028": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 93,
+    "exhausted": false
+   }
+  }
+ },
+ "P131": {
+  "target_new": 1222,
+  "added": 1222,
+  "added_single_answer": 1222,
+  "added_multi_answer": 0,
+  "objects_mlama": 282,
+  "objects_dropped_bad_labels": [
+   "Q301637",
+   "Q864024",
+   "Q168052",
+   "Q1762809",
+   "Q23148",
+   "Q774015",
+   "Q202177",
+   "Q23051",
+   "Q5095",
+   "Q856860",
+   "Q1084176",
+   "Q470592",
+   "Q1998349",
+   "Q1072104"
+  ],
+  "candidates_loaded": 5178,
+  "candidates_checked": 2094,
+  "rejections": {
+   "object label is a substring of the subject label": 332,
+   "subject already in mLAMA for this relation": 48,
+   "object is not a truthy (best-rank) value": 87,
+   "bad subject label (parentheses/empty/id)": 56,
+   "no enwiki article": 4,
+   "no hu subject label": 2,
+   "no en subject label": 2,
+   "multi-valued subject not needed": 341
+  },
+  "per_object": {
+   "Q23115": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q797": {
+    "mlama": 8,
+    "added": 19,
+    "search_hits": 43,
+    "exhausted": false
+   },
+   "Q1227": {
+    "mlama": 13,
+    "added": 23,
+    "search_hits": 34,
+    "exhausted": true
+   },
+   "Q1948": {
+    "mlama": 11,
+    "added": 4,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q1527": {
+    "mlama": 8,
+    "added": 19,
+    "search_hits": 94,
+    "exhausted": false
+   },
+   "Q1509": {
+    "mlama": 8,
+    "added": 19,
+    "search_hits": 101,
+    "exhausted": false
+   },
+   "Q36074": {
+    "mlama": 15,
+    "added": 6,
+    "search_hits": 19,
+    "exhausted": true
+   },
+   "Q869": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 16,
+    "exhausted": false
+   },
+   "Q779": {
+    "mlama": 7,
+    "added": 9,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q1761": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": false
+   },
+   "Q1904": {
+    "mlama": 20,
+    "added": 10,
+    "search_hits": 25,
+    "exhausted": true
+   },
+   "Q1951": {
+    "mlama": 10,
+    "added": 5,
+    "search_hits": 13,
+    "exhausted": true
+   },
+   "Q1439": {
+    "mlama": 30,
+    "added": 70,
+    "search_hits": 267,
+    "exhausted": false
+   },
+   "Q99": {
+    "mlama": 30,
+    "added": 69,
+    "search_hits": 92,
+    "exhausted": true
+   },
+   "Q1581": {
+    "mlama": 5,
+    "added": 12,
+    "search_hits": 122,
+    "exhausted": false
+   },
+   "Q1204": {
+    "mlama": 15,
+    "added": 35,
+    "search_hits": 116,
+    "exhausted": false
+   },
+   "Q43194": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 11,
+    "exhausted": false
+   },
+   "Q211870": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1165": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1029": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1370": {
+    "mlama": 10,
+    "added": 23,
+    "search_hits": 183,
+    "exhausted": false
+   },
+   "Q816": {
+    "mlama": 7,
+    "added": 16,
+    "search_hits": 27,
+    "exhausted": false
+   },
+   "Q1218": {
+    "mlama": 6,
+    "added": 10,
+    "search_hits": 15,
+    "exhausted": true
+   },
+   "Q1221": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 50,
+    "exhausted": false
+   },
+   "Q1989": {
+    "mlama": 9,
+    "added": 5,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q23229": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1166": {
+    "mlama": 8,
+    "added": 19,
+    "search_hits": 92,
+    "exhausted": false
+   },
+   "Q170478": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1156": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q11299": {
+    "mlama": 17,
+    "added": 40,
+    "search_hits": 80,
+    "exhausted": false
+   },
+   "Q3410": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q782": {
+    "mlama": 3,
+    "added": 5,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q1781": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 35,
+    "exhausted": false
+   },
+   "Q340": {
+    "mlama": 3,
+    "added": 6,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q1022": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q771": {
+    "mlama": 18,
+    "added": 19,
+    "search_hits": 30,
+    "exhausted": true
+   },
+   "Q18125": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q829": {
+    "mlama": 7,
+    "added": 16,
+    "search_hits": 40,
+    "exhausted": false
+   },
+   "Q64": {
+    "mlama": 4,
+    "added": 9,
+    "search_hits": 60,
+    "exhausted": false
+   },
+   "Q22": {
+    "mlama": 9,
+    "added": 14,
+    "search_hits": 19,
+    "exhausted": true
+   },
+   "Q1199": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 13,
+    "exhausted": true
+   },
+   "Q6225": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q220": {
+    "mlama": 6,
+    "added": 14,
+    "search_hits": 91,
+    "exhausted": false
+   },
+   "Q23077": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q796": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 18,
+    "exhausted": false
+   },
+   "Q585": {
+    "mlama": 4,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q84": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 42,
+    "exhausted": false
+   },
+   "Q812": {
+    "mlama": 13,
+    "added": 30,
+    "search_hits": 81,
+    "exhausted": false
+   },
+   "Q1415": {
+    "mlama": 6,
+    "added": 14,
+    "search_hits": 101,
+    "exhausted": false
+   },
+   "Q1400": {
+    "mlama": 29,
+    "added": 65,
+    "search_hits": 80,
+    "exhausted": true
+   },
+   "Q227": {
+    "mlama": 3,
+    "added": 7,
+    "search_hits": 39,
+    "exhausted": false
+   },
+   "Q928": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q36687": {
+    "mlama": 16,
+    "added": 7,
+    "search_hits": 12,
+    "exhausted": true
+   },
+   "Q270": {
+    "mlama": 3,
+    "added": 7,
+    "search_hits": 19,
+    "exhausted": false
+   },
+   "Q1741": {
+    "mlama": 8,
+    "added": 14,
+    "search_hits": 30,
+    "exhausted": true
+   },
+   "Q1397": {
+    "mlama": 12,
+    "added": 28,
+    "search_hits": 97,
+    "exhausted": false
+   },
+   "Q1391": {
+    "mlama": 17,
+    "added": 10,
+    "search_hits": 35,
+    "exhausted": true
+   },
+   "Q3141": {
+    "mlama": 4,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q2634": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 8,
+    "exhausted": false
+   },
+   "Q1449": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q900": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q68740": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23436": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q43196": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1612": {
+    "mlama": 7,
+    "added": 16,
+    "search_hits": 79,
+    "exhausted": false
+   },
+   "Q1186": {
+    "mlama": 7,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q172": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 9,
+    "exhausted": false
+   },
+   "Q115": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 12,
+    "exhausted": false
+   },
+   "Q824": {
+    "mlama": 10,
+    "added": 23,
+    "search_hits": 40,
+    "exhausted": false
+   },
+   "Q55": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 17,
+    "exhausted": false
+   },
+   "Q21": {
+    "mlama": 11,
+    "added": 7,
+    "search_hits": 57,
+    "exhausted": true
+   },
+   "Q173": {
+    "mlama": 9,
+    "added": 21,
+    "search_hits": 72,
+    "exhausted": false
+   },
+   "Q1345": {
+    "mlama": 5,
+    "added": 5,
+    "search_hits": 8,
+    "exhausted": true
+   },
+   "Q100": {
+    "mlama": 4,
+    "added": 5,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q1726": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 23,
+    "exhausted": false
+   },
+   "Q8684": {
+    "mlama": 3,
+    "added": 7,
+    "search_hits": 22,
+    "exhausted": false
+   },
+   "Q424": {
+    "mlama": 3,
+    "added": 7,
+    "search_hits": 10,
+    "exhausted": false
+   },
+   "Q1061": {
+    "mlama": 9,
+    "added": 0,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q18094": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": false
+   },
+   "Q39": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 28,
+    "exhausted": false
+   },
+   "Q1036": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q803": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q16557": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q810": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 13,
+    "exhausted": false
+   },
+   "Q1185": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1588": {
+    "mlama": 8,
+    "added": 19,
+    "search_hits": 66,
+    "exhausted": false
+   },
+   "Q201149": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q23079": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q90": {
+    "mlama": 5,
+    "added": 12,
+    "search_hits": 100,
+    "exhausted": false
+   },
+   "Q641": {
+    "mlama": 4,
+    "added": 9,
+    "search_hits": 22,
+    "exhausted": false
+   },
+   "Q1524": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q1191": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q25": {
+    "mlama": 4,
+    "added": 6,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q1492": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q38": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 24,
+    "exhausted": false
+   },
+   "Q1537": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 76,
+    "exhausted": false
+   },
+   "Q1014": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23103": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1770": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q262": {
+    "mlama": 3,
+    "added": 4,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q23298": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q668": {
+    "mlama": 5,
+    "added": 12,
+    "search_hits": 42,
+    "exhausted": false
+   },
+   "Q223": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q4040": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 10,
+    "exhausted": true
+   },
+   "Q23105": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1546": {
+    "mlama": 3,
+    "added": 7,
+    "search_hits": 104,
+    "exhausted": false
+   },
+   "Q18419": {
+    "mlama": 5,
+    "added": 7,
+    "search_hits": 13,
+    "exhausted": true
+   },
+   "Q485176": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": false
+   },
+   "Q4093": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23276": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q43": {
+    "mlama": 5,
+    "added": 12,
+    "search_hits": 87,
+    "exhausted": false
+   },
+   "Q406": {
+    "mlama": 4,
+    "added": 4,
+    "search_hits": 12,
+    "exhausted": true
+   },
+   "Q16572": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q807": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q794": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 31,
+    "exhausted": false
+   },
+   "Q1649": {
+    "mlama": 4,
+    "added": 9,
+    "search_hits": 81,
+    "exhausted": false
+   },
+   "Q23098": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1009": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1861": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q10690": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q16555": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1342": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q613": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q1757": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 26,
+    "exhausted": false
+   },
+   "Q1553": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 95,
+    "exhausted": false
+   },
+   "Q23135": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q811": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 17,
+    "exhausted": false
+   },
+   "Q24639": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q18383": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q921": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q60158": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q924": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q1261": {
+    "mlama": 7,
+    "added": 16,
+    "search_hits": 73,
+    "exhausted": false
+   },
+   "Q79848": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q2044": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 24,
+    "exhausted": false
+   },
+   "Q24603": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23183": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q980": {
+    "mlama": 3,
+    "added": 5,
+    "search_hits": 25,
+    "exhausted": true
+   },
+   "Q176": {
+    "mlama": 5,
+    "added": 1,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q1208": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 29,
+    "exhausted": false
+   },
+   "Q29": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 23,
+    "exhausted": false
+   },
+   "Q23661": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1930": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": false
+   },
+   "Q5083": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1731": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q23240": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q403": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 6,
+    "exhausted": false
+   },
+   "Q8673": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1297": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 18,
+    "exhausted": false
+   },
+   "Q1212": {
+    "mlama": 6,
+    "added": 14,
+    "search_hits": 61,
+    "exhausted": false
+   },
+   "Q27": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q218": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 46,
+    "exhausted": false
+   },
+   "Q1780": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 10,
+    "exhausted": false
+   },
+   "Q8686": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 13,
+    "exhausted": false
+   },
+   "Q33959": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q28": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 21,
+    "exhausted": false
+   },
+   "Q42448": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1794": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q206687": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q171866": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q49225": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q83813": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q490": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 16,
+    "exhausted": false
+   },
+   "Q1437": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q16": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 17,
+    "exhausted": false
+   },
+   "Q156990": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1891": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q1361": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1563": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q657": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q5092": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q212": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 30,
+    "exhausted": false
+   },
+   "Q16551": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 16,
+    "exhausted": false
+   },
+   "Q2256": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1558": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 113,
+    "exhausted": false
+   },
+   "Q18575": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1016": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 26,
+    "exhausted": false
+   },
+   "Q350": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1707": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q23156": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1202": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 19,
+    "exhausted": false
+   },
+   "Q36091": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q24879": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q649": {
+    "mlama": 6,
+    "added": 14,
+    "search_hits": 72,
+    "exhausted": false
+   },
+   "Q2656": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q23159": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34713": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q159": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 109,
+    "exhausted": false
+   },
+   "Q956": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 15,
+    "exhausted": false
+   },
+   "Q45868": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q734": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q10686": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q2749": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q813": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 8,
+    "exhausted": false
+   },
+   "Q23220": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q1754": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q23109": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1393": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 7,
+    "exhausted": false
+   },
+   "Q902": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q179876": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 6,
+    "exhausted": true
+   },
+   "Q38453": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q184163": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1494": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 86,
+    "exhausted": false
+   },
+   "Q1355": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q49219": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q2096": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34366": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q72259": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": false
+   },
+   "Q3130": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q863": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": false
+   },
+   "Q23169": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q711": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 22,
+    "exhausted": false
+   },
+   "Q79931": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q805": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 21,
+    "exhausted": false
+   },
+   "Q8660": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q18424": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": false
+   },
+   "Q34": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 32,
+    "exhausted": false
+   },
+   "Q1462": {
+    "mlama": 1,
+    "added": 3,
+    "search_hits": 12,
+    "exhausted": false
+   },
+   "Q138391": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q39121": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q14773": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q200942": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q22424": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q23635": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": false
+   },
+   "Q28260": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q49179": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q117": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q43475": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q24826": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q334": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1352": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q203889": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2141": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q858": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 16,
+    "exhausted": false
+   },
+   "Q31058": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q8652": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q320514": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q83065": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q916": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": false
+   },
+   "Q399": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 12,
+    "exhausted": false
+   },
+   "Q12439": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q96": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 32,
+    "exhausted": false
+   },
+   "Q208279": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 8,
+    "exhausted": false
+   },
+   "Q1348": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1164": {
+    "mlama": 2,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q5705": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 13,
+    "exhausted": false
+   },
+   "Q219": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 28,
+    "exhausted": false
+   },
+   "Q817": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 5,
+    "exhausted": false
+   },
+   "Q3766": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q45": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 23,
+    "exhausted": false
+   },
+   "Q1603": {
+    "mlama": 4,
+    "added": 9,
+    "search_hits": 124,
+    "exhausted": false
+   },
+   "Q288": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q70": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q4018": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q22690": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1214": {
+    "mlama": 3,
+    "added": 7,
+    "search_hits": 28,
+    "exhausted": false
+   },
+   "Q3908": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": false
+   },
+   "Q843": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": false
+   },
+   "Q1538": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2079": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q1748": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1006": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q23556": {
+    "mlama": 1,
+    "added": 2,
+    "search_hits": 6,
+    "exhausted": false
+   },
+   "Q9248": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q586": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1174": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q37333": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q201812": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   }
+  }
+ },
+ "P127": {
+  "target_new": 847,
+  "added": 68,
+  "added_single_answer": 45,
+  "added_multi_answer": 23,
+  "objects_mlama": 238,
+  "objects_dropped_bad_labels": [
+   "Q589620",
+   "Q152057",
+   "Q168052",
+   "Q6499202",
+   "Q866",
+   "Q79950",
+   "Q864024",
+   "Q13220673",
+   "Q844008",
+   "Q33147",
+   "Q3241775",
+   "Q1364541",
+   "Q249838",
+   "Q823600",
+   "Q2454999",
+   "Q425057",
+   "Q1135120",
+   "Q854654",
+   "Q16568"
+  ],
+  "candidates_loaded": 244,
+  "candidates_checked": 244,
+  "rejections": {
+   "object is not a truthy (best-rank) value": 5,
+   "subject already in mLAMA for this relation": 56,
+   "object label is a substring of the subject label": 109,
+   "no en subject label": 3,
+   "no fr subject label": 1,
+   "bad subject label (parentheses/empty/id)": 2,
+   "multi-valued subject not needed": 0
+  },
+  "per_object": {
+   "Q312": {
+    "mlama": 9,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q207922": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1418": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q26678": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q9531": {
+    "mlama": 36,
+    "added": 0,
+    "search_hits": 14,
+    "exhausted": true
+   },
+   "Q1297": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q2283": {
+    "mlama": 25,
+    "added": 5,
+    "search_hits": 11,
+    "exhausted": true
+   },
+   "Q23317": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q90": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q8652": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q8093": {
+    "mlama": 9,
+    "added": 3,
+    "search_hits": 13,
+    "exhausted": true
+   },
+   "Q183": {
+    "mlama": 47,
+    "added": 2,
+    "search_hits": 19,
+    "exhausted": true
+   },
+   "Q95": {
+    "mlama": 63,
+    "added": 5,
+    "search_hits": 35,
+    "exhausted": true
+   },
+   "Q9584": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q782": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q37156": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q53268": {
+    "mlama": 2,
+    "added": 5,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q41187": {
+    "mlama": 26,
+    "added": 3,
+    "search_hits": 13,
+    "exhausted": true
+   },
+   "Q27597": {
+    "mlama": 6,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q597": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q408": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q183275": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2135": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q35339": {
+    "mlama": 6,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q33": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q37093": {
+    "mlama": 15,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q67": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q122741": {
+    "mlama": 6,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q2096": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q170416": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q36": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16555": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q19546": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q918390": {
+    "mlama": 13,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q235": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1345": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q32": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q9439": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q889": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1490": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q8717": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q207535": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34647": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1603": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q81230": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q210278": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q8810": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q20165": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 5,
+    "exhausted": true
+   },
+   "Q16554": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q38283": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q36091": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q232": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q252": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q217776": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q43196": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q833": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q43301": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1218": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q6346": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q490": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q142": {
+    "mlama": 8,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q199797": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q6686": {
+    "mlama": 3,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q12439": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16557": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q3884": {
+    "mlama": 10,
+    "added": 2,
+    "search_hits": 9,
+    "exhausted": true
+   },
+   "Q1930": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1741": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1527": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q910379": {
+    "mlama": 10,
+    "added": 3,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q188096": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q79875": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1342": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2656": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q43": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q3711": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q220": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q64": {
+    "mlama": 4,
+    "added": 1,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q23633": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1199": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q956690": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q5092": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q159": {
+    "mlama": 2,
+    "added": 3,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q771": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q11751": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q99": {
+    "mlama": 5,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q17042": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q181642": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1757": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1415": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1202": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q24639": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q406": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q163810": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q43380": {
+    "mlama": 3,
+    "added": 1,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q495": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23239": {
+    "mlama": 9,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q456": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1055": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q37320": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q79990": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q36312": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q41621": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q842": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23635": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1794": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q66": {
+    "mlama": 6,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q8660": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q270": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q488134": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q248": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q1867": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16563": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q27586": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1221": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1400": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q184116": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q224": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q183412": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q28237": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q55": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q8686": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2132": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q51690": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1904": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q8684": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q23556": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q3519": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q2141": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q184775": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q4093": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q340": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2090": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q34664": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q472": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q31": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q980": {
+    "mlama": 4,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q49229": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q34": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q39": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 3,
+    "exhausted": true
+   },
+   "Q18125": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q190": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q36074": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q22": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q846": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q41": {
+    "mlama": 3,
+    "added": 2,
+    "search_hits": 4,
+    "exhausted": true
+   },
+   "Q1085": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1435": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1861": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16565": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q727": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q801": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q49247": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q5083": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q392599": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1449": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1370": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2256": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q212": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q49240": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q16556": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q11463": {
+    "mlama": 4,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q154958": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q17943": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q483915": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q721140": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q33486": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q34804": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q3630": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q33959": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1588": {
+    "mlama": 3,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q44564": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q881": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q3640": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q38799": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q20": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q641": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q23661": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q133073": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q172": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q40": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q36036": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q1171": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q597842": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q28260": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2634": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q2773": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q917": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q43199": {
+    "mlama": 2,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q25395": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q43421": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1037": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1988986": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q79": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1439": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q19616": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q181114": {
+    "mlama": 2,
+    "added": 2,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q84": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q38": {
+    "mlama": 1,
+    "added": 6,
+    "search_hits": 7,
+    "exhausted": true
+   },
+   "Q585": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q227": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q613": {
+    "mlama": 1,
+    "added": 1,
+    "search_hits": 2,
+    "exhausted": true
+   },
+   "Q985409": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q172438": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q649": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q229": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1509": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q494711": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q83813": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q173": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q750": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 1,
+    "exhausted": true
+   },
+   "Q921": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q7880": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q491239": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q219656": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q298": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q34109": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q2807": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   },
+   "Q1461": {
+    "mlama": 1,
+    "added": 0,
+    "search_hits": 0,
+    "exhausted": true
+   }
+  }
+ },
+ "_meta": {
+  "date": "2026-11-24",
+  "user_agent": "rmllama-fact-builder/0.1 (academic dataset construction; python-urllib)",
+  "search_endpoint": "https://www.wikidata.org/w/api.php",
+  "sparql_endpoint": "https://query.wikidata.org/sparql",
+  "search_template": "haswbstatement:{rel}={obj} haslabel:en haslabel:zh haslabel:fr haslabel:fi haslabel:hu haslabel:ja haslabel:ko -haswbstatement:P31=Q4167410 -haswbstatement:P31=Q13406463 -haswbstatement:P31=Q4167836",
+  "details_template": "SELECT ?s ?k ?v WHERE {{\n  VALUES ?s {{ {ids} }}\n  {{ ?s rdfs:label ?v . BIND(LANG(?v) AS ?k) FILTER(?k IN ({langs})) }}\n  UNION {{ ?s wdt:{rel} ?v . BIND(\"value\" AS ?k) }}\n  UNION {{ ?v schema:about ?s ; schema:isPartOf <https://en.wikipedia.org/> . BIND(\"enwiki\" AS ?k) }}\n}}",
+  "labels_template": "SELECT ?s ?k ?v WHERE {{\n  VALUES ?s {{ {ids} }}\n  ?s rdfs:label ?v . BIND(LANG(?v) AS ?k) FILTER(?k IN ({langs}))\n}}",
+  "pool_cap": 5000,
+  "seed": 167,
+  "final_targets": {
+   "P136": 1308,
+   "P463": 337,
+   "P276": 772,
+   "P413": 1307,
+   "P1303": 1308,
+   "P17": 1307,
+   "P131": 1308,
+   "P127": 202
+  },
+  "short_relations": [
+   "P127",
+   "P276",
+   "P463"
+  ],
+  "http_requests": {
+   "search": 0,
+   "sparql": 0
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Estonian. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Estonian sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P463 (\"member of\"): an organization, club or alliance the subject belongs to.\n\nEnglish query template (from LAMA):\n[X] is a member of [Y] .\n\nThe same template in Estonian (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X] on liige [Y].\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] belongs to the organization of [Y].\n2. [X] is a part of the [Y] organization.\n3. [X] is affiliated with [Y].\n4. [X] is affiliated with the [Y] organization.\n\nExample facts for this relation in Estonian (for grounding only; never put these names into a template):\n- [X] = Tšehhi Jalgpalliliit (Football Association of the Czech Republic), [Y] = FIFA (FIFA)\n- [X] = Kreeka Jalgpalliliit (Hellenic Football Federation), [Y] = FIFA (FIFA)\n\nTask: for each numbered English rephrased template, write one Estonian template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Estonian needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Estonian that a native speaker would use, in standard Estonian orthography.\n- Use the intended sense of the relation (an organization, club or alliance the subject belongs to), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChaSvULNumN3z7wYDVDmX",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X] kuulub organisatsiooni [Y].\"}, {\"id\": 2, \"template\": \"[X] on osa organisatsioonist [Y].\"}, {\"id\": 3, \"template\": \"[X] on seotud ühendusega [Y].\"}, {\"id\": 4, \"template\": \"[X] on seotud organisatsiooniga [Y].\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 763,
+   "output_tokens": 824,
+   "output_tokens_details": {
+    "thinking_tokens": 689
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-30 21:24:00"
+}

@@ -1,0 +1,55 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "system": "You are an expert linguist and a native-level writer of Japanese. You help build a multilingual cloze-style benchmark for probing factual knowledge in language models. You write short, natural, grammatical Japanese sentence templates with the placeholders [X] (subject) and [Y] (object).",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Relation P131 (\"located in the administrative territorial entity\"): the region/state/city the subject is located in.\n\nEnglish query template (from LAMA):\n[X] is located in [Y] .\n\nThe same template in Japanese (from mLAMA; it was machine-translated, so it can be unidiomatic or use the wrong word sense):\n[X]は[Y]にあります。\n\nEnglish rephrased query templates for the same relation (from ParaRel):\n1. [X] is in [Y] .\n2. [X] can be found in [Y] .\n\nExample facts for this relation in Japanese (for grounding only; never put these names into a template):\n- [X] = 13植民地 (Thirteen Colonies), [Y] = イングランド王国 (Kingdom of England)\n- [X] = サラゴサ県 (Zaragoza Province), [Y] = アラゴン州 (Aragon)\n\nTask: for each numbered English rephrased template, write one Japanese template that expresses the same meaning, with [X] as the subject and [Y] as the object, exactly as in the English template.\n\nRequirements:\n- Use exactly one [X] and exactly one [Y], written exactly like that. Do not translate, inflect or remove the placeholders. If Japanese needs a case ending, postposition or particle on an entity, put it outside the brackets, as the mLAMA template does.\n- Write natural, grammatical Japanese that a native speaker would use, in standard Japanese orthography.\n- Use the intended sense of the relation (the region/state/city the subject is located in), even if the mLAMA template uses a wrong word sense.\n- Make every template different from the mLAMA template above and from each other.\n- Output only templates: no example names, no explanations, no alternatives.\n\nReply with JSON only, in this format:\n{\"templates\": [{\"id\": 1, \"template\": \"...\"}, {\"id\": 2, \"template\": \"...\"}]}"
+   }
+  ],
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  }
+ },
+ "response": {
+  "id": "msg_011ChJz2UBBKhqWMktQZoJxM",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSvQkKEAgUGAI4AUIIdGhpbmtpbmcSDBaT7+Sg0WYVaYgXvhoM7nQ7rIJ8vaa+rf41IjB4e1/Zo5Rqtp7n/4sWQhKCE1qQvUbPp7KpHQ9nzaq+QetbX4LZqOY8J3id3D2HDmsq2gg/XL5JLqEOo1So5OuSNx3qA+eEgSixAtWFeSJw+Q571VDNfz40bM6PettRnh51ZH1t+c67NZX3cFlR8C9Svfq9kYEw4Pi7Z+zBM/axKBMME2zqgFg+c+OHqpe7J/0DqzQeI3EPCj6PBrr7QFz6wlF7Rh8vPihH0u2UGuUfPyFd7FQhTMDCRVzzfKVgyyxIOARgNxGiajB4PnI8BWKTaZgGiPNEtamepNIyzyvHHZUeZVFFICpS+XVobVm4UiSoV832yJdNev06y3FiMSIx7JQd66CV9B0K+4vLIRfOL2+cps/VhdSvIcJSp9Ae15x8N0tIU2VpXZI5VTFZCp1SFNO7C3P64lh/zhrKGClXd19RiwM6OK/UjoMJanjJsHd17YFhQOHFzrAZjtENLEGURQtOv/8/bg+x7CwTO4JeuCcnWm335jnvTws0iHV/vNiiPKelYEkWwlz/oPu22CQdLoR4sEeYBXPaG9FqNdSzN7fdXFh44JSTv1sKA6Y+KvIhxo3gs7Pjiw0zoNrTpsTmBTjQkp3s0MHmK9VT0OD+4v8NVtZL0ZPlPu2Ncqlb3i1moCpjd/pqJo3lwqKSBhpTjp2quSu+E8tlLW4LjFTv0xoMKJzm3P+ueuYRzkBfBkmFolB5yEYvaKzjdO/Tz9VYXz+G6YFKkZdU5n9fWBG4p0dXqHpX50Z2dap8R43MA+nL+rhiqTnVnH5pD7dINwFrdziY63D4OXW94CQTYi2IAI3Eld0FtCVPK38DX810dl6Iyi82kZma7B7PhVnm0P6q7zTLt8xEYdwr5J0GlyxBqWHe8khesisXOJRj7KpWzpoPD4gnuvd6tVmnFTZcd5SAnZse/+Tub2edp0sPOd2xtzcgBR223ZVxKm56JT1UFelCoFn9stpSI2pjASvuyGmMr3R1pPm2cXe1jR4pV8ukR7uljuGoIGci+hZ0dyw/kiWarHEMQh5sNwLMKBWN7JK6moWpX29gS6EAiiyi1eyG/MgqUyb+W6wBIgnqeYJpICtW4myZIHMsS2ktwoTln9+y7ZNGItI35loKY/9g55FX6VVRIDZ9ksSQmevp1+uVUKjMzFoAEcdBo/ARNtghCDhBBPwXUpD9kHj+IzslDw7TkVulC+ePixdyXeElVQz4TsvbYCxbNZTiUVghoBT9b+11oGXJwTQZSX31DYPu+2eyouyMGDOOzm35Rb5WwDJnyDTag2KFGTeXMTh7iurdDWss2UQF+Q81LkVT/WMQ5PKvP6ztPw8O4GJ2377pBggqacd2pWx31BE1M1wv9v8yJc3tMvunhS2fygABC/uAyuboo+p3pgQwwb/GcSY/EjwsNAFBo2HvJQ8HjldoxJnS+jIFiZoyJLsNWe6LGpJDGR8e5MGfSXjobPmlu7cjqaccmHzjJzE/7dz77h+XdbYhefOHst7ioGOo8+hqs1pBumSnHynZt+ytjq+BAVb9Sg32a8ULIszxuUCrlFPz+ZFDGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "{\"templates\": [{\"id\": 1, \"template\": \"[X]は[Y]に位置しています。\"}, {\"id\": 2, \"template\": \"[X]は[Y]内に所在しています。\"}]}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 710,
+   "output_tokens": 354,
+   "output_tokens_details": {
+    "thinking_tokens": 288
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "created_at": "2026-11-22 17:22:19"
+}
