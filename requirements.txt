@@ -3,6 +3,7 @@
 # TODO: pin exact versions once the pilot runs (AMIG predates current transformers releases).
 torch
 transformers
+tokenizers
 einops
 numpy
 tqdm
