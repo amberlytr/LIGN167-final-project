@@ -7,39 +7,44 @@
    "en_source": "[X] plays [Y] music ."
   },
   {
-   "template": "[X], que toca música [Y]",
+   "template": "[X], cuyo género es [Y]",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y] music",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X] toca [Y].",
+   "template": "[X] pertenece al género [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X], que toca [Y].",
+   "template": "El género de [X] es [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "Músicos de [Y]: [X].",
+   "template": "Representantes del género [Y]: [X].",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "Músicos de [Y] como [X].",
+   "template": "Representantes del género [Y], como [X].",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians such as [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P463": [

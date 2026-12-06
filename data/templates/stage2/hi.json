@@ -7,39 +7,44 @@
    "en_source": "[X] plays [Y] music ."
   },
   {
-   "template": "[X], जो [Y] संगीत बजाता है",
+   "template": "[X], जिसकी विधा [Y] है",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y] music",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X] [Y] बजाता है।",
+   "template": "[X] [Y] विधा से संबंधित है।",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X], जो [Y] बजाता है।",
+   "template": "[X] की विधा [Y] है।",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] संगीतकार [X]।",
+   "template": "[Y] विधा के प्रतिनिधि: [X]।",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X] जैसे [Y] संगीतकार",
+   "template": "[Y] विधा के प्रतिनिधि, जैसे [X]।",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians such as [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P463": [

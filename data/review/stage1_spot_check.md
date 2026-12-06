@@ -1,6 +1,6 @@
 # stage 1 spot check
 
-same 4 facts in all 7 languages. romanization: zh pinyin (no tones), ja hepburn, ko revised-academic, hi IAST, ru and ur via uroman (general transliterator, not a language-specific scheme). latin-script languages are shown as written. [Y] in queries is the blank.
+same 4 facts in all 7 languages. romanization: zh pinyin (no tones), ja hepburn, ko revised-academic, hi IAST, ru and ur via uroman (general transliterator, not a language-specific scheme). latin-script languages are shown as written. [Y] in queries is the blank. updated 2026-12-06 (genre-neutral P136 rewrite, korean/finnish fixes).
 
 ## mlama: P276 (be6b4672-cd30-4b62-a42c-f9a9bfc4f38b)
 

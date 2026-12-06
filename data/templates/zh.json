@@ -7,39 +7,44 @@
    "en_source": "[X] plays [Y] music ."
   },
   {
-   "template": "[X]，一位演奏[Y]音乐的音乐人",
+   "template": "[X]，以[Y]体裁著称",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y] music",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]演奏[Y]。",
+   "template": "[X]属于[Y]体裁。",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]，以演奏[Y]见长。",
+   "template": "[X]的体裁是[Y]。",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y]音乐人[X]。",
+   "template": "[Y]体裁的代表：[X]。",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y]音乐人，例如[X]。",
+   "template": "[Y]体裁，例如[X]。",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians such as [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P463": [

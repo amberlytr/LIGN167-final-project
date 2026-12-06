@@ -7,39 +7,44 @@
    "en_source": "[X] plays [Y] music ."
   },
   {
-   "template": "[X]، جو [Y] موسیقی پیش کرتا ہے",
+   "template": "[X]، جس کی صنف [Y] ہے",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y] music",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X] [Y] کی صنف میں موسیقی بناتا ہے۔",
+   "template": "[X] کا تعلق صنف [Y] سے ہے۔",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]، جو [Y] پیش کرتا ہے",
+   "template": "[X] کی صنف [Y] ہے۔",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] موسیقار [X]",
+   "template": "صنف [Y] کے نمائندے: [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] کے موسیقار، جیسے [X]",
+   "template": "صنف [Y] کے نمائندے، جیسے [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians such as [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P463": [

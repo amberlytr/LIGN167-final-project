@@ -48,6 +48,13 @@ def fact_table(pool: list[dict], langs: list[str]) -> list[dict]:
     return mlama + wikidata
 
 
+MUSIC_P136_ANSWERS = {"jazz", "opera", "blues", "reggae"}
+
+
+def nonmusic_p136(fact: dict) -> bool:
+    return fact["relation"] == "P136" and fact["obj_labels"]["en"] not in MUSIC_P136_ANSWERS
+
+
 def build(pool: list[dict], wd: wf.WikidataClient) -> tuple[dict[str, list[dict]], dict]:
     langs = languages()
     facts = fact_table(pool, langs)
@@ -57,13 +64,15 @@ def build(pool: list[dict], wd: wf.WikidataClient) -> tuple[dict[str, list[dict]
     for lang in langs:
         tmpls = {r: [t["template"] for t in load_templates(lang)[r]] for r in RELATIONS}
         records[lang] = [
-            make_record(f["fact_id"], f["relation"], lang, f["sub_labels"][lang], f["obj_labels"][lang],
-                        tmpls[f["relation"]], f["source"], answers=answers_for(f, lang, gold, idx))
+            {**make_record(f["fact_id"], f["relation"], lang, f["sub_labels"][lang], f["obj_labels"][lang],
+                           tmpls[f["relation"]], f["source"], answers=answers_for(f, lang, gold, idx)),
+             "p136_nonmusic": nonmusic_p136(f)}
             for f in facts]
     summary = {
         "facts": len(facts),
         "facts_by_source": dict(Counter(f["source"] for f in facts)),
         "facts_by_relation": dict(Counter(f["relation"] for f in facts)),
+        "p136_nonmusic_facts": sum(1 for f in facts if nonmusic_p136(f)),
         "facts_with_multiple_gold_objects": sum(1 for f in facts if len(gold[f["fact_id"]]) > 1),
         "facts_with_extra_answers_by_lang": {
             l: sum(1 for r in recs if len(r["answers"]) > 1) for l, recs in records.items()},

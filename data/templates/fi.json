@@ -7,11 +7,12 @@
    "en_source": "[X] plays [Y] music ."
   },
   {
-   "template": "[X], joka soittaa [Y] -musiikkia",
+   "template": "[X] kuuluu tyylilajiin [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y] music",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
    "template": "[X] edustaa [Y] -tyylilajia.",
@@ -21,25 +22,28 @@
    "qc_regeneration_rounds": 0
   },
   {
-   "template": "[X], jonka musiikkityyli on [Y].",
+   "template": "[X], jonka tyylilaji on [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] -muusikko [X].",
+   "template": "[Y] -tyylilajin edustaja: [X].",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] -muusikot, kuten [X].",
+   "template": "[Y] -tyylilajin edustajat, kuten [X].",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians such as [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P463": [
@@ -50,11 +54,12 @@
    "en_source": "[X] is a member of [Y] ."
   },
   {
-   "template": "[X] kuuluu järjestöön [Y].",
+   "template": "[X] kuuluu [Y]:n ryhmään.",
    "source": "claude",
    "generated": true,
    "en_source": "[X] belongs to the organization of [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
    "template": "[X] on osa [Y]-järjestöä.",

@@ -7,39 +7,44 @@
    "en_source": "[X] plays [Y] music ."
   },
   {
-   "template": "[Y] 음악을 연주하는 [X]",
+   "template": "[Y] 장르에 속하는 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y] music",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]는 [Y] 장르의 음악을 한다.",
+   "template": "[X]의 장르: [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] 장르를 연주하는 [X]",
+   "template": "[X]의 장르는 [Y] 계열입니다.",
    "source": "claude",
    "generated": true,
    "en_source": "[X], who plays [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[Y] 음악가 [X]",
+   "template": "[Y] 장르의 대표자들: [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X] 등의 [Y] 음악가들",
+   "template": "[Y] 장르, 예를 들어 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] musicians such as [X].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P463": [
@@ -50,32 +55,36 @@
    "en_source": "[X] is a member of [Y] ."
   },
   {
-   "template": "[X]는 [Y] 조직에 속해 있다.",
+   "template": "[Y] 조직에 속한 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] belongs to the organization of [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]는 [Y] 조직의 일원이다.",
+   "template": "[Y] 조직의 일원인 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] is a part of the [Y] organization.",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]는 [Y]에 소속되어 있다.",
+   "template": "[Y]에 소속된 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] is affiliated with [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]는 [Y] 단체 소속이다.",
+   "template": "[Y] 단체 소속의 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] is affiliated with the [Y] organization.",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P276": [
@@ -86,11 +95,12 @@
    "en_source": "[X] is located in [Y] ."
   },
   {
-   "template": "[X]는 [Y]에 있다.",
+   "template": "[Y]에 있는 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] is in [Y] .",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P413": [
@@ -101,11 +111,12 @@
    "en_source": "[X] plays in [Y] position ."
   },
   {
-   "template": "[X]는 [Y] 포지션에서 뛴다.",
+   "template": "[Y] 포지션에서 뛰는 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays in the position of [Y].",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
    "template": "[Y] 포지션을 맡고 있는 [X]",
@@ -151,18 +162,20 @@
    "qc_regeneration_rounds": 0
   },
   {
-   "template": "[X]는 [Y]를 연주한다.",
+   "template": "[X]의 악기: [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[X] plays the [Y] .",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]는 [Y] 연주자이다.",
+   "template": "[Y] 연주자로 알려진 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] is a [Y] player.",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P17": [
@@ -195,18 +208,20 @@
    "en_source": "[X] is located in [Y] ."
   },
   {
-   "template": "[X]는 [Y]에 위치해 있다.",
+   "template": "[Y]에 위치한 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] is in [Y] .",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
-   "template": "[X]는 [Y]에서 찾을 수 있습니다.",
+   "template": "[Y]에서 찾을 수 있는 [X]",
    "source": "claude",
    "generated": true,
    "en_source": "[X] can be found in [Y] .",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   }
  ],
  "P127": [
@@ -224,11 +239,12 @@
    "qc_regeneration_rounds": 0
   },
   {
-   "template": "[Y]는 [X]를 소유하고 있습니다.",
+   "template": "[X]의 소유자: [Y].",
    "source": "claude",
    "generated": true,
    "en_source": "[Y] owns [X] .",
-   "qc_regeneration_rounds": 0
+   "qc_regeneration_rounds": 0,
+   "manual_edit": "2026-12-06: genre-neutral / particle-safe rewrite (task 0); mlama index 0 untouched"
   },
   {
    "template": "[Y] 소유의 [X]",
