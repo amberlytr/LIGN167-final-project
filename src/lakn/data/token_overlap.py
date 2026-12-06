@@ -80,13 +80,15 @@ def pair_rows(A: dict, B: dict, la: str, lb: str) -> list[dict]:
     return rows
 
 
-def run(model_id: str, stage: int = 2, langs: list[str] | None = None) -> tuple[list[dict], list[dict]]:
+def run(model_id: str, stage: int = 2, langs: list[str] | None = None, fact_ids: set[str] | None = None) -> tuple[list[dict], list[dict]]:
     tok = load_tokenizer(model_id)
     langs = langs or languages(stage)
     views = {}
     fact_order = None
     for l in langs:
         recs = read_records(l, stage)
+        if fact_ids is not None:
+            recs = [r for r in recs if r["fact_id"] in fact_ids]
         ids = [r["fact_id"] for r in recs]
         if fact_order is None:
             fact_order = ids
@@ -116,3 +118,14 @@ def write(model_id: str, stage: int = 2, out_dir=TABLES_DIR) -> tuple:
             w.writerows(rows)
         paths.append(path)
     return tuple(paths)
+
+
+def write_400(model_id: str, fact_ids: set[str], stage: int = 2, out_dir=TABLES_DIR) -> object:
+    _, overlap = run(model_id, stage, fact_ids=fact_ids)
+    path = out_dir / f"token_overlap_{model_tag(model_id)}_400.csv"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(overlap[0].keys()))
+        w.writeheader()
+        w.writerows(overlap)
+    return path

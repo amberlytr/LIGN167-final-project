@@ -54,9 +54,11 @@ def write_pair_predictors(out_dir=TABLES_DIR) -> object:
     return path
 
 
-def same_answer_rows(stage: int = 2) -> tuple[list[dict], Counter]:
+def same_answer_rows(stage: int = 2, fact_ids: set[str] | None = None) -> tuple[list[dict], Counter]:
     langs = [c["code"] for c in all_languages()]
     recs = {l: read_records(l, stage) for l in langs}
+    if fact_ids is not None:
+        recs = {l: [r for r in rs if r["fact_id"] in fact_ids] for l, rs in recs.items()}
     fact_ids = [r["fact_id"] for r in recs[langs[0]]]
     for l in langs:
         assert [r["fact_id"] for r in recs[l]] == fact_ids, l
@@ -69,10 +71,10 @@ def same_answer_rows(stage: int = 2) -> tuple[list[dict], Counter]:
     return rows, counts
 
 
-def write_same_answer_pairs(out_dir=TABLES_DIR, stage: int = 2) -> tuple[object, Counter]:
-    rows, counts = same_answer_rows(stage)
+def write_same_answer_pairs(out_dir=TABLES_DIR, stage: int = 2, fact_ids: set[str] | None = None) -> tuple[object, Counter]:
+    rows, counts = same_answer_rows(stage, fact_ids)
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "same_answer_pairs.csv"
+    path = out_dir / ("same_answer_pairs.csv" if fact_ids is None else "same_answer_pairs_400.csv")
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()

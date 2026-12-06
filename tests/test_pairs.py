@@ -48,3 +48,17 @@ def test_table1_languages_rows():
     assert len(rows) == 13
     assert {r["n_facts"] for r in rows} == {"1201"}
     assert {r["n_queries"] for r in rows} == {"4175"}
+
+
+def test_selection_400_tables():
+    import json
+    root = Path(__file__).resolve().parents[1]
+    sel = set(json.loads((root / "results/selection/facts_400.json").read_text(encoding="utf-8"))["fact_ids"])
+    assert len(sel) == 400
+    with open(root / "results/tables/same_answer_pairs_400.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 78 * 400
+    assert {r["fact_id"] for r in rows} == sel
+    for model in ("bert-base-multilingual-cased", "mGPT"):
+        with open(root / f"results/tables/token_overlap_{model}_400.csv", encoding="utf-8") as f:
+            assert len(list(csv.DictReader(f))) == 78 * 6
