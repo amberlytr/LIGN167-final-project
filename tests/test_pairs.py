@@ -29,3 +29,14 @@ def test_written_file_matches():
     with open(Path(__file__).resolve().parents[1] / "results/tables/pair_predictors.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert len(rows) == 78
+
+
+def test_same_answer_table_size_and_counts():
+    from collections import Counter
+    from lakn.data.pairs import same_answer_rows
+    rows, counts = same_answer_rows(2)
+    assert len(rows) == 78 * 1201
+    per_pair = Counter()
+    for (a, b, _same), n in counts.items():
+        per_pair[(a, b)] += n
+    assert set(per_pair.values()) == {1201}

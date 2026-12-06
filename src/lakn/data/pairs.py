@@ -6,9 +6,11 @@ shared genus when the two languages have the same one, else "none"; ja and ko ar
 from __future__ import annotations
 
 import csv
+from collections import Counter
 from itertools import combinations
 
 from .build_templates import REPO, load_languages
+from .records import read_records
 
 TABLES_DIR = REPO / "results" / "tables"
 
@@ -50,3 +52,29 @@ def write_pair_predictors(out_dir=TABLES_DIR) -> object:
         w.writeheader()
         w.writerows(rows)
     return path
+
+
+def same_answer_rows(stage: int = 2) -> tuple[list[dict], Counter]:
+    langs = [c["code"] for c in all_languages()]
+    recs = {l: read_records(l, stage) for l in langs}
+    fact_ids = [r["fact_id"] for r in recs[langs[0]]]
+    for l in langs:
+        assert [r["fact_id"] for r in recs[l]] == fact_ids, l
+    rows, counts = [], Counter()
+    for a, b in combinations(langs, 2):
+        for fid, ra, rb in zip(fact_ids, recs[a], recs[b]):
+            same = ra["answer"] == rb["answer"]
+            rows.append({"fact_id": fid, "lang_a": a, "lang_b": b, "same_answer_string": same})
+            counts[(a, b, same)] += 1
+    return rows, counts
+
+
+def write_same_answer_pairs(out_dir=TABLES_DIR, stage: int = 2) -> tuple[object, Counter]:
+    rows, counts = same_answer_rows(stage)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "same_answer_pairs.csv"
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    return path, counts
