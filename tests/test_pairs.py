@@ -1,0 +1,31 @@
+import csv
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from lakn.data.pairs import pair_rows  # noqa: E402
+
+ROWS = pair_rows()
+
+
+def test_78_pairs_unique():
+    keys = {(r["lang_a"], r["lang_b"]) for r in ROWS}
+    assert len(ROWS) == 78 and len(keys) == 78
+
+
+def test_family_branch_script_counts():
+    assert sum(r["same_family"] for r in ROWS) == 21 + 3
+    assert sorted(r["same_branch"] for r in ROWS if r["same_branch"] != "none") == ["Finnic", "Germanic", "Indic", "Romance"]
+    assert sum(r["same_script"] for r in ROWS) == 21
+
+
+def test_shares_han_only_zh_ja():
+    shared = [(r["lang_a"], r["lang_b"]) for r in ROWS if r["shares_han"]]
+    assert shared == [("zh", "ja")]
+
+
+def test_written_file_matches():
+    with open(Path(__file__).resolve().parents[1] / "results/tables/pair_predictors.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 78
