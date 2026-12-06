@@ -1,6 +1,6 @@
 """Stage 01c: language-pair tables.
 
-    python scripts/01c_pair_tables.py   # results/tables/pair_predictors.csv, results/tables/same_answer_pairs.csv
+    python scripts/01c_pair_tables.py   # results/tables/pair_predictors.csv, results/tables/same_answer_pairs.csv, results/tables/table1_languages.csv
 """
 import sys
 from pathlib import Path
@@ -15,6 +15,7 @@ def main():
     print(pairs.write_pair_predictors().relative_to(REPO))
     path, counts = pairs.write_same_answer_pairs()
     print(path.relative_to(REPO))
+    print(pairs.table1_languages().relative_to(REPO))
     per_pair = {}
     for (a, b, same), n in counts.items():
         per_pair.setdefault((a, b), {True: 0, False: 0})[same] = n

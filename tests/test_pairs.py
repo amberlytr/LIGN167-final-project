@@ -40,3 +40,11 @@ def test_same_answer_table_size_and_counts():
     for (a, b, _same), n in counts.items():
         per_pair[(a, b)] += n
     assert set(per_pair.values()) == {1201}
+
+
+def test_table1_languages_rows():
+    with open(Path(__file__).resolve().parents[1] / "results/tables/table1_languages.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 13
+    assert {r["n_facts"] for r in rows} == {"1201"}
+    assert {r["n_queries"] for r in rows} == {"4175"}

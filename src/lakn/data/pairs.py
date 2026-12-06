@@ -78,3 +78,30 @@ def write_same_answer_pairs(out_dir=TABLES_DIR, stage: int = 2) -> tuple[object,
         w.writeheader()
         w.writerows(rows)
     return path, counts
+
+
+def table1_languages(stage: int = 2, out_dir=TABLES_DIR) -> object:
+    import csv as _csv
+    from .token_overlap import model_tag
+    from .records import read_records
+    stats = {}
+    for model_id in ("bert-base-multilingual-cased", "ai-forever/mGPT"):
+        with open(out_dir / f"token_stats_{model_tag(model_id)}.csv", encoding="utf-8") as f:
+            stats[model_tag(model_id)] = {r["lang"]: r for r in _csv.DictReader(f)}
+    rows = []
+    for c in all_languages():
+        recs = read_records(c["code"], stage)
+        rows.append({
+            "lang": c["code"], "family": c["family"], "branch": c["genus"],
+            "script": SCRIPT_LABEL[c["script"]], "n_facts": len(recs),
+            "n_queries": sum(len(r["queries"]) for r in recs),
+            "mean_tokens_answer_mbert": stats["bert-base-multilingual-cased"][c["code"]]["mean_tokens_answer"],
+            "mean_tokens_answer_mgpt": stats["mGPT"][c["code"]]["mean_tokens_answer"],
+        })
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "table1_languages.csv"
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = _csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    return path

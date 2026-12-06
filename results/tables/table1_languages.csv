@@ -1,0 +1,14 @@
+lang,family,branch,script,n_facts,n_queries,mean_tokens_answer_mbert,mean_tokens_answer_mgpt
+zh,Sino-Tibetan,Chinese,han,1201,4175,4.601,3.112
+en,Indo-European,Germanic,latin,1201,4175,1.052,1.741
+fr,Indo-European,Romance,latin,1201,4175,1.5,2.008
+fi,Uralic,Finnic,latin,1201,4175,1.876,2.434
+hu,Uralic,Ugric,latin,1201,4175,2.368,2.804
+ja,Japonic,Japanese,han+kana,1201,4175,4.317,2.606
+ko,Koreanic,Korean,hangul,1201,4175,3.031,3.204
+de,Indo-European,Germanic,latin,1201,4175,1.211,1.916
+es,Indo-European,Romance,latin,1201,4175,1.234,2.119
+hi,Indo-European,Indic,devanagari,1201,4175,5.305,11.942
+ru,Indo-European,Slavic,cyrillic,1201,4175,2.069,3.323
+et,Uralic,Finnic,latin,1201,4175,1.756,2.351
+ur,Indo-European,Indic,arabic-nastaliq,1201,4175,2.75,3.331
