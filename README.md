@@ -20,7 +20,14 @@ attribution builds on the AMIG code from Chen et al. 2024 (see `third_party/amig
 2. `02_probe` - per-language cloze accuracy, time one query
 3. `03_attribute` - SAIG attribution, save raw scores
 4. `04_select` - MaTrice + family-level selection
-5. `05_validate` - suppress/enhance (Figure 5)
+5. `05_validate` - checks on the attribution pipeline (completeness, reference IG)
 6. `06_phylogeny` - clustering vs Glottolog, Mantel tests, permutation tests
 7. `07_applications` - editing, enhancement routing, injection
 8. `08_make_figures` - every figure/table from saved results
+
+## using the selected LAKNs
+paste this into your AI before running experiments:
+
+```
+Before changing or interpreting anything, read results/replication_choices.md (decisions in effect) and configs/matrice.yaml. LAKN sets are in results/neurons/mbert_exact_{L7,L13,perlang}.json. Neurons are [layer, index] pairs, layer 0-based.
+```
