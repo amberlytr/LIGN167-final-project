@@ -1,4 +1,3 @@
-# OWNER: 1 (Data)
 """Generate paraphrased cloze templates per language with Claude (RML-LAMA construction, step 1-2).
 
 Paper recipe (Cao et al. 2024, Sec. IV-A): combine the English ParaRel paraphrases of a

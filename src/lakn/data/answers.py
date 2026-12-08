@@ -1,4 +1,3 @@
-# OWNER: 1 (Data)
 """Acceptable answers per record: every gold object of the record's (subject, relation) in the dataset,
 labelled in the record's language, `answer` first. Shared by stage 1 and stage 2.
 
