@@ -5,6 +5,7 @@ Usage:
     python scripts/04_select.py --tag mbert --langs L13 --mode lakn
     python scripts/04_select.py --tag mbert --langs L13 --mode perlang
     python scripts/04_select.py --tag mbert --langs L7 --mode lakn --tau 0.2
+    python scripts/04_select.py --tag mgpt_amig_geo --langs L13 --mode lakn --facts results/selection/facts_800.json
 """
 import argparse
 import dataclasses
@@ -19,7 +20,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from lakn.matrice import RESULTS_DIR, MatriceConfig, run_lakn, run_perlang
+from lakn.matrice import RESULTS_DIR, TAG_PARTS, MatriceConfig, run_lakn, run_perlang
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
 log = logging.getLogger("select")
@@ -45,7 +46,7 @@ def index_coverage(tag: str, fact_ids: list[str], langs: list[str]) -> dict:
     index = json.loads((REPO / "results" / "attributions" / "index_all.json").read_text())
     wanted, null_by_lang = set(fact_ids), {}
     for e in index["entries"]:
-        if e["tag"] == tag and e["lang"] in langs and e["fact_id"] in wanted and e["path"] is None:
+        if e["tag"] in TAG_PARTS.get(tag, (tag,)) and e["lang"] in langs and e["fact_id"] in wanted and e["path"] is None:
             null_by_lang[e["lang"]] = null_by_lang.get(e["lang"], 0) + 1
     return null_by_lang
 

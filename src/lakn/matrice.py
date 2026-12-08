@@ -435,6 +435,8 @@ def plain_sum_normalize(arr: np.ndarray) -> tuple[np.ndarray, DenomStats]:
 
 
 OFFLOAD_DIR = REPO_ROOT / "offload"
+# the mGPT 800-fact run was written in two halves: facts_400 under mgpt_amig_geo, facts_400b under _b.
+TAG_PARTS = {"mgpt_amig_geo": ("mgpt_amig_geo", "mgpt_amig_geo_b")}
 
 
 def load_fact_attributions(model_tag: str, fact_id: str, langs: list[str],
@@ -456,12 +458,16 @@ def load_fact_attributions(model_tag: str, fact_id: str, langs: list[str],
     """
     from . import attribution
 
-    root = Path(tag_root) if tag_root is not None else OFFLOAD_DIR / model_tag
+    if tag_root is not None:
+        roots = [Path(tag_root)]
+    else:
+        roots = [OFFLOAD_DIR / part for part in TAG_PARTS.get(model_tag, (model_tag,))]
     saved = attribution.ATTR_DIR, attribution.PROB_DIR
-    attribution.ATTR_DIR, attribution.PROB_DIR = root, root / "probabilities"
     try:
         result, missing, stats = {}, [], DenomStats()
         for lang in langs:
+            root = next((r for r in roots if (r / lang / f"{fact_id}.eq4.npy").exists()), roots[0])
+            attribution.ATTR_DIR, attribution.PROB_DIR = root, root / "probabilities"
             arr = attribution.load_attributions(".", lang, fact_id, normalize="none")
             if arr is None or arr.shape[0] == 0:
                 missing.append(lang)

@@ -29,5 +29,5 @@ attribution builds on the AMIG code from Chen et al. 2024 (see `third_party/amig
 paste this into your AI before running experiments:
 
 ```
-Before changing or interpreting anything, read results/replication_choices.md (decisions in effect) and configs/matrice.yaml. LAKN sets are in results/neurons/mbert_exact_{L7,L13,perlang}.json. Neurons are [layer, index] pairs, layer 0-based.
+Before changing or interpreting anything, read results/replication_choices.md (decisions in effect) and configs/matrice.yaml. Main LAKN sets (800 facts) are results/neurons/mbert_amig_{L7,L13,perlang}_800.json and results/neurons/mgpt_amig_geo_{L7,L13,perlang}_800.json. Neurons are [layer, index] pairs, layer 0-based (mBERT 12 layers, mGPT 24).
 ```

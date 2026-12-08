@@ -182,3 +182,14 @@ def test_negative_s_clipped_before_eq9():
 
 def test_config_clips_negative_s():
     assert MatriceConfig.from_yaml().clip_negative_s is True
+
+
+def test_loader_finds_facts_in_second_half_of_split_tag(tmp_path, monkeypatch):
+    import lakn.matrice as m
+    monkeypatch.setattr(m, "OFFLOAD_DIR", tmp_path)
+    _write_fact(tmp_path / "mgpt_amig_geo", "en", "a", np.array([[[1.0, 1.0]]]), [1.0])
+    _write_fact(tmp_path / "mgpt_amig_geo_b", "en", "b", np.array([[[3.0, 1.0]]]), [1.0])
+    got_a, missing_a, _ = load_fact_attributions("mgpt_amig_geo", "a", ["en"])
+    got_b, missing_b, _ = load_fact_attributions("mgpt_amig_geo", "b", ["en"])
+    assert not missing_a and not missing_b
+    np.testing.assert_allclose(got_b["en"], [[[0.75, 0.25]]])
