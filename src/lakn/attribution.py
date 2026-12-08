@@ -1,284 +1,505 @@
-# OWNER: 2 (Attribution + compute) -- reviewed by 1: prompt/answer formatting must match the data
-"""SAIG knowledge attribution (Cao et al. 2024, Eq. 1-5; Algorithm 1 lines 1-6), wrapping AMIG.
-
-AMIG (third_party/amig, unmodified) already implements most of SAIG:
-  - knowledge_neurons/garns.py:scaled_input       per-token <mask>/<eos> baseline sentences (Eq. 3)
-  - knowledge_neurons/garns.py:get_scores_for_layer  Riemann-approximated integrated gradients (Eq. 4)
-  - knowledge_neurons/knowledge_neurons.py:get_scores  loops get_scores_for_layer over all layers
-  - knowledge_neurons/knowledge_neurons.py:_generate   probability of the correct answer (Eq. 1)
-
-Known differences between AMIG and the paper's equations (describe these in the paper's Methods):
-  1. AMIG averages the m baseline interpolation paths, then runs IG once. Eq. 4-5 run IG once per
-     baseline sentence and sum, which costs m times more.
-  2. AMIG multiplies the summed gradients by the neuron's activation; Eq. 4 multiplies by
-     (activation - baseline).
-  3. AMIG does not apply the per-layer normalization of Eq. 5 (we add it below).
-
-Output: one array per (fact, language) of shape (T queries, n_layers, n_neurons), saved under
-results/attributions/{model_tag}/{lang}/{fact_id}.npy, so that everything in matrice.py
-(and every ablation) is recomputed from disk without rerunning IG.
-"""
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
-import sys
+import os
+import stat
+import subprocess
 import time
+from typing import Callable
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
+import torch
+
+from lakn.batched_ig import eq4_attribution, eq4_attribution_per_token_baselines, mask_token_probs
+from lakn.gpt_ig import gpt_eq4_attribution, gpt_eq4_geomean_attribution, gpt_mask_free_prob
+from lakn.models import MBERT_NAME, gpt_separator, load, load_gpt, model_revision, model_tag
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-AMIG_DIR = REPO_ROOT / "third_party" / "amig"
+ATTR_DIR = REPO_ROOT / "results" / "attributions"
+PROB_DIR = REPO_ROOT / "results" / "probabilities"
+BLANK = "[Y]"
+VARIANT = "eq4"
+NORMALIZE_MODES = ("abs", "none")
+BASELINE_MODES = ("per_token", "mean")
+GPT_TARGETS = ("mean", "geomean")
+TARGET_LABELS = {
+    "mean": "eq4 averaged over answer tokens",
+    "geomean": "eq4 of the geometric-mean answer probability (teacher-forced)",
+}
 
-
-def _ensure_amig_path():
-    """Add AMIG to sys.path lazily (only when we actually need PyTorch/transformers)."""
-    if str(AMIG_DIR) not in sys.path:
-        sys.path.insert(0, str(AMIG_DIR))
-
-
-def _import_amig():
-    """Lazy import of AMIG modules (requires transformers, torch)."""
-    _ensure_amig_path()
-    from knowledge_neurons import garns, initialize_model_and_tokenizer
-    from knowledge_neurons import model_type as amig_model_type
-    return garns, initialize_model_and_tokenizer, amig_model_type
+BASELINE_LABELS = {
+    "per_token": "per_query_token_baselines_summed (paper Eq. 3-5); all layers at once",
+    "mean": "mean_baseline_single_path (AMIG-style); all layers at once",
+}
 
 log = logging.getLogger(__name__)
 
-# Languages whose scripts do not use spaces between words.
-# For GPT models, the answer token needs a leading space for space-delimited languages.
-_NO_SPACE_LANGUAGES = {"zh", "ja"}
-
-# The placeholder used in our RML-LAMA data files.
-_BLANK = "[Y]"
+HOME_QUOTA_BYTES = 10 * 1024**3
+MIN_FREE_BYTES = int(1.5 * 1024**3)
 
 
-def model_tag(model_name: str) -> str:
-    """Short filesystem-safe tag for a model, e.g. 'mbert' or 'mgpt'."""
-    if "bert-base-multilingual" in model_name:
-        return "mbert"
-    if "mGPT" in model_name or "mgpt" in model_name.lower():
-        return "mgpt"
-    return model_name.replace("/", "_")
+def tree_bytes(root: Path) -> int:
+    """Allocated bytes of the regular files under root, each inode once, symlinks skipped (like du)."""
+    total = 0
+    seen: set[tuple[int, int]] = set()
+    for dirpath, _, names in os.walk(root):
+        for name in names:
+            try:
+                st = os.lstat(os.path.join(dirpath, name))
+            except OSError:
+                continue
+            if not stat.S_ISREG(st.st_mode):
+                continue
+            key = (st.st_dev, st.st_ino)
+            if key in seen:
+                continue
+            seen.add(key)
+            total += st.st_blocks * 512
+    return total
+
+
+class ThrottledUsage:
+    """Home-usage reader: re-walks at most once per ttl seconds and adds bytes this process wrote since."""
+
+    def __init__(self, walk: Callable[[], int], ttl: float = 60.0, clock: Callable[[], float] = time.monotonic):
+        self.walk = walk
+        self.ttl = ttl
+        self.clock = clock
+        self.last: float | None = None
+        self.value = 0
+        self.written = 0
+
+    def __call__(self) -> int:
+        now = self.clock()
+        if self.last is None or now - self.last >= self.ttl:
+            self.value = self.walk()
+            self.last = now
+            self.written = 0
+        return self.value + self.written
+
+    def note_written(self, nbytes: int) -> None:
+        self.written += nbytes
+
+
+def wait_for_disk(usage_fn: Callable[[], int], *, quota: int = HOME_QUOTA_BYTES,
+                  min_free: int = MIN_FREE_BYTES, sleep: Callable[[float], None] = time.sleep,
+                  poll_s: float = 300.0) -> int:
+    """Block while the free quota is below min_free; return how many polls were paused."""
+    pauses = 0
+    while quota - usage_fn() < min_free:
+        pauses += 1
+        log.warning("paused: low disk (free %.2f GB < %.2f GB); sleeping %d s",
+                    (quota - usage_fn()) / 1024**3, min_free / 1024**3, int(poll_s))
+        sleep(poll_s)
+    return pauses
+
+_IDENTITY_KEYS = ("model", "revision", "steps", "variant", "dtype", "baseline", "target", "gpt_target", "stage")
+_NON_IDENTITY_KEYS = ("git_sha", "torch", "transformers")
+
+
+@dataclass
+class Encoded:
+    input_ids: torch.Tensor
+    attention_mask: torch.Tensor
+    mask_positions: list[int]
+    target_ids: list[int]
+    base_positions: list[int]
+    n_answer_tokens: int
+
+
+@dataclass
+class RunStats:
+    total: int
+    computed: int
+    skipped_existing: int
+    no_kept: int
+    stopped_early: bool
+    elapsed_s: float
 
 
 class SAIG:
-    """Thin wrapper around AMIG's `garns` class for one model."""
-
-    def __init__(self, model_name: str, device: str | None = None, steps: int = 20,
-                 batch_size: int = 10):
-        garns, initialize_model_and_tokenizer, amig_model_type = _import_amig()
-        model, tokenizer = initialize_model_and_tokenizer(model_name)
+    def __init__(self, model_name: str = MBERT_NAME, device: str | None = None,
+                 dtype: torch.dtype = torch.float32, steps: int = 20, row_chunk: int = 64,
+                 baseline: str = "per_token", gpt_target: str = "mean", tag_suffix: str = ""):
+        if baseline not in BASELINE_MODES:
+            raise ValueError(f"baseline must be one of {BASELINE_MODES}, got {baseline!r}")
+        if gpt_target not in GPT_TARGETS:
+            raise ValueError(f"gpt_target must be one of {GPT_TARGETS}, got {gpt_target!r}")
+        if gpt_target == "geomean" and baseline != "mean":
+            raise ValueError("gpt_target=geomean is defined for the mean baseline only")
+        self.family = "gpt" if model_tag(model_name) == "mgpt" else "bert"
+        loader = load_gpt if self.family == "gpt" else load
+        self.model, self.tokenizer, self.spec = loader(model_name, dtype=dtype, device=device)
         self.model_name = model_name
-        self.tag = model_tag(model_name)
-        self.kn = garns(model, tokenizer, model_type=amig_model_type(model_name), device=device)
-        self.is_bert = self.kn.model_type == "bert"
-
-        assert steps % batch_size == 0, "steps must be divisible by batch_size"
+        self.baseline = baseline
+        self.gpt_target = gpt_target
+        self.tag = (model_tag(model_name) + ("_amig" if baseline == "mean" else "")
+                    + ("_geo" if gpt_target == "geomean" else "") + tag_suffix)
         self.steps = steps
-        self.batch_size = batch_size
+        self.row_chunk = row_chunk
+        self.device = next(self.model.parameters()).device
 
-    # ------------------------------------------------------------------ prompts
-    def to_amig_prompt(self, query: str, lang: str = "en") -> str | None:
-        """Convert one of our cloze queries into the format AMIG's _prepare_inputs expects.
+    def build_inputs(self, query: str, answer: str) -> tuple[Encoded | None, str | None]:
+        """Replace the blank with one [MASK] per answer token; return (encoded, None) or (None, reason)."""
+        if self.family == "gpt":
+            return None, "gpt_use_attribute_query"
+        if query.count(BLANK) != 1:
+            return None, "blank_count"
+        ans_ids = self.tokenizer(answer, add_special_tokens=False)["input_ids"]
+        if not ans_ids:
+            return None, "empty_answer"
+        k = len(ans_ids)
+        text = query.replace(BLANK, "[MASK]" * k)
+        enc = self.tokenizer(text, return_tensors="pt")
+        ids = enc.input_ids[0].tolist()
+        if len(ids) > 512:
+            return None, "too_long"
+        spec = self.spec
+        positions = [i for i, t in enumerate(ids) if t == spec.mask_id]
+        if len(positions) != k:
+            return None, "mask_count_mismatch"
+        base = [i for i, t in enumerate(ids)
+                if t not in (spec.cls_id, spec.sep_id, spec.mask_id, spec.pad_id)]
+        if not base:
+            return None, "no_base_tokens"
+        encoded = Encoded(
+            input_ids=enc.input_ids.to(self.device),
+            attention_mask=enc.attention_mask.to(self.device),
+            mask_positions=positions,
+            target_ids=ans_ids,
+            base_positions=base,
+            n_answer_tokens=k,
+        )
+        return encoded, None
 
-        AMIG expects the blank written as the tokenizer's mask token:
-          - BERT: it looks up the position of tokenizer.mask_token_id ("[MASK]" for mBERT).
-          - GPT:  it deletes the literal substring "[MASK] ." and predicts the next token,
-                  so the blank must be at the END of the query, written exactly "[MASK] .".
+    def _gpt_inputs(self, query: str, answer: str, lang: str | None
+                    ) -> tuple[list[int] | None, list[int] | None, str | None]:
+        """(prefix_ids, answer_ids, None), or (None, None, reason); tokenized as probe.GptProber does."""
+        if query.count(BLANK) != 1:
+            return None, None, "blank_count"
+        prefix = query.split(BLANK)[0].rstrip()
+        if not prefix.strip():
+            return None, None, "blank_initial"
+        prefix_ids = self.tokenizer(prefix, add_special_tokens=False)["input_ids"]
+        joint = self.tokenizer(prefix + gpt_separator(lang) + answer, add_special_tokens=False)["input_ids"]
+        if joint[:len(prefix_ids)] != prefix_ids:
+            return None, None, "prefix_inconsistent"
+        answer_ids = joint[len(prefix_ids):]
+        if not answer_ids:
+            return None, None, "empty_answer"
+        if len(prefix_ids) < 2:
+            return None, None, "prefix_too_short"
+        return prefix_ids, answer_ids, None
 
-        Returns None if the query cannot be converted (e.g. for GPT models when [Y] is
-        not sentence-final), so the caller can skip it.
-        """
-        if _BLANK not in query:
-            log.warning("Query has no %s placeholder: %s", _BLANK, query)
+    def _gpt_answer_probability(self, query: str, answer: str, answers: list[str],
+                                lang: str | None) -> dict | None:
+        prefix_ids, answer_ids, reason = self._gpt_inputs(query, answer, lang)
+        if reason is not None:
             return None
+        prob, argmax = gpt_mask_free_prob(self.model, self.spec, prefix_ids, answer_ids[0])
+        correct_any = False
+        for a in dict.fromkeys(answers):
+            if not a:
+                continue
+            _, other_ids, other_reason = self._gpt_inputs(query, a, lang)
+            if other_reason is None and other_ids[0] == argmax:
+                correct_any = True
+                break
+        return {
+            "p_correct": prob,
+            "argmax_ids": [argmax],
+            "n_answer_tokens": 1,
+            "correct_any": correct_any,
+            "first_token_ok": argmax == answer_ids[0],
+        }
 
-        if self.is_bert:
-            # BERT: replace [Y] with [MASK].
-            return query.replace(_BLANK, "[MASK]")
+    def answer_probability(self, query: str, answer: str, answers: list[str],
+                           lang: str | None = None) -> dict | None:
+        """Probability of the gold answer and whether any accepted answer is the argmax fill."""
+        if self.family == "gpt":
+            return self._gpt_answer_probability(query, answer, answers, lang)
+        enc, _ = self.build_inputs(query, answer)
+        if enc is None:
+            return None
+        tp = mask_token_probs(self.model, self.spec, enc.input_ids, enc.attention_mask,
+                              enc.mask_positions, enc.target_ids)
+        correct_any = False
+        for a in dict.fromkeys(answers):
+            if not a:
+                continue
+            cand, _ = self.build_inputs(query, a)
+            if cand is None:
+                continue
+            cand_tp = mask_token_probs(self.model, self.spec, cand.input_ids, cand.attention_mask,
+                                       cand.mask_positions, cand.target_ids)
+            if cand_tp.argmax_ids == cand.target_ids:
+                correct_any = True
+                break
+        return {
+            "p_correct": float(np.prod(tp.probs)),
+            "argmax_ids": tp.argmax_ids,
+            "n_answer_tokens": enc.n_answer_tokens,
+            "correct_any": correct_any,
+            "first_token_ok": tp.argmax_ids[0] == enc.target_ids[0],
+        }
+
+    def attribute_query(self, query: str, answer: str, lang: str | None = None
+                        ) -> tuple[np.ndarray | None, int | None, str | None]:
+        """Eq. 4 attribution for one query, shape (n_layers, n_neurons); (None, None, reason) if skipped."""
+        if self.family == "gpt":
+            prefix_ids, answer_ids, reason = self._gpt_inputs(query, answer, lang)
+            if reason is not None:
+                return None, None, reason
+            if self.gpt_target == "geomean":
+                res = gpt_eq4_geomean_attribution(self.model, self.spec, prefix_ids, answer_ids,
+                                                  steps=self.steps, row_chunk=self.row_chunk)
+            else:
+                res = gpt_eq4_attribution(self.model, self.spec, prefix_ids, answer_ids, steps=self.steps,
+                                          row_chunk=self.row_chunk, baseline=self.baseline)
+            return res.eq4.detach().float().cpu().numpy(), len(answer_ids), None
+        enc, reason = self.build_inputs(query, answer)
+        if enc is None:
+            return None, None, reason
+        attribute = (eq4_attribution_per_token_baselines if self.baseline == "per_token"
+                     else eq4_attribution)
+        res = attribute(self.model, self.spec, enc.input_ids, enc.attention_mask,
+                        enc.mask_positions, enc.target_ids, enc.base_positions,
+                        steps=self.steps, row_chunk=self.row_chunk)
+        return res.eq4.detach().float().cpu().numpy(), enc.n_answer_tokens, None
+
+
+def run_attribution(saig: SAIG, lang: str, records: list[dict], *, log_path: Path,
+                    deadline: float | None = None, limit: int | None = None,
+                    usage_fn: Callable[[], int] | None = None,
+                    sleep: Callable[[float], None] = time.sleep) -> RunStats:
+    """Attribute every unseen fact in md5-sorted order, saving each fact and logging it to log_path."""
+    t0 = time.monotonic()
+    ordered = sorted(records, key=lambda r: hashlib.md5(r["fact_id"].encode()).hexdigest())
+    if limit is not None:
+        ordered = ordered[:limit]
+
+    skipped_existing = 0
+    computed = 0
+    no_kept = 0
+    stopped_early = False
+    for rec in ordered:
+        fact_id = rec["fact_id"]
+        if attribution_exists(saig.tag, lang, fact_id):
+            skipped_existing += 1
+            continue
+        if deadline is not None and time.monotonic() > deadline:
+            stopped_early = True
+            break
+        if usage_fn is not None:
+            wait_for_disk(usage_fn, sleep=sleep)
+
+        t_fact = time.monotonic()
+        answer = rec["answer"]
+        answers = rec["answers"]
+        rows: list[np.ndarray] = []
+        query_meta: list[dict] = []
+        skip_reasons: dict[str, int] = {}
+        for idx, query in enumerate(rec["queries"]):
+            meta = {"idx": idx, "text": query, "kept": False,
+                    "skip_reason": None, "n_answer_tokens": None, "p_correct": None,
+                    "argmax_ok": None, "first_token_ok": None, "row": None, "scale": None}
+            prob = saig.answer_probability(query, answer, answers, lang=lang)
+            if prob is None:
+                _, meta["skip_reason"] = saig.build_inputs(query, answer)
+            else:
+                meta["p_correct"] = prob["p_correct"]
+                meta["argmax_ok"] = prob["correct_any"]
+                meta["first_token_ok"] = prob["first_token_ok"]
+                meta["n_answer_tokens"] = prob["n_answer_tokens"]
+
+            attr, n_tok, reason = saig.attribute_query(query, answer, lang=lang)
+            if attr is None:
+                meta["skip_reason"] = reason
+            else:
+                rows.append(attr)
+                meta["kept"] = True
+                meta["row"] = len(rows) - 1
+                meta["n_answer_tokens"] = n_tok
+
+            if meta["skip_reason"] is not None:
+                skip_reasons[meta["skip_reason"]] = skip_reasons.get(meta["skip_reason"], 0) + 1
+            query_meta.append(meta)
+
+        if rows:
+            stacked = np.stack(rows, axis=0).astype(np.float32)
         else:
-            # GPT: AMIG removes "[MASK] ." from the end and predicts next token.
-            # We need [Y] to be at the end of the sentence.
-            stripped = query.rstrip()
-            # Check if [Y] is (approximately) sentence-final.
-            # Allow trailing punctuation after [Y].
-            after_blank = stripped.split(_BLANK)[-1].strip()
-            # Accept if nothing follows [Y], or only sentence-final punctuation does.
-            if after_blank and not all(c in ".!?。！？、。" for c in after_blank):
-                # [Y] is not sentence-final — cannot use with GPT.
-                return None
-            # Remove everything after (and including) [Y], then append "[MASK] ." for AMIG.
-            prefix = query.split(_BLANK)[0]
-            return prefix + "[MASK] ."
+            stacked = np.empty((0, saig.spec.n_layers, saig.spec.n_neurons), dtype=np.float32)
+            no_kept += 1
+        save_fact(saig.tag, lang, rec, stacked, query_meta)
+        if hasattr(usage_fn, "note_written"):
+            written = sum(os.path.getsize(q) for q in (
+                ATTR_DIR / saig.tag / lang / f"{fact_id}.{VARIANT}.npy",
+                PROB_DIR / saig.tag / lang / f"{fact_id}.json") if q.exists())
+            usage_fn.note_written(written)
 
-    def to_amig_answer(self, answer: str, lang: str = "en") -> str:
-        """Convert the gold answer into what AMIG passes to tokenizer.encode().
+        n_kept = sum(1 for m in query_meta if m["kept"])
+        _append_jsonl(log_path, {
+            "lang": lang,
+            "fact_id": fact_id,
+            "n_queries": len(rec["queries"]),
+            "n_kept": n_kept,
+            "seconds": round(time.monotonic() - t_fact, 3),
+            "skip_reasons": skip_reasons,
+        })
+        computed += 1
+        if computed % 50 == 0:
+            log.info("%s: %d facts computed (%.1f s elapsed)", lang, computed,
+                     time.monotonic() - t0)
 
-        For GPT models with space-delimited languages, prepend a space because
-        GPT-2 BPE encodes " Paris" differently from "Paris", and the model predicts
-        the version with the leading space.
-        """
-        if not self.is_bert and lang not in _NO_SPACE_LANGUAGES:
-            return " " + answer
-        return answer
-
-    # ------------------------------------------------------------- single query
-    def answer_probability(self, query: str, answer: str, lang: str = "en") -> dict | None:
-        """Eq. 1: probability of the correct answer (also P_before for Eq. 14).
-
-        Returns None if the query cannot be converted for this model type.
-        """
-        prompt = self.to_amig_prompt(query, lang)
-        if prompt is None:
-            return None
-        target = self.to_amig_answer(answer, lang)
-        gt_prob, argmax_prob, argmax_str, _ = self.kn._generate(prompt, target)
-        return {"p_correct": gt_prob, "p_argmax": argmax_prob, "argmax": argmax_str,
-                "correct": argmax_str.strip() == answer.strip()}
-
-    def attribute_query(self, query: str, answer: str, lang: str = "en",
-                        normalize_layers: bool = True) -> np.ndarray | None:
-        """Eq. 2-5 for one query. Returns array of shape (n_layers, n_neurons), or None if skipped."""
-        prompt = self.to_amig_prompt(query, lang)
-        if prompt is None:
-            return None
-        target = self.to_amig_answer(answer, lang)
-        scores = self.kn.get_scores(
-            prompt, target,
-            batch_size=self.batch_size, steps=self.steps, pbar=False,
-        )  # torch tensor (n_layers, n_neurons)
-        scores = scores.detach().float().cpu().numpy()
-        if normalize_layers:
-            scores = layer_normalize(scores)
-        return scores
+    return RunStats(total=len(records), computed=computed, skipped_existing=skipped_existing,
+                    no_kept=no_kept, stopped_early=stopped_early,
+                    elapsed_s=time.monotonic() - t0)
 
 
-def layer_normalize(scores: np.ndarray) -> np.ndarray:
-    """Eq. 5: per-layer normalization.
-
-    Divide each neuron's attribution by the sum of absolute values in its layer.
-    We use |·| because IG scores are signed and the raw sum can be near zero.
-    When a layer's total is zero, leave the scores as-is (they're all zero).
-    """
-    layer_sums = np.abs(scores).sum(axis=-1, keepdims=True)
-    # Avoid division by zero.
-    layer_sums = np.where(layer_sums == 0, 1.0, layer_sums)
-    return scores / layer_sums
+def _append_jsonl(path: Path, obj: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(obj, ensure_ascii=False) + "\n")
 
 
-# ===================================================================== I/O helpers
-
-ATTR_DIR = REPO_ROOT / "results" / "attributions"
-PROB_DIR = REPO_ROOT / "results" / "probabilities"
-
-
-def save_attributions(model_tag: str, lang: str, fact_id: str,
-                      scores: np.ndarray, probs: list[dict | None]) -> Path:
-    """Save attribution array (T, Ly, N) as float16 and probabilities as JSON."""
-    out = ATTR_DIR / model_tag / lang
-    out.mkdir(parents=True, exist_ok=True)
-    path = out / f"{fact_id}.npy"
-    np.save(path, scores.astype(np.float16))
-
-    prob_out = PROB_DIR / model_tag / lang
-    prob_out.mkdir(parents=True, exist_ok=True)
-    prob_path = prob_out / f"{fact_id}.json"
-    prob_path.write_text(json.dumps(probs, ensure_ascii=False), encoding="utf-8")
-    return path
+def _write_atomic(path: Path, write) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as f:
+        write(f)
+    os.replace(tmp, path)
 
 
-def load_attributions(model_tag: str, lang: str, fact_id: str) -> np.ndarray | None:
-    """Load attribution array (T, Ly, N). Returns None if not found."""
-    path = ATTR_DIR / model_tag / lang / f"{fact_id}.npy"
-    if path.exists():
-        return np.load(path).astype(np.float32)
-    return None
+def save_fact(tag: str, lang: str, record: dict, rows: np.ndarray, query_meta: list[dict]) -> Path:
+    """Write the per-fact attribution array (scaled to float16) and then its JSON completion marker."""
+    fact_id = record["fact_id"]
+    n_rows = rows.shape[0]
+    out_dir = ATTR_DIR / tag / lang
+    out_dir.mkdir(parents=True, exist_ok=True)
+    result_path = out_dir / f"{fact_id}.{VARIANT}.npy"
 
+    if n_rows > 0:
+        scale = np.abs(rows).max(axis=(1, 2))
+        scale = np.where(scale == 0, 1.0, scale).astype(np.float32)
+        stored = (rows / scale[:, None, None]).astype(np.float16)
+        _write_atomic(result_path, lambda f: np.save(f, stored))
+        for m in query_meta:
+            if m["kept"]:
+                m["scale"] = float(scale[m["row"]])
 
-def load_probabilities(model_tag: str, lang: str, fact_id: str) -> list[dict] | None:
-    """Load probability dicts for a (fact, lang). Returns None if not found."""
-    path = PROB_DIR / model_tag / lang / f"{fact_id}.json"
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return None
+    prob_dir = PROB_DIR / tag / lang
+    prob_dir.mkdir(parents=True, exist_ok=True)
+    prob_path = prob_dir / f"{fact_id}.json"
+    payload = {
+        "fact_id": fact_id,
+        "lang": lang,
+        "relation": record["relation"],
+        "subject": record["subject"],
+        "answer": record["answer"],
+        "answers": list(record["answers"]),
+        "variant": VARIANT,
+        "n_rows": n_rows,
+        "queries": query_meta,
+    }
+    text = json.dumps(payload, ensure_ascii=False, indent=None)
+    _write_atomic(prob_path, lambda f: f.write(text.encode("utf-8")))
+    return result_path if n_rows > 0 else prob_path
 
 
 def attribution_exists(model_tag: str, lang: str, fact_id: str) -> bool:
-    """Check whether this (model, lang, fact) has already been attributed (for resuming)."""
-    return (ATTR_DIR / model_tag / lang / f"{fact_id}.npy").exists()
+    """True once the JSON completion marker for this (model, lang, fact) is on disk."""
+    return (PROB_DIR / model_tag / lang / f"{fact_id}.json").exists()
 
 
-# ============================================ Algorithm 1, lines 1-6: attribution loop
+def load_attributions(model_tag: str, lang: str, fact_id: str, variant: str = VARIANT,
+                      *, normalize: str) -> np.ndarray | None:
+    """Load the (T, L, N) attribution array with scales restored and optional per-layer normalization."""
+    if normalize not in NORMALIZE_MODES:
+        raise ValueError(f"normalize must be one of {NORMALIZE_MODES}, got {normalize!r}")
+    npy_path = ATTR_DIR / model_tag / lang / f"{fact_id}.{variant}.npy"
+    if not npy_path.exists():
+        return None
+    meta = load_probabilities(model_tag, lang, fact_id)
+    if meta is None:
+        return None
 
-def attribute_fact(saig: SAIG, record: dict, normalize_layers: bool = True) -> tuple[np.ndarray, list]:
-    """Run IG attribution on all queries for one (fact, language) record.
+    arr = np.load(npy_path).astype(np.float32)
+    kept = [m for m in meta["queries"] if m["kept"]]
+    if kept:
+        rows = np.array([m["row"] for m in kept], dtype=np.int64)
+        scales = np.array([m["scale"] for m in kept], dtype=np.float32)
+        arr[rows] *= scales[:, None, None]
 
-    Args:
-        record: dict with keys {fact_id, relation, lang, subject, answer, queries: [...]}.
-        normalize_layers: whether to apply Eq. 5 per-layer normalization.
-
-    Returns:
-        (scores, probs):
-            scores: np.ndarray of shape (T_valid, n_layers, n_neurons) for the valid queries.
-            probs: list of dicts (or None for skipped queries), same length as record["queries"].
-    """
-    lang = record["lang"]
-    answer = record["answer"]
-    all_scores = []
-    all_probs = []
-
-    for query in record["queries"]:
-        prob = saig.answer_probability(query, answer, lang)
-        all_probs.append(prob)
-
-        attr = saig.attribute_query(query, answer, lang, normalize_layers=normalize_layers)
-        if attr is not None:
-            all_scores.append(attr)
-
-    if not all_scores:
-        # All queries were skipped (e.g. GPT + non-final [Y]).
-        return np.array([]), all_probs
-
-    scores = np.stack(all_scores, axis=0)  # (T_valid, Ly, N)
-    return scores, all_probs
+    if normalize == "abs":
+        sums = np.abs(arr).sum(axis=-1, keepdims=True)
+        arr = np.divide(arr, sums, out=np.zeros_like(arr), where=sums > 0)
+    return arr
 
 
-def run_attribution(saig: SAIG, records: list[dict], normalize_layers: bool = True,
-                    skip_existing: bool = True) -> dict:
-    """Run attribution on a list of (fact, language) records. Saves results to disk.
+def load_probabilities(model_tag: str, lang: str, fact_id: str) -> dict | None:
+    """Parsed per-fact JSON (queries, probabilities, scales), or None if absent."""
+    path = PROB_DIR / model_tag / lang / f"{fact_id}.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
 
-    Returns summary stats: {total, computed, skipped_existing, skipped_no_queries, elapsed_s}.
-    """
-    stats = {"total": len(records), "computed": 0, "skipped_existing": 0,
-             "skipped_no_queries": 0, "elapsed_s": 0.0}
-    t0 = time.time()
 
-    for i, rec in enumerate(records):
-        fid = rec["fact_id"]
-        lang = rec["lang"]
+def run_config(saig: SAIG, stage: int, variant: str = VARIANT) -> dict:
+    """Describe the model, method and environment so cached attributions can be checked for reuse."""
+    import transformers
 
-        if skip_existing and attribution_exists(saig.tag, lang, fid):
-            stats["skipped_existing"] += 1
-            continue
+    try:
+        git_sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT,
+                                 capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        git_sha = None
+    cfg = {
+        "model": saig.model_name,
+        "tag": saig.tag,
+        "revision": model_revision(saig.model),
+        "steps": saig.steps,
+        "variant": variant,
+        "dtype": str(saig.model.dtype),
+        "baseline": BASELINE_LABELS[saig.baseline],
+        "target": TARGET_LABELS[saig.gpt_target if saig.family == "gpt" else "mean"],
+        "stage": stage,
+        "git_sha": git_sha,
+        "torch": torch.__version__,
+        "transformers": transformers.__version__,
+    }
+    if saig.family == "gpt":
+        cfg["gpt_target"] = saig.gpt_target
+    return cfg
 
-        scores, probs = attribute_fact(saig, rec, normalize_layers=normalize_layers)
 
-        if scores.size == 0:
-            stats["skipped_no_queries"] += 1
-            log.info("Fact %s/%s: all queries skipped (non-final [Y]?)", lang, fid)
-            continue
+def _verify_legacy_gpt_target(tag: str, requested: str, path: Path) -> None:
+    """Legacy GPT configs have no gpt_target; the run's target is the one its tag was built with."""
+    recorded = "geomean" if "_geo" in tag else "mean"
+    if recorded != requested:
+        raise RuntimeError(f"legacy config {path} records target {recorded!r} via its tag, "
+                           f"but this run requests {requested!r}")
 
-        save_attributions(saig.tag, lang, fid, scores, probs)
-        stats["computed"] += 1
 
-        if (i + 1) % 50 == 0:
-            elapsed = time.time() - t0
-            log.info("Progress: %d/%d (%.1f s, ~%.2f s/fact)",
-                     i + 1, stats["total"], elapsed, elapsed / max(stats["computed"], 1))
+def ensure_run_config(tag: str, cfg: dict) -> None:
+    """Write config.json for this model tag, or raise if the identity fields differ from the stored config."""
+    path = ATTR_DIR / tag / "config.json"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+        return
 
-    stats["elapsed_s"] = time.time() - t0
-    return stats
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    keys = _IDENTITY_KEYS
+    if cfg.get("gpt_target") is not None and "gpt_target" not in stored:
+        keys = tuple(k for k in _IDENTITY_KEYS if k not in ("target", "gpt_target"))
+        _verify_legacy_gpt_target(tag, cfg["gpt_target"], path)
+    diffs = [f"{k}: {stored.get(k)!r} -> {cfg.get(k)!r}"
+             for k in keys if stored.get(k) != cfg.get(k)]
+    if diffs:
+        raise RuntimeError(f"run config mismatch with {path}: " + "; ".join(diffs))
+    for k in _NON_IDENTITY_KEYS:
+        if stored.get(k) != cfg.get(k):
+            log.warning("run config %s differs from stored %r -> %r", k, stored.get(k), cfg.get(k))
