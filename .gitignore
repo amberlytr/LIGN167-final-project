@@ -10,3 +10,10 @@ results/attributions/*
 .env
 .vscode/
 CLAUDE.md
+
+# verified offload of cluster arrays (not for git)
+offload/
+
+# local only: selection variants, checks and the known-fact probe (not part of the method)
+results/neurons/experiments/
+results/probes/

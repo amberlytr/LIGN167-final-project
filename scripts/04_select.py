@@ -1,133 +1,107 @@
-# OWNER: 3 (Selection)
-"""Stage 04: Run MaTRICE neuron selection (Eq. 6-13) on saved attribution arrays.
+"""Stage 04: MATRICE neuron selection (Cao et al. 2024, Eq. 5-13) on offloaded attribution arrays.
 
 Usage:
-    python scripts/04_select.py                                        # all models
-    python scripts/04_select.py --model bert-base-multilingual-cased
-    python scripts/04_select.py --ablation wo_uaq                      # Table II ablation
-    python scripts/04_select.py --ablation wo_ual                      # Table II ablation
-    python scripts/04_select.py --family                               # our family-level extension
+    python scripts/04_select.py --tag mbert --langs L7 --mode lakn      # -> mbert_exact_L7.json
+    python scripts/04_select.py --tag mbert --langs L13 --mode lakn
+    python scripts/04_select.py --tag mbert --langs L13 --mode perlang
+    python scripts/04_select.py --tag mbert --langs L7 --mode lakn --tau 0.2
 """
 import argparse
+import dataclasses
 import json
 import logging
+import subprocess
 import sys
+import time
+from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-import yaml
-from lakn.attribution import ATTR_DIR, model_tag as make_tag
-from lakn.matrice import (MatriceConfig, run_matrice, load_fact_attributions,
-                          matrice_one_fact, matrice_without_uaq, matrice_without_ual,
-                          matrice_family_ual, RESULTS_DIR)
+from lakn.matrice import RESULTS_DIR, MatriceConfig, run_lakn, run_perlang
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
 log = logging.getLogger("select")
 
-
-def load_config():
-    cfg_path = REPO / "configs" / "matrice.yaml"
-    if cfg_path.exists():
-        return yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-    return {}
-
-
-def load_languages():
-    cfg_path = REPO / "configs" / "languages.yaml"
-    raw = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-    return raw.get("stage1", [])
+LANG_SETS = {
+    "L7": ["en", "fr", "zh", "fi", "hu", "ja", "ko"],
+    "L13": ["en", "fr", "zh", "fi", "hu", "ja", "ko", "de", "es", "hi", "ru", "et", "ur"],
+}
+TAG_LABELS = {"mbert": "mbert_exact", "mbert_amig": "mbert_amig", "mgpt_amig_geo": "mgpt_amig_geo"}
+OUT_DIR = RESULTS_DIR / "neurons"
 
 
-def discover_fact_ids(tag: str, langs: list[str]) -> list[str]:
-    """Find fact_ids that have attributions for ALL languages."""
-    sets = []
-    for lang in langs:
-        lang_dir = ATTR_DIR / tag / lang
-        if not lang_dir.exists():
-            return []
-        ids = {p.stem for p in lang_dir.glob("*.npy")}
-        sets.append(ids)
-    if not sets:
-        return []
-    common = set.intersection(*sets)
-    return sorted(common)
+def git_sha() -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def index_coverage(tag: str, fact_ids: list[str], langs: list[str]) -> dict:
+    """Arrays the index lists as absent (null path) for this tag, fact set and language set."""
+    index = json.loads((REPO / "results" / "attributions" / "index_all.json").read_text())
+    wanted, null_by_lang = set(fact_ids), {}
+    for e in index["entries"]:
+        if e["tag"] == tag and e["lang"] in langs and e["fact_id"] in wanted and e["path"] is None:
+            null_by_lang[e["lang"]] = null_by_lang.get(e["lang"], 0) + 1
+    return null_by_lang
+
+
+def update_manifest(out_name: str, entry: dict) -> None:
+    path = OUT_DIR / "README.json"
+    manifest = json.loads(path.read_text()) if path.exists() else {"outputs": {}}
+    manifest["outputs"][out_name] = entry
+    path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=None)
-    ap.add_argument("--ablation", choices=["wo_uaq", "wo_ual"], default=None)
-    ap.add_argument("--family", action="store_true", help="Run family-level extension")
+    ap.add_argument("--tag", required=True, choices=sorted(TAG_LABELS))
+    ap.add_argument("--langs", required=True, choices=sorted(LANG_SETS))
+    ap.add_argument("--mode", required=True, choices=["lakn", "perlang"])
+    ap.add_argument("--facts", default="results/selection/facts_400.json")
+    ap.add_argument("--tau", type=float, default=None, help="override for the pre-registered sensitivity run")
     args = ap.parse_args()
 
-    cfg = load_config()
-    matrice_cfg = MatriceConfig.from_yaml()
-    lang_cfgs = load_languages()
-    langs = [c["code"] for c in lang_cfgs]
-    lang_to_family = {c["code"]: c.get("paper_family", c.get("family", "unknown"))
-                      for c in lang_cfgs}
+    cfg = MatriceConfig.from_yaml()
+    if args.tau is not None:
+        cfg = dataclasses.replace(cfg, tau=args.tau)
+    langs = LANG_SETS[args.langs]
+    facts_path = REPO / args.facts
+    fact_ids = json.loads(facts_path.read_text())["fact_ids"]
 
-    models = [args.model] if args.model else cfg.get("models", ["bert-base-multilingual-cased"])
+    suffix = args.langs if args.mode == "lakn" else "perlang"
+    out_name = f"{TAG_LABELS[args.tag]}_{suffix}"
+    if facts_path.stem != "facts_400":
+        out_name += f"_{facts_path.stem.removeprefix('facts_')}"
+    if args.tau is not None:
+        out_name += f"_tau{args.tau:g}"
+    out_name += ".json"
 
-    for model_name in models:
-        tag = make_tag(model_name)
-        fact_ids = discover_fact_ids(tag, langs)
-        log.info("%s: %d facts with attributions in all %d languages", tag, len(fact_ids), len(langs))
+    null_by_lang = index_coverage(args.tag, fact_ids, langs)
+    log.info("%s: %d facts, langs=%s, index null paths=%s", out_name, len(fact_ids), langs, null_by_lang)
 
-        if not fact_ids:
-            log.warning("No facts found for %s — run 03_attribute.py first", tag)
-            continue
+    t0 = time.time()
+    if args.mode == "lakn":
+        result = run_lakn(args.tag, fact_ids, langs, cfg)
+    else:
+        result = run_perlang(args.tag, fact_ids, langs, cfg)
+    elapsed = time.time() - t0
 
-        if args.ablation:
-            log.info("Running ablation: %s", args.ablation)
-            out_dir = RESULTS_DIR / "neurons" / tag
-            out_dir.mkdir(parents=True, exist_ok=True)
-
-            results = []
-            for fid in fact_ids:
-                attrs = load_fact_attributions(tag, fid, langs)
-                if attrs is None:
-                    continue
-                if args.ablation == "wo_uaq":
-                    sel, _ = matrice_without_uaq(attrs, matrice_cfg, fact_id=fid)
-                else:
-                    sel, _ = matrice_without_ual(attrs, matrice_cfg, fact_id=fid)
-                results.append({
-                    "fact_id": fid, "neurons": sel.neurons, "scores": sel.scores,
-                    "n_selected": len(sel.neurons), "skipped": sel.skipped,
-                })
-
-            out_path = out_dir / f"selections_{args.ablation}.json"
-            out_path.write_text(json.dumps(results, indent=1), encoding="utf-8")
-            log.info("Saved %d results to %s", len(results), out_path)
-
-        elif args.family:
-            log.info("Running family-level extension")
-            out_dir = RESULTS_DIR / "neurons" / tag
-            out_dir.mkdir(parents=True, exist_ok=True)
-
-            results = []
-            for fid in fact_ids:
-                attrs = load_fact_attributions(tag, fid, langs)
-                if attrs is None:
-                    continue
-                sel, S, fam_S = matrice_family_ual(attrs, lang_to_family, matrice_cfg, fact_id=fid)
-                results.append({
-                    "fact_id": fid, "neurons": sel.neurons, "scores": sel.scores,
-                    "n_selected": len(sel.neurons), "skipped": sel.skipped,
-                })
-
-            out_path = out_dir / "selections_family.json"
-            out_path.write_text(json.dumps(results, indent=1), encoding="utf-8")
-            log.info("Saved %d results to %s", len(results), out_path)
-
-        else:
-            # Standard MaTRICE.
-            stats = run_matrice(tag, fact_ids, langs, cfg=matrice_cfg,
-                                lang_to_family=lang_to_family)
-            log.info("MaTRICE results: %s", stats)
+    meta = {
+        "tag": args.tag, "mode": args.mode, "langs": langs, "fact_set": args.facts,
+        "n_fact_ids": len(fact_ids), "config": dataclasses.asdict(cfg), "eq5": "plain signed sum (D4)",
+        "git_sha": git_sha(), "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "index_null_paths": null_by_lang, "elapsed_s": round(elapsed, 1),
+    }
+    result = {"meta": meta} | result
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / out_name).write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+    update_manifest(out_name, meta | {"summary": result["summary"]})
+    log.info("wrote %s in %.0fs: %s", out_name, elapsed, json.dumps(result["summary"]))
 
 
 if __name__ == "__main__":

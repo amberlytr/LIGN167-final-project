@@ -1,0 +1,450 @@
+{
+ "outputs": {
+  "mbert_exact_L7.json": {
+   "tag": "mbert",
+   "mode": "lakn",
+   "langs": [
+    "en",
+    "fr",
+    "zh",
+    "fi",
+    "hu",
+    "ja",
+    "ko"
+   ],
+   "fact_set": "results/selection/facts_400.json",
+   "n_fact_ids": 400,
+   "config": {
+    "alpha1": 1.0,
+    "alpha2": 1.0,
+    "beta1": 1.0,
+    "beta2": 1.0,
+    "tau": 0.3,
+    "norm_mode": "per_language",
+    "clip_negative_attr": true,
+    "clip_negative_s": true
+   },
+   "eq5": "plain signed sum (D4)",
+   "git_sha": "8d66e29",
+   "timestamp": "2026-12-07T18:38:58",
+   "index_null_paths": {},
+   "elapsed_s": 7.2,
+   "summary": {
+    "n_facts": 400,
+    "n_nonempty": 400,
+    "n_empty": 0,
+    "median_neurons": 3.0,
+    "mean_neurons": 4.825,
+    "layer_hist": [
+     633,
+     364,
+     228,
+     135,
+     161,
+     105,
+     62,
+     50,
+     47,
+     32,
+     30,
+     83
+    ],
+    "n_no_data": 0,
+    "n_facts_with_missing_lang": 0,
+    "eq5_denominators": {
+     "n_rows": 114408,
+     "n_nonpositive": 0,
+     "n_negative": 0,
+     "n_zero": 0,
+     "n_near_zero": 0
+    }
+   }
+  },
+  "mbert_exact_L13.json": {
+   "tag": "mbert",
+   "mode": "lakn",
+   "langs": [
+    "en",
+    "fr",
+    "zh",
+    "fi",
+    "hu",
+    "ja",
+    "ko",
+    "de",
+    "es",
+    "hi",
+    "ru",
+    "et",
+    "ur"
+   ],
+   "fact_set": "results/selection/facts_400.json",
+   "n_fact_ids": 400,
+   "config": {
+    "alpha1": 1.0,
+    "alpha2": 1.0,
+    "beta1": 1.0,
+    "beta2": 1.0,
+    "tau": 0.3,
+    "norm_mode": "per_language",
+    "clip_negative_attr": true,
+    "clip_negative_s": true
+   },
+   "eq5": "plain signed sum (D4)",
+   "git_sha": "8d66e29",
+   "timestamp": "2026-12-07T18:39:16",
+   "index_null_paths": {},
+   "elapsed_s": 17.3,
+   "summary": {
+    "n_facts": 400,
+    "n_nonempty": 396,
+    "n_empty": 4,
+    "median_neurons": 2.0,
+    "mean_neurons": 3.2075,
+    "layer_hist": [
+     392,
+     338,
+     147,
+     78,
+     143,
+     45,
+     19,
+     27,
+     23,
+     19,
+     22,
+     30
+    ],
+    "n_no_data": 0,
+    "n_facts_with_missing_lang": 0,
+    "eq5_denominators": {
+     "n_rows": 212472,
+     "n_nonpositive": 0,
+     "n_negative": 0,
+     "n_zero": 0,
+     "n_near_zero": 0
+    }
+   }
+  },
+  "mbert_exact_perlang.json": {
+   "tag": "mbert",
+   "mode": "perlang",
+   "langs": [
+    "en",
+    "fr",
+    "zh",
+    "fi",
+    "hu",
+    "ja",
+    "ko",
+    "de",
+    "es",
+    "hi",
+    "ru",
+    "et",
+    "ur"
+   ],
+   "fact_set": "results/selection/facts_400.json",
+   "n_fact_ids": 400,
+   "config": {
+    "alpha1": 1.0,
+    "alpha2": 1.0,
+    "beta1": 1.0,
+    "beta2": 1.0,
+    "tau": 0.3,
+    "norm_mode": "per_language",
+    "clip_negative_attr": true,
+    "clip_negative_s": true
+   },
+   "eq5": "plain signed sum (D4)",
+   "git_sha": "8d66e29",
+   "timestamp": "2026-12-07T18:39:43",
+   "index_null_paths": {},
+   "elapsed_s": 13.2,
+   "summary": {
+    "per_lang": {
+     "en": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 5.0,
+      "mean_neurons": 8.595,
+      "layer_hist": [
+       624,
+       502,
+       373,
+       497,
+       221,
+       258,
+       112,
+       239,
+       151,
+       102,
+       156,
+       203
+      ]
+     },
+     "fr": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 7.0,
+      "mean_neurons": 10.985,
+      "layer_hist": [
+       687,
+       522,
+       439,
+       676,
+       262,
+       308,
+       178,
+       311,
+       246,
+       189,
+       179,
+       397
+      ]
+     },
+     "zh": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 8.0,
+      "mean_neurons": 11.8875,
+      "layer_hist": [
+       1222,
+       595,
+       684,
+       434,
+       325,
+       211,
+       228,
+       172,
+       160,
+       217,
+       200,
+       307
+      ]
+     },
+     "fi": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 6.0,
+      "mean_neurons": 10.37,
+      "layer_hist": [
+       751,
+       745,
+       577,
+       398,
+       279,
+       274,
+       133,
+       113,
+       109,
+       182,
+       232,
+       355
+      ]
+     },
+     "hu": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 6.0,
+      "mean_neurons": 11.315,
+      "layer_hist": [
+       1033,
+       509,
+       550,
+       380,
+       227,
+       216,
+       155,
+       169,
+       228,
+       296,
+       266,
+       497
+      ]
+     },
+     "ja": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 7.0,
+      "mean_neurons": 9.265,
+      "layer_hist": [
+       1024,
+       577,
+       605,
+       349,
+       121,
+       155,
+       151,
+       99,
+       114,
+       123,
+       142,
+       246
+      ]
+     },
+     "ko": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 8.5,
+      "mean_neurons": 12.2525,
+      "layer_hist": [
+       1277,
+       599,
+       750,
+       307,
+       282,
+       232,
+       268,
+       185,
+       198,
+       180,
+       209,
+       414
+      ]
+     },
+     "de": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 7.0,
+      "mean_neurons": 10.0525,
+      "layer_hist": [
+       721,
+       340,
+       492,
+       478,
+       228,
+       388,
+       140,
+       336,
+       221,
+       139,
+       177,
+       361
+      ]
+     },
+     "es": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 6.0,
+      "mean_neurons": 8.4275,
+      "layer_hist": [
+       644,
+       530,
+       457,
+       466,
+       155,
+       255,
+       94,
+       215,
+       154,
+       96,
+       98,
+       207
+      ]
+     },
+     "hi": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 8.0,
+      "mean_neurons": 11.2825,
+      "layer_hist": [
+       979,
+       433,
+       575,
+       435,
+       212,
+       322,
+       248,
+       239,
+       170,
+       216,
+       200,
+       484
+      ]
+     },
+     "ru": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 7.0,
+      "mean_neurons": 12.2075,
+      "layer_hist": [
+       956,
+       684,
+       672,
+       521,
+       355,
+       337,
+       223,
+       175,
+       156,
+       201,
+       239,
+       364
+      ]
+     },
+     "et": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 3.0,
+      "mean_neurons": 6.995,
+      "layer_hist": [
+       686,
+       455,
+       378,
+       294,
+       125,
+       143,
+       73,
+       67,
+       56,
+       110,
+       155,
+       256
+      ]
+     },
+     "ur": {
+      "n_facts": 400,
+      "n_nonempty": 400,
+      "n_empty": 0,
+      "median_neurons": 5.0,
+      "mean_neurons": 9.45,
+      "layer_hist": [
+       855,
+       571,
+       660,
+       391,
+       196,
+       216,
+       156,
+       113,
+       127,
+       70,
+       128,
+       297
+      ]
+     }
+    },
+    "eq5_denominators": {
+     "n_rows": 212472,
+     "n_nonpositive": 0,
+     "n_negative": 0,
+     "n_zero": 0,
+     "n_near_zero": 0
+    }
+   }
+  }
+ }
+}

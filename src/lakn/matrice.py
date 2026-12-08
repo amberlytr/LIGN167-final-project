@@ -1,4 +1,3 @@
-# OWNER: 3 (Selection) -- reviewed by 4: the clustering is built on its per-language scores
 """MaTRICE uncertainty quantification and neuron selection (Cao et al. 2024, Eq. 6-13;
 Algorithm 1 lines 7-14), the Table II ablations, and our family-level extension.
 
@@ -36,10 +35,9 @@ class MatriceConfig:
     beta2: float = 1.0
     # Eq. 12: threshold = tau * max(S)
     tau: float = 0.3
-    # Eq. 9 normalization mode: "per_language" or "per_neuron"
     norm_mode: str = "per_language"
-    # Whether to skip facts where max(S) <= 0
-    skip_nonpositive: bool = True
+    clip_negative_attr: bool = True
+    clip_negative_s: bool = True
 
     @classmethod
     def from_yaml(cls, path: Path | str | None = None) -> "MatriceConfig":
@@ -143,8 +141,7 @@ class NeuronSelection:
     threshold: float
     max_S: float
     n_languages: int
-    skipped: bool = False
-    skip_reason: str = ""
+    empty_reason: str = ""
 
 
 def select_neurons(S: np.ndarray, cfg: MatriceConfig, fact_id: str = "",
@@ -160,23 +157,14 @@ def select_neurons(S: np.ndarray, cfg: MatriceConfig, fact_id: str = "",
         NeuronSelection with the selected (layer, neuron) pairs.
     """
     max_S = float(S.max())
-
-    if max_S <= 0 and cfg.skip_nonpositive:
-        return NeuronSelection(
-            fact_id=fact_id, neurons=[], scores=[], threshold=0.0, max_S=max_S,
-            n_languages=n_languages, skipped=True,
-            skip_reason=f"max(S)={max_S:.6f} <= 0, all neurons would pass"
-        )
-
-    # Eq. 12: dynamic threshold
     threshold = cfg.tau * max_S
-
-    # Eq. 13: keep neurons with S > threshold
-    indices = np.argwhere(S > threshold)  # (K, 2) with [layer, neuron]
+    indices = np.argwhere(S > threshold)
     if len(indices) == 0:
+        reason = "max(S)<=0: tau*max(S) >= max(S), Eq 13 selects none" if max_S <= 0 \
+            else "no neuron above threshold"
         return NeuronSelection(
             fact_id=fact_id, neurons=[], scores=[], threshold=threshold, max_S=max_S,
-            n_languages=n_languages
+            n_languages=n_languages, empty_reason=reason
         )
 
     # Sort by score descending.
@@ -220,6 +208,8 @@ def matrice_one_fact(attrs_by_lang: dict[str, np.ndarray],
             # Single query: treat as T=1
             attrs = attrs[np.newaxis, :, :]
         s = across_queries(attrs, cfg)  # (Ly, N)
+        if cfg.clip_negative_s:
+            s = np.clip(s, 0.0, None)
         s_list.append(s)
     s_stack = np.stack(s_list, axis=0)  # (L, Ly, N)
 
@@ -398,82 +388,160 @@ def classify_neuron_tiers(neurons: list[tuple[int, int]],
     return tiers
 
 
-# ============================================ Batch processing + I/O
+# ============================================ Eq. 5 normalization + I/O
 
-def load_fact_attributions(model_tag: str, fact_id: str,
-                           langs: list[str]) -> dict[str, np.ndarray] | None:
-    """Load attribution arrays for one fact across all languages.
+NEAR_ZERO_FRAC = 0.01
 
-    Returns None if any language is missing (keeps facts comparable).
+
+@dataclass
+class DenomStats:
+    """Eq. 5 denominators, one per (query, layer) row.
+
+    A denominator counts as near zero when |signed sum| < NEAR_ZERO_FRAC * (sum of |values|):
+    the layer's positive and negative attributions nearly cancel, so dividing inflates the row.
+    D4: these rows are counted and reported, never switched to another normalization.
     """
-    from .attribution import load_attributions
-    result = {}
-    for lang in langs:
-        arr = load_attributions(model_tag, lang, fact_id)
-        if arr is None:
-            return None
-        result[lang] = arr
-    return result
+    n_rows: int = 0
+    n_nonpositive: int = 0
+    n_negative: int = 0
+    n_zero: int = 0
+    n_near_zero: int = 0
+
+    def add(self, other: "DenomStats") -> None:
+        for name in self.__dataclass_fields__:
+            setattr(self, name, getattr(self, name) + getattr(other, name))
+
+    def as_dict(self) -> dict:
+        return {name: getattr(self, name) for name in self.__dataclass_fields__}
 
 
-def run_matrice(model_tag: str, fact_ids: list[str], langs: list[str],
-                cfg: MatriceConfig | None = None,
-                lang_to_family: dict[str, str] | None = None) -> dict:
-    """Run MaTRICE on all facts, save results.
+def plain_sum_normalize(arr: np.ndarray) -> tuple[np.ndarray, DenomStats]:
+    """Eq. 5 (D4, paper-literal): divide each (query, layer) row by its signed sum over the layer.
 
-    Returns:
-        summary: {total, processed, skipped_missing, skipped_nonpositive, mean_neurons}.
+    arr: (T, Ly, N) with scales already restored. Rows whose sum is exactly 0 become 0.
     """
-    if cfg is None:
-        cfg = MatriceConfig.from_yaml()
+    arr = np.asarray(arr, dtype=np.float64)
+    denom = arr.sum(axis=-1, keepdims=True)
+    mass = np.abs(arr).sum(axis=-1, keepdims=True)
+    out = np.divide(arr, denom, out=np.zeros_like(arr), where=denom != 0)
+    stats = DenomStats(
+        n_rows=int(denom.size),
+        n_nonpositive=int((denom <= 0).sum()),
+        n_negative=int((denom < 0).sum()),
+        n_zero=int((denom == 0).sum()),
+        n_near_zero=int((np.abs(denom) < NEAR_ZERO_FRAC * mass).sum()),
+    )
+    return out, stats
 
-    out_dir = RESULTS_DIR / "neurons" / model_tag
-    out_dir.mkdir(parents=True, exist_ok=True)
 
-    all_results = []
-    stats = {"total": len(fact_ids), "processed": 0, "skipped_missing": 0,
-             "skipped_nonpositive": 0, "total_neurons": 0}
+OFFLOAD_DIR = REPO_ROOT / "offload"
 
+
+def load_fact_attributions(model_tag: str, fact_id: str, langs: list[str],
+                           tag_root: Path | None = None, clip_negative: bool = True
+                           ) -> tuple[dict[str, np.ndarray], list[str], DenomStats]:
+    """Eq. 5-normalized (T, Ly, N) arrays for one fact; languages without an array are left out.
+
+    clip_negative sets negative attributions to 0 before Eq. 5 (khadija, 2026-12-07). The paper does not
+    say how negative IG scores are treated, but Eq. 5 (a share of the layer sum) and the Eq. 12 tau*max
+    threshold (from Dai et al./AMIG, where knowledge neurons are positive-attribution neurons) presuppose
+    non-negative scores. With negatives kept, every reading of Eq. 9 selects nearly all 36,864 neurons;
+    a CPU zeroing check confirmed the negative scores are real answer-suppressing neurons.
+
+    Arrays live in offload/<tag>/<lang>/ and their per-query JSON in offload/<tag>/probabilities/<lang>/,
+    a layout load_attributions does not resolve on its own. Its roots are pointed at the tag directory
+    for the call (model_tag ".") so the loader's scale restoration is reused unchanged.
+
+    Returns (arrays by language, missing languages, denominator stats).
+    """
+    from . import attribution
+
+    root = Path(tag_root) if tag_root is not None else OFFLOAD_DIR / model_tag
+    saved = attribution.ATTR_DIR, attribution.PROB_DIR
+    attribution.ATTR_DIR, attribution.PROB_DIR = root, root / "probabilities"
+    try:
+        result, missing, stats = {}, [], DenomStats()
+        for lang in langs:
+            arr = attribution.load_attributions(".", lang, fact_id, normalize="none")
+            if arr is None or arr.shape[0] == 0:
+                missing.append(lang)
+                continue
+            if clip_negative:
+                arr = np.clip(arr, 0.0, None)
+            arr, s = plain_sum_normalize(arr)
+            stats.add(s)
+            result[lang] = arr
+    finally:
+        attribution.ATTR_DIR, attribution.PROB_DIR = saved
+    return result, missing, stats
+
+
+def _selection_record(sel: NeuronSelection) -> dict:
+    return {
+        "neurons": [list(n) for n in sel.neurons],
+        "scores": sel.scores,
+        "threshold": sel.threshold,
+        "max_S": sel.max_S,
+        "n_selected": len(sel.neurons),
+        "empty_reason": sel.empty_reason,
+    }
+
+
+def summarize_sets(neuron_lists: list[list], n_layers: int) -> dict:
+    """n facts with a non-empty set vs empty, median set size, and the layer histogram."""
+    sizes = [len(ns) for ns in neuron_lists]
+    hist = np.zeros(n_layers, dtype=np.int64)
+    for ns in neuron_lists:
+        for layer, _ in ns:
+            hist[layer] += 1
+    return {
+        "n_facts": len(sizes),
+        "n_nonempty": sum(1 for s in sizes if s > 0),
+        "n_empty": sum(1 for s in sizes if s == 0),
+        "median_neurons": float(np.median(sizes)) if sizes else None,
+        "mean_neurons": float(np.mean(sizes)) if sizes else None,
+        "layer_hist": hist.tolist(),
+    }
+
+
+def run_lakn(model_tag: str, fact_ids: list[str], langs: list[str], cfg: MatriceConfig,
+             min_langs: int = 2, tag_root: Path | None = None) -> dict:
+    """Algorithm 1 lines 7-14 for every fact. Facts with fewer than min_langs arrays get no set."""
+    facts, stats, n_layers = [], DenomStats(), None
     for fid in fact_ids:
-        attrs = load_fact_attributions(model_tag, fid, langs)
-        if attrs is None:
-            stats["skipped_missing"] += 1
-            continue
-
-        selection, s_stack, S = matrice_one_fact(attrs, cfg, fact_id=fid)
-
-        if selection.skipped:
-            stats["skipped_nonpositive"] += 1
+        attrs, missing, s = load_fact_attributions(model_tag, fid, langs, tag_root, cfg.clip_negative_attr)
+        stats.add(s)
+        rec = {"fact_id": fid, "langs_used": sorted(attrs), "langs_missing": missing}
+        if len(attrs) < min_langs:
+            rec.update(no_data=True, neurons=[], n_selected=0)
         else:
-            stats["total_neurons"] += len(selection.neurons)
+            sel, _, S = matrice_one_fact(attrs, cfg, fact_id=fid)
+            n_layers = S.shape[0]
+            rec.update(no_data=False, **_selection_record(sel))
+        facts.append(rec)
+    scored = [f for f in facts if not f["no_data"]]
+    summary = summarize_sets([f["neurons"] for f in scored], n_layers or 0)
+    summary["n_no_data"] = len(facts) - len(scored)
+    summary["n_facts_with_missing_lang"] = sum(1 for f in facts if f["langs_missing"])
+    summary["eq5_denominators"] = stats.as_dict()
+    return {"summary": summary, "facts": facts}
 
-        result = {
-            "fact_id": fid,
-            "neurons": selection.neurons,
-            "scores": selection.scores,
-            "threshold": selection.threshold,
-            "max_S": selection.max_S,
-            "n_selected": len(selection.neurons),
-            "n_languages": selection.n_languages,
-            "skipped": selection.skipped,
-            "skip_reason": selection.skip_reason,
-        }
 
-        # If family info available, also classify tiers.
-        if lang_to_family:
-            per_lang_s = {lang: across_queries(attrs[lang] if attrs[lang].ndim == 3
-                                               else attrs[lang][np.newaxis], cfg)
-                          for lang in langs}
-            tiers = classify_neuron_tiers(selection.neurons, per_lang_s, lang_to_family, cfg)
-            result["tiers"] = {k: len(v) for k, v in tiers.items()}
-
-        all_results.append(result)
-        stats["processed"] += 1
-
-    # Save all results.
-    out_path = out_dir / "selections.json"
-    out_path.write_text(json.dumps(all_results, ensure_ascii=False, indent=1), encoding="utf-8")
-
-    stats["mean_neurons"] = (stats["total_neurons"] / max(stats["processed"] - stats["skipped_nonpositive"], 1))
-
-    return stats
+def run_perlang(model_tag: str, fact_ids: list[str], langs: list[str], cfg: MatriceConfig,
+                tag_root: Path | None = None) -> dict:
+    """Eq. 12-13 within each language on the Eq. 8 score s (the w/o-UaL selection, no intersection)."""
+    facts, stats, n_layers = [], DenomStats(), None
+    per_lang_sets: dict[str, list] = {lang: [] for lang in langs}
+    for fid in fact_ids:
+        attrs, missing, s = load_fact_attributions(model_tag, fid, langs, tag_root, cfg.clip_negative_attr)
+        stats.add(s)
+        rec = {"fact_id": fid, "langs_missing": missing, "langs": {}}
+        for lang, arr in attrs.items():
+            score = across_queries(arr, cfg)
+            n_layers = score.shape[0]
+            sel = select_neurons(score, cfg, fact_id=f"{fid}/{lang}", n_languages=1)
+            rec["langs"][lang] = _selection_record(sel) | {"n_queries": int(arr.shape[0])}
+            per_lang_sets[lang].append(rec["langs"][lang]["neurons"])
+        facts.append(rec)
+    summary = {lang: summarize_sets(sets, n_layers or 0) for lang, sets in per_lang_sets.items()}
+    return {"summary": {"per_lang": summary, "eq5_denominators": stats.as_dict()}, "facts": facts}

@@ -1,11 +1,6 @@
-# OWNER: 3 (Selection) -- values are decided by the whole group, in writing, before seeing results
 # MaTRICE hyperparameters. Fix these BEFORE looking at phylogeny results.
 
 matrice:
-  # Integrated gradients: M (steps), batch_size → Eq. 4
-  ig_steps: 20
-  ig_batch_size: 10
-
   # Uncertainty across queries: alpha1, alpha2 → Eq. 8
   # s = alpha1 * mean - alpha2 * sqrt(var)
   alpha1: 1.0
@@ -21,15 +16,24 @@ matrice:
   # Dai et al. and AMIG use 0.2-0.3; Cao et al. do not report.
   tau: 0.3
 
-  # Eq. 9 normalization mode: "per_language" or "per_neuron"
-  # per_language: normalize each language's scores to [0,1] independently (recommended;
-  #   see the synthetic test described in the old matrice.py comments).
-  # per_neuron: normalize each neuron position across languages.
+  # Eq. 9 min-max within each language over all its neurons, per Algorithm 1 line 10
+  # ("normalize the attribution score for each language"). The Eq. 9 subscripts read per neuron,
+  # which drops neuron magnitude and cannot reproduce MATRICE > Random at equal counts (Fig. 5).
+  # Chosen by khadija 2026-12-07 as the paper's implementation.
   norm_mode: per_language
 
-  # Whether to skip facts where max(S) <= 0 (threshold would be non-positive,
-  # admitting nearly every neuron).
-  skip_nonpositive: true
+  # Negative attributions set to 0 before Eq. 5 (khadija 2026-12-07). Paper silent on negatives;
+  # Eq. 5 and Eq. 12 presuppose non-negative scores. Kept negatives -> every neuron selected.
+  clip_negative_attr: true
+
+  # Eq. 8 s set to 0 where negative, before Eq. 9 (R1, khadija 2026-12-07). With 2-3 queries,
+  # mean - std is negative even for non-negative inputs, and per-language min-max then lifts
+  # unused neurons above 0 by a different amount in each language.
+  clip_negative_s: true
+
+  # alpha/beta/tau confirmed by khadija 2026-12-07, before any selection was run.
+  # tau=0.2 is a pre-registered sensitivity run, reported whatever it shows.
+  # max(S) <= 0 needs no rule: then tau*max(S) >= max(S) and Eq. 13 selects nothing (flagged empty).
 
 # Models to run on. The paper uses mBERT and mGPT.
 models:
