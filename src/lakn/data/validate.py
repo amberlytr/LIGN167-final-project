@@ -1,4 +1,3 @@
-# OWNER: 1 (Data)
 """Sanity checks on the built dataset, the Table-I-style summary, and the human review sample."""
 from __future__ import annotations
 

@@ -1,8 +1,46 @@
-# OWNER: 3 (Selection) -- values are decided by the whole group, in writing, before seeing results
-# TODO: MaTrice hyperparameters. Fix these BEFORE looking at phylogeny results.
-# Integrated gradients: M (steps), batch_size            -> Eq. 4
-# Uncertainty across queries: alpha1, alpha2            -> Eq. 8
-# Uncertainty across languages: beta1, beta2            -> Eq. 11
-# Dynamic threshold scaling factor: tau                 -> Eq. 12
-# TODO: family-level UaL weights (our extension)
-# TODO: random seeds
+# MaTRICE hyperparameters. Fix these BEFORE looking at phylogeny results.
+
+matrice:
+  # Uncertainty across queries: alpha1, alpha2 → Eq. 8
+  # s = alpha1 * mean - alpha2 * sqrt(var)
+  alpha1: 1.0
+  alpha2: 1.0
+
+  # Uncertainty across languages: beta1, beta2 → Eq. 11
+  # S = beta1 * mean - beta2 * sqrt(var)
+  beta1: 1.0
+  beta2: 1.0
+
+  # Dynamic threshold scaling factor → Eq. 12
+  # threshold = tau * max(S)
+  # Dai et al. and AMIG use 0.2-0.3; Cao et al. do not report.
+  tau: 0.3
+
+  # Eq. 9 min-max within each language over all its neurons, per Algorithm 1 line 10
+  # ("normalize the attribution score for each language"). The Eq. 9 subscripts read per neuron,
+  # which drops neuron magnitude and cannot reproduce MATRICE > Random at equal counts (Fig. 5).
+  # Chosen by khadija 2026-12-07 as the paper's implementation.
+  norm_mode: per_language
+
+  # Negative attributions set to 0 before Eq. 5 (khadija 2026-12-07). Paper silent on negatives;
+  # Eq. 5 and Eq. 12 presuppose non-negative scores. Kept negatives -> every neuron selected.
+  clip_negative_attr: true
+
+  # Eq. 8 s set to 0 where negative, before Eq. 9 (R1, khadija 2026-12-07). With 2-3 queries,
+  # mean - std is negative even for non-negative inputs, and per-language min-max then lifts
+  # unused neurons above 0 by a different amount in each language.
+  clip_negative_s: true
+
+  # alpha/beta/tau confirmed by khadija 2026-12-07, before any selection was run.
+  # tau=0.2 is a pre-registered sensitivity run, reported whatever it shows.
+  # max(S) <= 0 needs no rule: then tau*max(S) >= max(S) and Eq. 13 selects nothing (flagged empty).
+
+# Models to run on. The paper uses mBERT and mGPT.
+models:
+  - bert-base-multilingual-cased
+  - ai-forever/mGPT
+
+# Random seeds for reproducibility.
+seeds:
+  attribution: 42
+  sample: 42

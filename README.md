@@ -20,24 +20,25 @@ attribution builds on the AMIG code from Chen et al. 2024 (see `third_party/amig
 2. `02_probe` - per-language cloze accuracy, time one query
 3. `03_attribute` - SAIG attribution, save raw scores
 4. `04_select` - MaTrice + family-level selection
-5. `05_validate` - suppress/enhance (Figure 5)
-6. `06_phylogeny` - clustering vs Glottolog, Mantel tests, permutation tests
+5. `05_validate` - checks on the attribution pipeline (completeness, reference IG)
+6. `06_phylogeny` - neuron-sharing distances, clustering vs Glottolog, Mantel / partial Mantel tests
 7. `07_applications` - editing, enhancement routing, injection
-8. `08_make_figures` - every figure/table from saved results
+8. `08_make_figures` - every figure from saved results (`results/figures/fig1`-`fig5`)
 
-## who's doing what
-every file has an `# OWNER:` line up top. find yours w/ `grep -rn "OWNER: 3" src scripts configs`
+## analysis (no GPU, ~1 min)
+```
+pip install numpy pandas scipy matplotlib pyyaml lang2vec
+python scripts/06_phylogeny.py      # tables -> results/tables/phylogeny_tests.csv, sharing_*.csv
+python scripts/08_make_figures.py   # figures -> results/figures/
+```
+Both read only `results/neurons/*_perlang_800.json` (main runs `mbert_amig`, `mgpt_amig_geo`).
+Language distance from the model = 1 - mean per-fact Jaccard overlap of the two languages'
+own neuron sets (`src/lakn/analysis/sharing.py`), compared with Glottolog genealogy, URIEL
+syntax (lang2vec `syntax_knn`) and token overlap of the queries (`results/tables/token_overlap_*.csv`).
 
-| part | the gist | files |
-|---|---|---|
-| 1. data | build the dataset: pick langs (check mLAMA has em), get claude to reword the questions, fill in facts, spot-check | `src/lakn/data/`, `configs/languages.yaml`, `scripts/01` |
-| 2. attribution + compute | get the gpu going, fix amig's prompt/answer bugs, run neuron scoring (slow + expensive, so test small first). later the turn-neurons-off/up test (fig 5) | `attribution.py`, `models.py`, `probe.py`, `manipulate.py`, `requirements.txt`, `scripts/02`, `03`, `05` |
-| 3. selection | turn the saved scores into the shared-neuron list w/ the paper's formulas + our family-level version. can build it on fake data rn | `matrice.py`, `configs/matrice.yaml`, `scripts/04` |
-| 4. analysis + paper | language distance tables, cluster langs by shared neurons, see if it matches the family tree. also pulls the paper together | `src/lakn/analysis/`, `scripts/06`, `08`, `paper/` |
-| 2 + 3, after nov 24 | the extra experiments (editing, low-resource boost, new facts) | `scripts/07`, rest of `manipulate.py` |
+## using the selected LAKNs
+paste this into your AI before running experiments:
 
-- todos in each file have the specifics. `DECISION` ones prolly need everyone to look at them
-- don't edit `third_party/`
-
-## Setup
-TODO: environment, GPU, data download instructions.
+```
+Before changing or interpreting anything, read results/replication_choices.md (decisions in effect) and configs/matrice.yaml. Main LAKN sets (800 facts) are results/neurons/mbert_amig_{L7,L13,perlang}_800.json and results/neurons/mgpt_amig_geo_{L7,L13,perlang}_800.json. Neurons are [layer, index] pairs, layer 0-based (mBERT 12 layers, mGPT 24).
+```

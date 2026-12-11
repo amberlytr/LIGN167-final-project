@@ -1,4 +1,3 @@
-# OWNER: 1 (Data)
 """Extra facts from Wikidata for the 8 RML-LAMA relations (beyond mLAMA's ~1k-per-relation sample).
 
 Cao et al. 2024 report 7,849 facts shared by all 7 languages, which mLAMA 1.1 cannot supply
