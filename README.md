@@ -30,6 +30,7 @@ attribution builds on the AMIG code from Chen et al. 2024 (see `third_party/amig
 pip install numpy pandas scipy matplotlib pyyaml lang2vec
 python scripts/06_phylogeny.py      # tables -> results/tables/phylogeny_tests.csv, sharing_*.csv
 python scripts/08_make_figures.py   # figures -> results/figures/
+python scripts/06b_rq1_pairs.py     # RQ1 (7 vs 13 languages), pair ranks, Table 1 pairs, spelling split
 ```
 Both read only `results/neurons/*_perlang_800.json` (main runs `mbert_amig`, `mgpt_amig_geo`).
 Language distance from the model = 1 - mean per-fact Jaccard overlap of the two languages'
