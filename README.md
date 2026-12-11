@@ -32,6 +32,15 @@ python scripts/06_phylogeny.py      # tables -> results/tables/phylogeny_tests.c
 python scripts/08_make_figures.py   # figures -> results/figures/
 python scripts/06b_rq1_pairs.py     # RQ1 (7 vs 13 languages), pair ranks, Table 1 pairs, spelling split
 ```
+
+## turning neurons off / up (mBERT, needs torch + transformers, downloads the model)
+```
+python scripts/09_manipulate.py --n-facts 50    # quick check (~5 min CPU)
+python scripts/09_manipulate.py                 # 200 facts (~10-25 min CPU, a few min on a GPU)
+```
+Fig 5 (suppress / enhance LAKNs vs English-only and random neurons), Fig 6 (boost LAKNs on facts the
+model gets wrong in fi, hu, ja, ko) and the hi->ur / zh->ja cross-language suppression. Tables in
+`results/tables/manipulation_*.csv`.
 Both read only `results/neurons/*_perlang_800.json` (main runs `mbert_amig`, `mgpt_amig_geo`).
 Language distance from the model = 1 - mean per-fact Jaccard overlap of the two languages'
 own neuron sets (`src/lakn/analysis/sharing.py`), compared with Glottolog genealogy, URIEL
