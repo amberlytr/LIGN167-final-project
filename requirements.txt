@@ -13,5 +13,8 @@ einops
 # Data generation (src/lakn/data, scripts/01_build_data.py).
 anthropic
 pyyaml
+# Analysis (src/lakn/analysis, scripts 06 and 08).
+scipy
+lang2vec
 opencc-python-reimplemented
 python-dotenv

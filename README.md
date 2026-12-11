@@ -21,9 +21,20 @@ attribution builds on the AMIG code from Chen et al. 2024 (see `third_party/amig
 3. `03_attribute` - SAIG attribution, save raw scores
 4. `04_select` - MaTrice + family-level selection
 5. `05_validate` - checks on the attribution pipeline (completeness, reference IG)
-6. `06_phylogeny` - clustering vs Glottolog, Mantel tests, permutation tests
+6. `06_phylogeny` - neuron-sharing distances, clustering vs Glottolog, Mantel / partial Mantel tests
 7. `07_applications` - editing, enhancement routing, injection
-8. `08_make_figures` - every figure/table from saved results
+8. `08_make_figures` - every figure from saved results (`results/figures/fig1`-`fig5`)
+
+## analysis (no GPU, ~1 min)
+```
+pip install numpy pandas scipy matplotlib pyyaml lang2vec
+python scripts/06_phylogeny.py      # tables -> results/tables/phylogeny_tests.csv, sharing_*.csv
+python scripts/08_make_figures.py   # figures -> results/figures/
+```
+Both read only `results/neurons/*_perlang_800.json` (main runs `mbert_amig`, `mgpt_amig_geo`).
+Language distance from the model = 1 - mean per-fact Jaccard overlap of the two languages'
+own neuron sets (`src/lakn/analysis/sharing.py`), compared with Glottolog genealogy, URIEL
+syntax (lang2vec `syntax_knn`) and token overlap of the queries (`results/tables/token_overlap_*.csv`).
 
 ## using the selected LAKNs
 paste this into your AI before running experiments:
