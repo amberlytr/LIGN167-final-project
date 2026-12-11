@@ -222,8 +222,8 @@ def fig_per_language(models, table):
 
 # ------------------------------------------------------------- figures 6, 7
 METHOD_STYLE = {"ours": ("13-language LAKNs", "#257de0", "o"),
-                "en_only": ("English-only set (~3x larger)", "#f47230", "s"),
-                "en_only_topk": ("English-only, same size", "#f2a600", "^"),
+                "en_only": ("English-only, full set (~2.5x larger)", "#f47230", "s"),
+                "en_only_topk": ("English-only, top-k (at most LAKN size)", "#f2a600", "^"),
                 "random": ("random, same size + layers", "#00b894", "D")}
 
 
