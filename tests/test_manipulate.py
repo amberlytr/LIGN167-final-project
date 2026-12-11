@@ -110,6 +110,7 @@ def test_script_runs_end_to_end_on_real_facts(tiny):
     own = {f: {l: [(1, 2)] for l in ["en", "hi", "ur", "zh", "ja"]} for f in ids}
     df = m09.run(model, tok, spec, ids, ours, own, ["en", "hi", "ur", "zh", "ja", "fi"], seed=0)
     assert set(df.experiment) >= {"fig5", "cross"}
-    f5, f6, cr = m09.summarize(df, seed=0)
-    assert set(f5.method) == {"ours", "en_only", "random"} and len(cr) == 8
+    f5, f5_paired, f6, cr = m09.summarize(df, seed=0)
+    assert set(f5.method) == {"ours", "en_only", "en_only_topk", "random"} and len(cr) == 8
+    assert {"all"} <= set(f5_paired.lang)
     assert (df[df.experiment == "fig5"].groupby(["lang", "method", "mode"]).size() == 3).all()

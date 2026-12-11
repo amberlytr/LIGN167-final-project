@@ -8,6 +8,10 @@ Writes PNG (300 dpi) and PDF to results/figures/:
   fig3_mantel           Mantel r (95% bootstrap CI) and partial Mantel r per reference
   fig4_layers           where language-agnostic neurons (L13 LAKNs) sit, by relative depth
   fig5_per_language     each language's mean overlap with the other 12, per model
+  fig6_manipulation     turning neurons off / up in mBERT (needs results/tables/manipulation_fig5.csv
+                        from scripts/09_manipulate.py)
+  fig7_cross_language   suppress one language's neurons: change in a related language vs English
+                        (needs results/tables/manipulation_cross.csv)
 """
 import json
 import sys
@@ -216,6 +220,63 @@ def fig_per_language(models, table):
     save(fig, "fig5_per_language")
 
 
+# ------------------------------------------------------------- figures 6, 7
+METHOD_STYLE = {"ours": ("13-language LAKNs", "#257de0", "o"),
+                "en_only": ("English-only set (~3x larger)", "#f47230", "s"),
+                "en_only_topk": ("English-only, same size", "#f2a600", "^"),
+                "random": ("random, same size + layers", "#00b894", "D")}
+
+
+def fig_manipulation(f5, table):
+    langs = family_order(sorted(f5["lang"].unique()), table)
+    methods = [m for m in METHOD_STYLE if m in set(f5["method"])]
+    acc = f5[(f5.method == "ours") & (f5["mode"] == "suppress")].set_index("lang")["accuracy_before"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 4.4), sharey=True)
+    offs = np.linspace(-0.27, 0.27, len(methods))
+    for ax, mode in zip(axes, ("suppress", "enhance")):
+        for off, m in zip(offs, methods):
+            label, color, marker = METHOD_STYLE[m]
+            s = f5[(f5["mode"] == mode) & (f5.method == m)].set_index("lang").reindex(langs)
+            y = np.arange(len(langs)) + off
+            ax.hlines(y, s.ci_low, s.ci_high, color=color, lw=1.6)
+            ax.plot(s.mean_log10_ratio, y, marker, color=color, ms=5, mec="white", mew=1, ls="none",
+                    label=label)
+        ax.axvline(0, color=TEXT2, lw=0.6)
+        ax.set_title({"suppress": "Suppress (x0)", "enhance": "Enhance (x2)"}[mode])
+        ax.set_xlabel("log10(P after / P before), mean with 95% CI")
+        ax.grid(axis="x", color=GRID, lw=0.6)
+        ax.set_axisbelow(True)
+    axes[0].set_yticks(range(len(langs)), [f"{l}  ({acc.get(l, float('nan')):.0%} correct)" for l in langs],
+                       fontsize=7.5)
+    axes[0].invert_yaxis()
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=len(methods), fontsize=7, bbox_to_anchor=(0.5, 0))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    save(fig, "fig6_manipulation")
+
+
+def fig_cross(cr):
+    pairs = list(dict.fromkeys(zip(cr.source, cr.target)))
+    fig, ax = plt.subplots(figsize=(5.4, 2.8))
+    style = {"source_own": ("source language's own neurons", "#257de0", "o"),
+             "random": ("random, same size + layers", "#00b894", "D")}
+    for k, (src, tgt) in enumerate(pairs):
+        for off, (m, (label, color, marker)) in zip((-0.12, 0.12), style.items()):
+            r = cr[(cr.source == src) & (cr.target == tgt) & (cr.method == m)].iloc[0]
+            ax.plot([r.ci_low, r.ci_high], [k + off] * 2, color=color, lw=1.8)
+            ax.plot(r.mean_diff_target_minus_control, k + off, marker, color=color, ms=6, mec="white",
+                    mew=1, label=label if k == 0 else None)
+    ax.axvline(0, color=TEXT2, lw=0.6)
+    ax.set_yticks(range(len(pairs)), [f"suppress {s}  ->  {t} vs en" for s, t in pairs], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlabel("log10 change in target minus log10 change in English\n(negative = target hurt more)")
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.4, -0.42), ncol=2)
+    fig.tight_layout()
+    save(fig, "fig7_cross_language")
+
+
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     tests_path = TABLES / "phylogeny_tests.csv"
@@ -229,6 +290,14 @@ def main():
     fig_mantel(pd.read_csv(tests_path))
     fig_layers()
     fig_per_language(models, table)
+    if (TABLES / "manipulation_fig5.csv").exists():
+        f5 = pd.read_csv(TABLES / "manipulation_fig5.csv")
+        if "mean_log10_ratio" in f5:
+            fig_manipulation(f5, table)
+    if (TABLES / "manipulation_cross.csv").exists():
+        cr = pd.read_csv(TABLES / "manipulation_cross.csv")
+        if "mean_diff_target_minus_control" in cr and "mean_log10_target" in cr:
+            fig_cross(cr)
     print("wrote figures ->", FIG)
 
 
