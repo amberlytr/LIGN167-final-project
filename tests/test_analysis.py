@@ -150,3 +150,44 @@ def test_saved_perlang_files_load():
         if SH.perlang_path(tag).exists():
             facts, langs = SH.load_perlang(tag)
             assert len(langs) == 13 and len(facts) == 800
+
+
+# ------------------------------------------------------------------- pairs.py
+from lakn.analysis import pairs as P  # noqa: E402
+
+
+def test_rq1_identical_and_disjoint_sets():
+    l7 = {"f1": {(0, 1), (0, 2)}, "f2": {(1, 1)}, "f3": {(2, 2)}}
+    same = P.rq1_robustness(l7, dict(l7), n_boot=50)
+    assert same["jaccard_mean"] == 1.0 and same["retention_7in13_mean"] == 1.0
+    assert same["share_identical"] == 1.0 and same["baseline_jaccard_mean"] == 0.0
+    l13 = {"f1": {(0, 1)}, "f2": {(5, 5)}, "f3": set()}
+    res = P.rq1_robustness(l7, l13, n_boot=50)
+    assert res["n_both_nonempty"] == 2 and res["n_empty_l13"] == 1
+    assert np.isclose(res["jaccard_mean"], (0.5 + 0.0) / 2)
+    assert np.isclose(res["retention_7in13_mean"], (0.5 + 0.0) / 2)
+    assert np.isclose(res["kept_13from7_mean"], (1.0 + 0.0) / 2)
+
+
+def test_pair_table_ranks_and_controls():
+    langs = ["en", "de", "fi"]
+    per = np.full((2, 3, 3), np.nan)
+    per[:, 0, 1] = per[:, 1, 0] = [0.4, 0.6]   # en-de 0.5
+    per[:, 0, 2] = per[:, 2, 0] = [0.1, 0.1]   # en-fi 0.1
+    per[:, 1, 2] = per[:, 2, 1] = [0.2, np.nan]  # de-fi 0.2 on one fact
+    t = P.pair_table(per, langs, n_boot=50)
+    assert list(t["pair"]) == ["en-de", "de-fi", "en-fi"]
+    assert P.find_pair(t, "fi", "de")["n_facts"] == 1
+    c = P.controls_table(t, {("related", "same script"): [("en", "de")]})
+    assert c.iloc[0]["rank_of_78"] == 1
+
+
+def test_spelling_split_detects_higher_overlap_for_same_spelling():
+    langs = ["en", "de"]
+    ids = [f"f{i}" for i in range(20)]
+    answers = {"en": {f: ("Paris" if i % 2 else "Germany") for i, f in enumerate(ids)},
+               "de": {f: ("paris" if i % 2 else "Deutschland") for i, f in enumerate(ids)}}
+    per = np.full((20, 2, 2), np.nan)
+    per[:, 0, 1] = per[:, 1, 0] = [0.5 if i % 2 else 0.1 for i in range(20)]
+    table, summ = P.spelling_split(per, langs, answers, ids, pairs_langs=["en", "de"], n_boot=50)
+    assert table.iloc[0]["n_same"] == 10 and np.isclose(summ["mean_difference"], 0.4)
