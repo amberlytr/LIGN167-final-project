@@ -1,4 +1,3 @@
-# OWNER: 1 (Data)
 """Stage-2 dataset: the stage-1 recipe on the facts that exist in all 13 languages (the 7 stage-1
 languages plus de, es, hi, ru, et, ur). Kept apart from stage 1: its records, tables, review sample
 and template files live in their own directories, and no stage-1 file is read for writing.

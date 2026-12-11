@@ -1,18 +1,20 @@
 # OWNER: 2 (Attribution + compute)
-# Dependencies imported by third_party/amig.
-# TODO: pin exact versions once the pilot runs (AMIG predates current transformers releases).
+# On dsmlp torch and transformers come with the course image; `pip install --user -r requirements.txt` adds only what is missing.
 torch
 transformers
 tokenizers
-einops
 numpy
-tqdm
 pandas
 matplotlib
 seaborn
+tqdm
+pytest
+einops
 # Data generation (src/lakn/data, scripts/01_build_data.py).
 anthropic
 pyyaml
+# Analysis (src/lakn/analysis, scripts 06 and 08).
+scipy
+lang2vec
 opencc-python-reimplemented
 python-dotenv
-# TODO: add what the analysis code needs (e.g. scipy, scikit-learn, lang2vec, dendropy/ete3).

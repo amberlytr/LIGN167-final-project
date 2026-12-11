@@ -1,4 +1,3 @@
-# OWNER: 1 (Data) -- reviewed by 2: single-token answers and blank position must match the tokenizers
 """Fill templates with subject/object to form queries (RML-LAMA construction, step 3).
 
 Record format (one per fact per language), read by src/lakn/attribution.py:
